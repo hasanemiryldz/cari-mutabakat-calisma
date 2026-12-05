@@ -1259,6 +1259,20 @@ def save_contact(state: dict[str, Any], body: dict[str, Any]) -> dict[str, Any]:
         approved = addresses
 
     ckey = contact_key(company, name)
+    existing = box["contacts"].get(ckey) if body.get("append") else None
+    if existing:
+        existing_list = list(existing.get("contacts_list") or [{"person": "", "role": "", "email": e, "approved": True} for e in existing.get("emails") or []])
+        seen = {c["email"].lower() for c in existing_list}
+        for c in validated_list:
+            if c["email"].lower() not in seen:
+                existing_list.append(c)
+                seen.add(c["email"].lower())
+        validated_list = existing_list
+        approved = [c["email"] for c in validated_list if c.get("approved", True)]
+        tax_id = tax_id or existing.get("tax_id", "")
+        account = account or existing.get("account", "")
+        lang = body.get("language") and lang or existing.get("language", "tr")
+
     box["contacts"][ckey] = {
         "name": name,
         "company": company,
