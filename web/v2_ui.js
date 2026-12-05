@@ -191,18 +191,18 @@
       : '<p class="muted">Uyarı yok.</p>';
 
     host.innerHTML =
-      '<div class="panel"><div class="daily-top"><div><h2>' + esc(ready.company) + ' · ' + esc(displayDate(ready.period_end)) + '</h2>' +
+      '<div class="panel wizard-panel"><div class="daily-top"><div><h2>' + esc(ready.company) + ' · ' + esc(displayDate(ready.period_end)) + '</h2>' +
       '<p class="muted">' + esc(ready.scope_note || "") + '</p></div>' +
       '<span class="badge ' + cls + '" style="font-size:.9rem;padding:6px 14px">' + esc(ready.status) + '</span></div>' +
       '<div class="kpi-strip">' +
-      '<div class="kpi-card ' + (sc.open_findings ? "bad" : "ok") + '"><span>Açık bulgu</span><strong>' + (sc.open_findings ?? 0) + '</strong></div>' +
-      '<div class="kpi-card ok"><span>Veride doğrulanan düzeltme</span><strong>' + (sc.verified_fixes ?? 0) + '</strong></div>' +
-      '<div class="kpi-card warn"><span>Gerekçeli kullanıcı kabulü</span><strong>' + (sc.justified_acceptances ?? 0) + '</strong></div>' +
-      '<div class="kpi-card info"><span>Kanıt eki olmayan kapalı</span><strong>' + (sc.missing_evidence_closed ?? 0) + '</strong></div></div>' +
-      '<h3>Engelleyiciler</h3>' + blockersHtml +
-      '<h3>Uyarılar ve Gerekçeli Kabuller</h3>' + warningsHtml +
-      '<div class="actions"><button type="button" id="closing-zip-btn" class="primary">Kanıt paketini indir (ZIP + SHA-256 manifest)</button></div>' +
-      '<p class="muted" style="margin-top:8px">Paket; kaynak envanteri, onaylı kapsam, sonuçlar XLSX, takip geçmişi, ekler ve SHA-256 manifest.json içerir. Hash bütünlük kontrolüdür, hukuki imza değildir.</p></div>';
+      '<div class="kpi-card ' + (sc.open_findings ? "bad" : "ok") + '"><span>Açık fark</span><strong>' + (sc.open_findings ?? 0) + '</strong></div>' +
+      '<div class="kpi-card ok"><span>Doğrulanan düzeltme</span><strong>' + (sc.verified_fixes ?? 0) + '</strong></div>' +
+      '<div class="kpi-card warn"><span>Gerekçeli kabul</span><strong>' + (sc.justified_acceptances ?? 0) + '</strong></div>' +
+      '<div class="kpi-card info"><span>Eksiz kapatılan</span><strong>' + (sc.missing_evidence_closed ?? 0) + '</strong></div></div>' +
+      '<h3>Kapanışa Engel Maddeler</h3>' + blockersHtml +
+      ((ready.warnings || []).length ? '<h3>Uyarılar</h3>' + warningsHtml : '') +
+      '<div class="wizard-footer"><button type="button" data-go="results" class="btn-ghost">← Sonuçlara dön</button>' +
+      '<button type="button" id="closing-zip-btn" class="primary btn-lg">Kanıt paketini indir (ZIP)</button></div></div>';
 
     $("closing-zip-btn").onclick = action(async () => {
       saveBlob(await api("v2/closing-bundle-zip", { company: run.spec.company, period_end: run.spec.end }, true), "mutabakat-kanit-paketi.zip");
