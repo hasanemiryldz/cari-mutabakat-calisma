@@ -125,6 +125,30 @@
     return draftId;
   }
 
+  async function copyWizardText(btnEl) {
+    const subj = ($("wiz-subject")?.value ?? wiz.subject ?? "").trim();
+    const body = ($("wiz-body")?.value ?? wiz.body ?? "").trim();
+    const full = "Konu: " + subj + "\n\n" + body;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      await navigator.clipboard.writeText(full);
+    } else {
+      const ta = document.createElement("textarea");
+      ta.value = full;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand("copy");
+      ta.remove();
+    }
+    if (btnEl) {
+      const orig = btnEl.textContent;
+      btnEl.textContent = "Kopyalandı ✓";
+      setTimeout(() => { btnEl.textContent = orig; }, 2200);
+    }
+    alertUser("Konu ve e-posta metni panoya kopyalandı. İstediğiniz e-posta uygulamasına yapıştırabilirsiniz.");
+  }
+
   function renderStep2() {
     const m = wiz.meta;
     const editedNote = (wiz.subject !== m.subject || wiz.body !== m.body)
@@ -134,15 +158,17 @@
       stepperHtml(2) +
       '<div class="wizard-card">' +
       '<div class="daily-top"><div><h2 class="wizard-question">E-posta metni uygun mu?</h2>' +
-      '<p class="wizard-sub">Cari adı, dönem ve tutarlar otomatik dolduruldu. Dilerseniz konu ve mesajı düzenleyebilirsiniz.</p></div>' +
+      '<p class="wizard-sub">Cari adı, dönem ve tutarlar otomatik dolduruldu. Dilerseniz düzenleyip hemen kopyalayabilirsiniz.</p></div>' +
       editedNote + '</div>' +
       contextStripHtml(m) +
       '<label style="margin-bottom:14px">Konu<input type="text" id="wiz-subject" value="' + esc(wiz.subject) + '" required></label>' +
       '<label>Mesaj<textarea id="wiz-body" rows="12">' + esc(wiz.body) + '</textarea></label>' +
       '<div class="wizard-footer">' +
       '<button type="button" id="wiz-back-1" class="btn-ghost">← Geri: Sonuçlar</button>' +
-      '<button type="button" id="wiz-next-3" class="primary btn-lg">İleri →</button>' +
-      '</div></div>'
+      '<div class="actions" style="margin:0">' +
+      '<button type="button" id="wiz-copy-btn" class="primary btn-lg">Konu ve metni kopyala</button>' +
+      '<button type="button" id="wiz-next-3" class="btn-ghost">İleri →</button>' +
+      '</div></div></div>'
     );
   }
 
@@ -228,19 +254,20 @@
     if (!m.smtp_ready && (m.smtp_missing || []).length) {
       const missing = m.smtp_missing;
       smtpBlock =
-        '<div class="setup-banner"><strong>Gönderim için eksik kurulum bilgisi var:</strong> ' + esc(missing.join(", ")) +
+        '<details style="margin-top:14px"><summary>Uygulamadan doğrudan göndermek isterseniz (SMTP kurulumu — isteğe bağlı)</summary>' +
+        '<div class="setup-banner" style="margin-top:10px"><strong>Eksik bilgiler:</strong> ' + esc(missing.join(", ")) +
         '<div class="grid" style="margin-top:10px">' +
         (missing.includes("SMTP sunucusu") ? '<label>E-posta sunucusu (SMTP)<input id="wiz-smtp-host" placeholder="smtp.sirketiniz.com"></label>' : "") +
         (missing.includes("Gönderen e-posta adresi") ? '<label>Gönderen adresiniz<input id="wiz-smtp-from" type="email" placeholder="muhasebe@sirketiniz.com"></label>' : "") +
         (missing.includes("SMTP şifresi") ? '<label>E-posta şifresi (yalnız bu oturumda)<input id="wiz-smtp-pass" type="password" autocomplete="new-password"></label>' : "") +
         '</div><div class="actions">' +
-        '<button type="button" id="wiz-save-smtp-btn">Eksik bilgileri kaydet</button>' +
+        '<button type="button" id="wiz-save-smtp-btn">Bilgileri kaydet</button>' +
         '<button type="button" data-go="settings" class="btn-ghost">Tüm Ayarları aç</button>' +
-        '</div></div>';
+        '</div></div></details>';
     }
 
     let approverBlock = "";
-    if (m.require_approver) {
+    if (m.require_approver && m.smtp_ready) {
       if (wiz.approvedBy) {
         approverBlock = '<div class="notice"><strong>Çift kişi onayı tamamlandı:</strong> Onaylayan: ' + esc(wiz.approvedBy) + '</div>';
       } else {
@@ -258,21 +285,23 @@
       stepperHtml(4) +
       '<div class="wizard-card">' +
       '<h2 class="wizard-question">E-postayı göndermek istiyor musunuz?</h2>' +
-      '<p class="wizard-sub">Son bir kez kontrol edin; her şey uygunsa gönderin.</p>' +
-      testBanner +
+      '<p class="wizard-sub">Metni tek tıkla kopyalayıp kendi e-posta uygulamanızdan gönderebilirsiniz.</p>' +
+      (m.smtp_ready ? testBanner : "") +
       '<div class="summary-box">' +
       '<div class="summary-row"><span>Alıcı</span><div><strong>' + esc(realTo) + '</strong>' +
-      (m.test_mode ? '<br><small class="muted">Test modunda teslim adresi: ' + esc(wiz.testTo || m.test_to) + '</small>' : "") + '</div></div>' +
-      '<div class="summary-row"><span>Konu</span><div><strong>' + esc((m.test_mode ? "[TEST] " : "") + wiz.subject) + '</strong></div></div>' +
+      (m.smtp_ready && m.test_mode ? '<br><small class="muted">Test modunda teslim adresi: ' + esc(wiz.testTo || m.test_to) + '</small>' : "") + '</div></div>' +
+      '<div class="summary-row"><span>Konu</span><div><strong>' + esc((m.smtp_ready && m.test_mode ? "[TEST] " : "") + wiz.subject) + '</strong></div></div>' +
       '<div class="summary-row"><span>Ekler</span><div>' + esc(attText) + '</div></div>' +
       '<div class="summary-row"><span>Mesaj</span><pre class="summary-body">' + esc(wiz.body) + '</pre></div>' +
       '</div>' +
-      smtpBlock +
       approverBlock +
+      smtpBlock +
       '<div class="wizard-footer">' +
       '<button type="button" id="wiz-back-3" class="btn-ghost">← Geri: Alıcı</button>' +
-      '<button type="button" id="wiz-send-btn" class="primary btn-lg"' + (canSend ? "" : " disabled") + '>E-postayı gönder</button>' +
-      '</div></div>'
+      '<div class="actions" style="margin:0">' +
+      '<button type="button" id="wiz-copy-btn" class="' + (canSend ? "btn-ghost" : "primary btn-lg") + '">Konu ve metni kopyala</button>' +
+      (canSend ? '<button type="button" id="wiz-send-btn" class="primary btn-lg">E-postayı gönder</button>' : '<button type="button" id="wiz-send-btn" class="btn-ghost" disabled title="Doğrudan gönderim için SMTP kurulumu gerekir">E-postayı gönder</button>') +
+      '</div></div></div>'
     );
   }
 
@@ -345,6 +374,13 @@
         renderWizard();
       };
     });
+
+    // Copy text button (Step 2 & Step 4)
+    if ($("wiz-copy-btn")) {
+      $("wiz-copy-btn").onclick = action(async () => {
+        await copyWizardText($("wiz-copy-btn"));
+      });
+    }
 
     // Step 2 bindings
     if ($("wiz-subject")) {
