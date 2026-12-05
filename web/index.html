@@ -4,12 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Muhasebe Çalışma Alanı · Cari Ekstre Mutabakatı</title>
-  <link rel="stylesheet" href="style.css?v=11">
+  <link rel="stylesheet" href="style.css?v=12">
   <script defer src="boot.js?v=5"></script>
-  <script defer src="ui.js?v=7"></script>
-  <script defer src="mvp.js?v=5"></script>
-  <script defer src="mail.js?v=4"></script>
-  <script defer src="v2_ui.js?v=7"></script>
+  <script defer src="ui.js?v=8"></script>
+  <script defer src="mvp.js?v=6"></script>
+  <script defer src="mail.js?v=5"></script>
+  <script defer src="v2_ui.js?v=8"></script>
 </head>
 <body>
 <div id="startup" class="startup-screen"><div class="startup-card">
@@ -55,30 +55,31 @@
           <h2>Hangi iki dosyayı karşılaştırmak istersiniz?</h2>
           <div id="first-value-badge" class="badge badge-due" hidden></div>
         </div>
-        <p class="muted">Kendi defteriniz (A) ve karşı taraf ekstresini (B) seçin veya sürükleyip bırakın.</p>
+        <p class="muted">Bizim kayıtlarımızı ve karşı tarafın kayıtlarını seçin veya sürükleyip bırakın. İlk kez deniyorsanız hazır örnekle başlayabilirsiniz.</p>
         <div id="quick-dropzone" class="dropzone" tabindex="0">
           <div class="grid">
-            <label id="drop-slot-a" class="file-slot">1. Bizim defterimiz (A)
+            <label id="drop-slot-a" class="file-slot">1. Bizim kayıtlarımız (.xlsx / .csv)
               <input id="quick-file-a" type="file" accept=".xlsx,.csv">
               <small id="quick-name-a" class="muted">Dosya seçilmedi</small>
             </label>
-            <label id="drop-slot-b" class="file-slot">2. Karşı taraf ekstresi (B)
+            <label id="drop-slot-b" class="file-slot">2. Karşı tarafın kayıtları (.xlsx / .csv)
               <input id="quick-file-b" type="file" accept=".xlsx,.csv">
               <small id="quick-name-b" class="muted">Dosya seçilmedi</small>
             </label>
           </div>
           <div class="actions wizard-actions">
-            <button type="button" id="quick-inspect-btn" class="primary btn-lg">Devam et</button>
-            <button type="button" id="quick-swap-btn" class="btn-ghost">A ↔ B Yer değiştir</button>
-            <button type="button" id="quick-demo-btn" class="btn-ghost">Örnek veriyle dene</button>
+            <button type="button" id="quick-inspect-btn" class="primary btn-lg">Dosyaları karşılaştır</button>
+            <button type="button" id="quick-demo-btn" class="btn-ghost">Örnekle dene</button>
+            <button type="button" id="quick-swap-btn" class="btn-ghost">Dosyaları yer değiştir</button>
           </div>
         </div>
+        <div id="quick-status-line" class="notice" hidden></div>
         <div id="quick-confirm-card" class="confirm-card" hidden></div>
       </div>
 
       <div class="panel subtle-panel">
         <details id="advanced-control">
-          <summary>Gelişmiş kontrol ve eşleştirme seçenekleri</summary>
+          <summary>Ayrıntılar (gelişmiş karşılaştırma ve firma eşleştirme)</summary>
           <div class="actions">
             <button type="button" data-go="results">Geçmiş sonuçlar</button>
             <button type="button" data-go="import">Tekil kaynak yükle</button>
@@ -186,7 +187,7 @@
           <button type="button" id="results-primary-mail-btn" class="primary btn-lg" disabled>İleri: E-postayı hazırla</button>
         </div>
 
-        <label class="run-picker">Kontrol dönemi<select id="run-choice"></select></label>
+        <label class="run-picker">Karşılaştırma dönemi<select id="run-choice"></select></label>
         <div id="currency-summary-box"></div>
         <div id="results-view"></div>
       </div>

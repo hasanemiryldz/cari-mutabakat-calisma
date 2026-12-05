@@ -44,6 +44,27 @@ async function api(path, body, blob = false) {
   return blob ? response.blob() : response.json();
 }
 
+function friendlyError(raw) {
+  const text = String(raw || "").trim();
+  const low = text.toLocaleLowerCase("tr");
+  if (!text || low === "failed to fetch" || low.includes("networkerror")) {
+    return "Yerel uygulamaya bağlanılamadı. Uygulamanın açık olduğundan emin olun ve tekrar deneyin.";
+  }
+  if (low.includes("tarih") && (low.includes("bulunamad") || low.includes("sütun") || low.includes("eşle"))) {
+    return "Tarih sütunu bulunamadı. Dosyanızdaki tarihlerin bulunduğu sütunu seçip tekrar deneyin.";
+  }
+  if (low.includes("tutar") && (low.includes("bulunamad") || low.includes("sütun") || low.includes("eksik"))) {
+    return "Tutar sütunu bulunamadı. Dosyanızdaki borç/alacak veya tutar sütununu seçip tekrar deneyin.";
+  }
+  if (low.includes("şirket")) {
+    return text.includes(".") ? text : text + ". Yukarıdaki alana şirket adını yazıp tekrar deneyin.";
+  }
+  if (low.includes("işlem tamamlanamadı") || low.includes("işlem başarısız")) {
+    return "İşlem tamamlanamadı. Girdiğiniz bilgileri kontrol edip tekrar deneyin; yaptığınız düzenlemeler korundu.";
+  }
+  return text;
+}
+
 function action(fn) {
   return async e => {
     e?.preventDefault();
@@ -51,7 +72,7 @@ function action(fn) {
     if (submit?.disabled) return;
     if (submit) submit.disabled = true;
     alertUser("");
-    try { await fn(e); } catch (err) { alertUser(err.message, true); }
+    try { await fn(e); } catch (err) { alertUser(friendlyError(err.message), true); }
     finally { if (submit) submit.disabled = false; }
   };
 }
@@ -249,33 +270,62 @@ async function loadRun(id) {
   selected = ""; $("detail-view").hidden = true;
   if (!current) {
     $("currency-summary-box").innerHTML = "";
-    $("results-view").innerHTML = empty("İncelemek için bir kontrol çalıştırın veya geçmişten seçin.");
+    $("results-view").innerHTML =
+      '<div class="empty-guide">' +
+      '<strong>Henüz karşılaştırma sonucu yok.</strong>' +
+      '<p class="muted">Başlamak için kendi dosyanızı yükleyebilir veya hazır örnek kayıtlarla hemen deneyebilirsiniz.</p>' +
+      '<div class="actions"><button type="button" class="primary" data-go="control">Dosya yükle</button>' +
+      '<button type="button" id="empty-try-demo-btn">Örnekle dene</button></div></div>';
+    if ($("empty-try-demo-btn")) {
+      $("empty-try-demo-btn").onclick = () => $("quick-demo-btn")?.click();
+    }
     return;
   }
   const r = current;
   const cs = r.currency_summary || {};
-  $("currency-summary-box").innerHTML = Object.keys(cs).length ? (
-    '<h3>Para Birimi Bazında Özet (Para birimleri birbirine karıştırılmaz)</h3>' +
+  const diffRows = (r.results || []).filter(x => x.result !== "Eşleşti" && x.result !== "Tolerans içi");
+  const diffTotalsByCur = {};
+  diffRows.forEach(x => {
+    const cur = x.currency || "TRY";
+    diffTotalsByCur[cur] = (diffTotalsByCur[cur] || 0) + Math.abs(x.delta || 0);
+  });
+  const totalSummaryStr = Object.entries(diffTotalsByCur)
+    .filter(([, amt]) => amt > 0)
+    .map(([cur, amt]) => money(amt) + " " + cur)
+    .join(" · ");
+
+  const headlineHtml = diffRows.length
+    ? '<div class="result-headline has-diff">' +
+      '<strong>' + diffRows.length + ' fark bulundu.</strong> ' +
+      (totalSummaryStr ? 'İncelenmesi gereken toplam tutar: <strong>' + esc(totalSummaryStr) + '</strong>.' : 'Ayrıntıları aşağıdan inceleyebilirsiniz.') +
+      '<small>Bir firmayı seçip "Farkı incele" ile nedeni görebilir veya "Yanıtı hazırla" ile hazır metni alabilirsiniz.</small></div>'
+    : '<div class="result-headline all-ok">' +
+      '<strong>Tüm kayıtlar eşleşti.</strong> İncelenmesi gereken fark bulunmadı.' +
+      '<small>Dilerseniz bir firmayı seçip "Yanıtı hazırla" ile mutabakat teyit metnini kopyalayabilirsiniz.</small></div>';
+
+  const curTableHtml = Object.keys(cs).length ? (
+    '<details style="margin:10px 0"><summary>Para birimi bazında özet toplamlar</summary>' +
     table(
-      ["Para birimi", "A toplam", "B toplam", "Net fark (A − B)", "Açık satır mutlak toplamı", "Eşleşti", "Tolerans içi", "Açık bulgu", "Karşılaştırılamayan"],
+      ["Para birimi", "Bizim kayıtlarımız", "Karşı tarafın kayıtları", "Net fark", "İncelenmeli toplam", "Eşleşen", "Fark sayısı"],
       txt(Object.values(cs).map(c => [
         c.currency, money(c.a_total), money(c.b_total), money(c.net_diff), money(c.open_abs_total),
-        c.matched_count, c.tolerance_count, c.open_count, c.uncomparable_count
+        (c.matched_count || 0) + (c.tolerance_count || 0), c.open_count
       ]))
-    )
+    ) + '</details>'
   ) : "";
 
-  $("results-view").innerHTML = list([
-    ["Dönem", displayDate(r.spec.start) + " – " + displayDate(r.spec.end)],
-    ["Şirket", r.spec.company],
-    ["Ölçü", config.measures[r.measure]],
-    ["B bakış açısı", r.spec.b_perspective === "counterparty" ? "Karşı taraf defteri (ters işaret)" : "Aynı yönlü kaynak"],
-    ["Önceki ilişkili kontrol", r.prior ? r.prior.slice(0, 8) : "—"],
-    ["Gruplar", r.count]
-  ]) +
+  $("currency-summary-box").innerHTML = headlineHtml + curTableHtml;
+
+  $("results-view").innerHTML =
+    '<div class="status-legend">' +
+    '<span><span class="badge badge-unclaimed">İncelenmeli</span> Fark var, kontrol gerekiyor</span>' +
+    '<span><span class="badge badge-info">Bilgi bekleniyor</span> Karşı taraftan yanıt bekleniyor</span>' +
+    '<span><span class="badge badge-due">Doğrulandı</span> Kayıtlar uyumlu veya kapatıldı</span>' +
+    '</div>' +
     (r.blocks.length ? notice(r.blocks.join(" "), true) : "") +
-    (r.issues.length ? '<details><summary>' + r.issues.length + ' veri kalitesi sorunu</summary>' + table(["Kaynak", "Satır", "Sorun"], txt(r.issues.map(i => [i.role, i.number, i.error]))) + '</details>' : "") +
-    '<div class="grid"><label>Unvan veya cari ara<input id="control-query" type="search"></label><label>Kontrol sonucu<select id="control-result">' +
+    (r.issues.length ? '<details><summary>' + r.issues.length + ' satırda okuma uyarısı var (ayrıntılar)</summary>' + table(["Dosya", "Satır", "Açıklama"], txt(r.issues.map(i => [i.role === "a" ? "Bizim kayıtlarımız" : "Karşı tarafın kayıtları", i.number, i.error]))) + '</details>' : "") +
+    '<div class="grid" style="margin-top:10px"><label>Firma ara<input id="control-query" type="search" placeholder="Firma adı veya kodu yazın…"></label>' +
+    '<label>Duruma göre filtrele<select id="control-result">' +
     opt([["", "Tümü"], ...strings(config.results)]) + '</select></label></div><div id="control-results-list"></div>';
   $("control-query").oninput = $("control-result").onchange = () => { resultPage = 1; paintControlRows(); };
   paintControlRows();
@@ -303,8 +353,9 @@ function paintControlRows() {
 
 function sourceRows(role, src, used) {
   if (!src) return "";
-  return '<div><h3>' + esc(role.toUpperCase() + " kaynağı") + '</h3><p>' + esc(src.name + " / " + src.sheet) + '</p>' +
-    (src.rows.length ? table(["Satır", "Hesaba dahil", ...src.header], txt(src.rows.map(r => [r.number, used.includes(r.number) ? "Evet" : "Hayır", ...src.header.map((_, i) => r.raw[i] || "")]))) : empty("Bu kaynakta gruba bağlı satır yok.")) + '</div>';
+  const label = role === "a" ? "Bizim kayıtlarımız" : "Karşı tarafın kayıtları";
+  return '<div class="source-block"><h3>' + esc(label) + '</h3><p class="muted">' + esc(src.name + " / " + src.sheet) + '</p>' +
+    (src.rows.length ? table(["Satır", "Hesaba dahil", ...src.header], txt(src.rows.map(r => [r.number, used.includes(r.number) ? "Evet" : "Hayır", ...src.header.map((_, i) => r.raw[i] || "")]))) : empty("Bu dosyada bu firmaya ait kayıt yok.")) + '</div>';
 }
 
 async function showDetail(id, scroll = false) {
