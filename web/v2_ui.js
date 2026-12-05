@@ -37,27 +37,13 @@
     }
   }
 
-  // 2. Results screen: "Ne değişti?" + Resolution cards
+  // 2. Results screen: silently load rule-based resolution cards for Detail view
   async function loadResultsV2() {
     if (!current) return;
-    let bar = $("results-v2-bar");
-    if (!bar) {
-      bar = document.createElement("div");
-      bar.id = "results-v2-bar";
-      bar.className = "panel";
-      $("results").prepend(bar);
-    }
     try {
       const resolved = await api("v2/resolve", { run_id: current.id });
       lastResolvedCards = {};
       Object.values(resolved.cards || {}).flat().forEach(c => { lastResolvedCards[c.finding_id] = c; });
-      bar.innerHTML =
-        '<div class="actions">' +
-        '<button type="button" id="v2-what-changed-btn" class="primary">Ne değişti? (önceki kontrol)</button>' +
-        '<button type="button" data-go="mail">Mutabakat e-postası hazırla (SMTP)</button>' +
-        '<button type="button" data-go="followup">Fark takibi ve karşı taraf</button>' +
-        '<button type="button" data-go="closing">Kapanış özetine git</button></div>' +
-        '<div id="v2-what-changed-out"></div>';
     } catch (_) {}
   }
 
@@ -74,17 +60,21 @@
     const card = lastResolvedCards[id];
     if (!card) return;
     const box = document.createElement("div");
-    box.className = "panel";
+    box.className = "panel wizard-panel";
     box.innerHTML =
-      '<div class="daily-top"><h2>Çözüm Kartı (Kural Tabanlı)</h2>' +
-      '<span class="badge ' + (card.certainty === "kanıtlı" ? "badge-due" : "badge-unclaimed") + '">' + esc(card.certainty) + '</span></div>' +
-      '<p><strong>Sıradaki somut adım:</strong> ' + esc(card.next_step) + '</p>' +
-      '<p><strong>Doğrulama için gerekli dosya/kanıt:</strong> ' + esc(card.required_document) + '</p>' +
-      '<p><strong>Kapanış koşulu:</strong> ' + esc(card.closing_condition) + '</p>' +
+      '<div class="daily-top"><div><h2>' + esc(card.title || "Cari Detayı") + '</h2>' +
+      '<p class="muted">' + esc(card.next_step) + '</p></div>' +
+      '<button type="button" class="primary" data-detail-wizard="' + esc(id) + '">İleri: E-postayı hazırla</button></div>' +
+      '<p><strong>Gerekli belge:</strong> ' + esc(card.required_document) + '</p>' +
+      '<details><summary>Paylaşım paketi ve kapanış koşulu</summary>' +
+      '<p class="muted" style="margin-top:8px">' + esc(card.closing_condition) + '</p>' +
       '<div class="actions">' +
-      '<button type="button" class="primary" data-v2-package="' + esc(card.token) + '">Karşı taraf paylaşım paketi oluştur (HTML/XLSX)</button>' +
-      '<button type="button" data-v2-package-xlsx="' + esc(card.token) + '">Paket XLSX indir</button></div>';
+      '<button type="button" data-v2-package="' + esc(card.token) + '">Paylaşım paketi oluştur</button>' +
+      '<button type="button" data-v2-package-xlsx="' + esc(card.token) + '" class="btn-ghost">Paket Excel indir</button></div></details>';
     $("detail-view").prepend(box);
+    box.querySelector("[data-detail-wizard]")?.addEventListener("click", action(async () => {
+      await window.startMailWizard(current.id, id);
+    }));
     try {
       const rr = await api("ai-rank-reasons", { run: current.id, id });
       const exp = rr.explain;
@@ -92,39 +82,22 @@
         const ep = document.createElement("div");
         ep.className = "panel";
         const rowsHtml = table(
-          ["Belge", "Tür", "A satır", "B satır", "Tutar", "Kapsam", "Açıklama"],
-          txt(exp.aday.map(c => [c.belge || "—", exp.turler[c.tur] || c.tur, (c.a || []).join(","), (c.b || []).join(","), c.tutar == null ? "—" : money(c.tutar), c.kapsam, c.aciklama]))
+          ["Belge", "Neden", "Tutar", "Açıklama"],
+          txt(exp.aday.map(c => [c.belge || "—", exp.turler[c.tur] || c.tur, c.tutar == null ? "—" : money(c.tutar), c.aciklama]))
         );
         const aiHtml = rr.available && (rr.siralama || []).length
-          ? '<h3>Yerel Model Sıralaması (yalnız öneri)</h3><ul>' +
-            rr.siralama.map(s => '<li><strong>#' + (s.aday_no + 1) + ' (' + esc(s.guven) + ')</strong> ' + esc(s.belge || s.tur) + ': ' + esc(s.aciklama) + '</li>').join("") +
-            '</ul><div class="actions"><button type="button" data-ai-fb="kabul" data-ai-sid="' + esc(rr.suggestion_id || "") + '">Sıralamayı kabul et</button>' +
-            '<button type="button" data-ai-fb="red" data-ai-sid="' + esc(rr.suggestion_id || "") + '">Reddet</button></div>'
-          : '<p class="muted">Kural tabanlı neden adayları gösteriliyor (yerel Ollama asistanı kapalı veya kullanılamıyor).</p>';
-        ep.innerHTML = '<h2>Olası Nedenler (Kural Tabanlı Kanıt)</h2><p class="muted">' + esc(exp.uyari) + '</p>' + rowsHtml + aiHtml;
+          ? '<h3>Önerilen Sıralama</h3><ul>' +
+            rr.siralama.map(s => '<li><strong>#' + (s.aday_no + 1) + '</strong> ' + esc(s.belge || s.tur) + ': ' + esc(s.aciklama) + '</li>').join("") +
+            '</ul><div class="actions"><button type="button" data-ai-fb="kabul" data-ai-sid="' + esc(rr.suggestion_id || "") + '">Kabul et</button>' +
+            '<button type="button" data-ai-fb="red" data-ai-sid="' + esc(rr.suggestion_id || "") + '" class="btn-ghost">Reddet</button></div>'
+          : "";
+        ep.innerHTML = '<h2>Farkın Olası Nedenleri</h2>' + rowsHtml + aiHtml;
         $("detail-view").prepend(ep);
-      }
-      const pv = await api("mail-preview", { run: current.id, id }).catch(() => null);
-      if (pv) {
-        window._lastMailPreview = pv;
-        const mp = document.createElement("div");
-        mp.className = "panel";
-        mp.innerHTML =
-          '<h2>Mutabakat E-posta Metni (Özet ve Değerlendirme)</h2>' +
-          '<p class="muted">Metin bu bulgunun sonucundan ve yukarıdaki kanıtlı nedenlerden otomatik hazırlandı. Rakamlar yalnızca kayıtlardan gelir.</p>' +
-          '<p><strong>Konu:</strong> ' + esc(pv.subject) + '</p>' +
-          '<pre style="white-space:pre-wrap;background:#f8fafc;padding:12px;border-radius:8px;border:1px solid #e2e8f0">' + esc(pv.body) + '</pre>' +
-          '<p class="muted">Alıcı: ' + esc((pv.to || []).join(", ") || "rehberde adres yok") + '</p>' +
-          '<div class="actions"><button type="button" class="primary" data-mail-copy-preview="1">Konu ve metni kopyala</button>' +
-          '<button type="button" data-mail-quick="draft" data-run="' + esc(current.id) + '" data-row="' + esc(id) + '">Taslak oluştur</button>' +
-          ((pv.to || []).length ? '<button type="button" data-mail-quick="send" data-run="' + esc(current.id) + '" data-row="' + esc(id) + '">Taslak oluştur ve gönder</button>' : '') +
-          '</div>';
-        $("detail-view").prepend(mp);
       }
     } catch (_) {}
   };
 
-  // 3. Follow-up & Counterparty Page
+  // 3. E-posta Takibi Page (Sent emails, replies, reminders + open findings)
   async function renderFollowupPage() {
     const host = $("followup-view");
     if (!host) return;
@@ -136,48 +109,51 @@
     const overdueSet = new Set((overdueRes.overdue_items || []).map(x => x.package_id));
 
     const queueGroups = Object.entries(queueRes.queue || {}).map(([cur, cards]) =>
-      '<h3>' + esc(cur) + ' Öncelik Kuyruğu (' + cards.length + ' bulgu)</h3>' +
+      '<h3>' + esc(cur) + ' Açık Farklar (' + cards.length + ')</h3>' +
       table(
-        ["Cari", "Unvan", "Fark", "Durum", "Sonraki adım", ""],
+        ["Cari", "Fark", "Sonraki adım", ""],
         cards.map(c => [
-          esc(c.token), esc(c.title), esc(money(c.delta) + " " + cur), esc(c.certainty), esc(c.next_step),
+          '<strong>' + esc(c.title) + '</strong><br><small class="muted">' + esc(c.token) + '</small>',
+          esc(money(c.delta) + " " + cur), esc(c.next_step),
           '<button type="button" data-open-finding="' + esc(c.finding_id) + '">İncele</button>'
         ])
       )
-    ).join("") || empty("Açık takip bulgusu yok.");
+    ).join("") || empty("Açık fark bulunmuyor.");
 
     const pkgRows = pkgs.map(p => [
-      esc(p.id.slice(0, 8)),
       esc(p.title + " (" + p.token + ")"),
       esc(money(p.expected_delta_kurus) + " " + p.currency),
       '<span class="badge ' + (overdueSet.has(p.id) ? "badge-overdue" : "badge-due") + '">' + esc(p.status + (overdueSet.has(p.id) ? " · Gecikmiş" : "")) + '</span>',
       esc(p.due_date || "—"),
-      esc((p.responses || []).length),
-      (p.status === "oluşturuldu" ? '<button type="button" data-mark-sent="' + esc(p.id) + '">Gönderildi işaretle</button> ' : '') +
+      (p.status === "oluşturuldu" ? '<button type="button" data-mark-sent="' + esc(p.id) + '">Gönderildi</button> ' : '') +
       '<button type="button" data-import-resp="' + esc(p.id) + '" data-resp-cur="' + esc(p.currency) + '">Yanıt gir</button>'
     ]);
 
     host.innerHTML =
-      '<div class="panel"><div class="daily-top"><h2>Açık Bulgu Kuyruğu</h2>' +
-      '<div class="actions"><button type="button" class="primary" data-go="mail">Mutabakat e-postaları (Taslak / SMTP / Yanıt)</button>' +
-      '<button type="button" id="fu-bulk-zip-btn">Toplu paket ZIP indir</button>' +
-      '<button type="button" id="fu-verify-demo-btn">Demo düzeltme doğrulamasını çalıştır</button></div></div>' +
-      '<p class="muted">Sıralama kuralı: ' + esc(queueRes.sort_rule || "") + ' (para birimleri çevrilmeden ayrı gruplanır).</p>' +
-      queueGroups + '</div>' +
-      '<div class="panel"><h2>Karşı Taraf Paylaşım Paketleri ve Yanıtlar</h2>' +
-      '<p class="muted">Otomatik gönderim yapılmaz. Paket oluşturulduktan sonra gönderdiğinizde "Gönderildi işaretle" ile kaydedin. Karşı taraf yanıtı bulguyu otomatik kapatmaz.</p>' +
-      '<label class="check"><input type="checkbox" id="fu-only-overdue"> Yalnızca hedef tarihi geçen (geciken) paketleri göster</label>' +
-      '<div id="fu-pkg-table">' + (pkgRows.length ? table(["ID", "Cari", "Fark", "Durum", "Hedef tarih", "Yanıt", "İşlem"], pkgRows) : empty("Henüz karşı taraf paketi oluşturulmadı.")) + '</div>' +
-      '<div id="fu-resp-box"></div></div>';
+      '<div id="followup-mail-host"></div>' +
+      '<div class="panel subtle-panel"><details>' +
+      '<summary>Açık Farklar ve Paylaşım Paketleri</summary>' +
+      '<div class="actions" style="margin-top:10px">' +
+      '<button type="button" id="fu-bulk-zip-btn">Toplu paylaşım paketi indir (ZIP)</button>' +
+      '<button type="button" id="fu-verify-demo-btn" class="btn-ghost">Demo düzeltmesini doğrula</button></div>' +
+      queueGroups +
+      '<hr class="divider"><h3>Karşı Taraf Paylaşım Paketleri</h3>' +
+      '<label class="check"><input type="checkbox" id="fu-only-overdue"> Yalnızca gecikenleri göster</label>' +
+      '<div id="fu-pkg-table">' + (pkgRows.length ? table(["Cari", "Fark", "Durum", "Hedef tarih", "İşlem"], pkgRows) : empty("Henüz paylaşım paketi oluşturulmadı.")) + '</div>' +
+      '<div id="fu-resp-box"></div></details></div>';
+
+    if (typeof window.renderMailTrackingSection === "function") {
+      await window.renderMailTrackingSection($("followup-mail-host"));
+    }
 
     $("fu-only-overdue").onchange = e => {
       const filtered = e.target.checked ? pkgs.filter(p => overdueSet.has(p.id)) : pkgs;
       const rows = filtered.map(p => [
-        esc(p.id.slice(0, 8)), esc(p.title + " (" + p.token + ")"), esc(money(p.expected_delta_kurus) + " " + p.currency),
-        esc(p.status), esc(p.due_date || "—"), esc((p.responses || []).length),
+        esc(p.title + " (" + p.token + ")"), esc(money(p.expected_delta_kurus) + " " + p.currency),
+        esc(p.status), esc(p.due_date || "—"),
         '<button type="button" data-import-resp="' + esc(p.id) + '" data-resp-cur="' + esc(p.currency) + '">Yanıt gir</button>'
       ]);
-      $("fu-pkg-table").innerHTML = rows.length ? table(["ID", "Cari", "Fark", "Durum", "Hedef tarih", "Yanıt", "İşlem"], rows) : empty("Filtreye uyan paket yok.");
+      $("fu-pkg-table").innerHTML = rows.length ? table(["Cari", "Fark", "Durum", "Hedef tarih", "İşlem"], rows) : empty("Filtreye uyan paket yok.");
     };
 
     $("fu-bulk-zip-btn").onclick = action(async () => {
@@ -233,49 +209,55 @@
     });
   }
 
-  // 5. Settings Page
+  // 5. Settings Page (Mail/SMTP/IMAP/KVKK/Templates/Directory + Workspace Settings)
   async function renderSettingsPage() {
     const host = $("settings-view");
     if (!host) return;
     const sourcesHtml = state.sources.length ? table(
-      ["Dosya", "Sayfa", "Geçerli satır", "Sorun", "İşlem"],
+      ["Dosya", "Sayfa", "Satır", "İşlem"],
       state.sources.map(s => [
-        esc(s.name), esc(s.sheet), esc(s.valid), esc(s.issues.length),
-        '<button type="button" data-del-src="' + esc(s.id) + '">Kapsamlı sil…</button>'
+        esc(s.name), esc(s.sheet), esc(s.valid),
+        '<button type="button" data-del-src="' + esc(s.id) + '">Sil…</button>'
       ])
     ) : empty("Kayıtlı çalışma dosyası yok.");
 
     const auditHtml = (state.audit_log || []).length ? table(
-      ["Zaman", "Aktör", "Varlık", "Eylem", "Detay"],
-      txt(state.audit_log.slice().reverse().slice(0, 30).map(e => [e.at, e.actor, e.entity + ":" + (e.entity_id || "").slice(0, 8), e.action, e.detail]))
+      ["Zaman", "Kişi", "İşlem", "Detay"],
+      txt(state.audit_log.slice().reverse().slice(0, 30).map(e => [e.at, e.actor, e.action, e.detail]))
     ) : empty("İşlem geçmişi kaydı yok.");
 
     const aiState = await api("ai-state", {}).catch(() => ({ settings: { enabled: false, host: "http://127.0.0.1:11434", model: "qwen3:8b", timeout: 60 } }));
     const ais = aiState.settings || {};
     host.innerHTML =
-      '<div class="panel"><h2>Fark Asistanı (Yerel Ollama — Varsayılan Kapalı)</h2>' +
-      '<p class="muted">Yalnız 127.0.0.1 üzerindeki yerel Ollama sunucusuna bağlanır; yanıt triyajı ve neden sıralaması için yalnızca öneri üretir, kayıt değiştirmez.</p>' +
+      '<div id="settings-mail-host"></div>' +
+      '<div class="panel subtle-panel"><details>' +
+      '<summary>Çalışma Alanı, Yedekleme ve Kullanıcı Ayarları</summary>' +
+      '<div class="grid" style="margin-top:12px">' +
+      '<label>Kullanıcı adınız<input id="set-actor-input" value="' + esc(activeActor()) + '"></label>' +
+      '<label>Yedekten geri yükle (.json)<input type="file" id="set-restore-file" accept=".json"></label></div>' +
+      '<div class="actions">' +
+      '<button type="button" id="set-backup-btn" class="primary">Yedek indir</button>' +
+      '<button type="button" id="set-backup-v2-btn" class="btn-ghost">v2 Yedek indir</button>' +
+      '<button type="button" id="set-verify-chain-btn" class="btn-ghost">Kayıt bütünlüğünü doğrula</button>' +
+      '<button type="button" id="open-reports-btn" class="btn-ghost">Testler ve Raporlar</button></div>' +
+      '<div id="set-status-out"></div>' +
+      '<hr class="divider"><h3>Kayıtlı Kontrol Şablonları (' + state.templates.length + ')</h3>' +
+      (state.templates.length ? table(["Şablon", "Şirket", "Gruplama", "Tolerans"], txt(state.templates.map(t => [t.name, t.spec.company, config.groups[t.spec.group] || t.spec.group, money(t.spec.tolerance)]))) : empty("Kayıtlı şablon yok.")) +
+      '<hr class="divider"><h3>Çalışma Dosyaları</h3>' +
+      sourcesHtml + '<div id="set-del-preview"></div>' +
+      '<hr class="divider"><h3>Yerel Fark Asistanı (İsteğe Bağlı)</h3>' +
       '<form id="ai-settings-form"><div class="grid">' +
-      '<label>Ollama adresi (yalnız 127.0.0.1)<input name="host" value="' + esc(ais.host || "http://127.0.0.1:11434") + '"></label>' +
-      '<label>Model adı<input name="model" value="' + esc(ais.model || "qwen3:8b") + '"></label>' +
+      '<label>Yerel adres<input name="host" value="' + esc(ais.host || "http://127.0.0.1:11434") + '"></label>' +
+      '<label>Model<input name="model" value="' + esc(ais.model || "qwen3:8b") + '"></label>' +
       '<label>Zaman aşımı (sn)<input name="timeout" type="number" value="' + esc(ais.timeout || 60) + '"></label></div>' +
       '<label class="check"><input type="checkbox" name="enabled"' + (ais.enabled ? " checked" : "") + '> Yerel Fark Asistanını etkinleştir</label>' +
-      '<div class="actions"><button class="primary">Asistan ayarlarını kaydet</button></div></form></div>' +
-      '<div class="panel"><h2>Kayıtlı Şablonlar (' + state.templates.length + ')</h2>' +
-      (state.templates.length ? table(["Şablon", "Şirket", "Gruplama", "Tolerans"], txt(state.templates.map(t => [t.name, t.spec.company, config.groups[t.spec.group] || t.spec.group, money(t.spec.tolerance)]))) : empty("Kayıtlı şablon yok.")) + '</div>' +
-      '<div class="panel"><h2>Yedekleme ve Geri Yükleme</h2>' +
-      '<div class="actions">' +
-      '<button type="button" id="set-backup-btn" class="primary">JSON Yedek indir</button>' +
-      '<button type="button" id="set-backup-v2-btn">v2 Yedek indir</button>' +
-      '<button type="button" id="set-verify-chain-btn">İşlem geçmişi bütünlüğünü doğrula</button></div>' +
-      '<div class="grid" style="margin-top:12px">' +
-      '<label>Aktör adı<input id="set-actor-input" value="' + esc(activeActor()) + '"></label>' +
-      '<label>Yedek dosyasından geri yükle (.json)<input type="file" id="set-restore-file" accept=".json"></label></div>' +
-      '<div id="set-status-out"></div></div>' +
-      '<div class="panel"><h2>Çalışma Dosyalarını Silme</h2>' +
-      '<p class="muted">Silme işlemi yalnızca aktif çalışma alanındaki kayıtları ve yönetilen ekleri kapsar; bağımsız yedekleriniz veya dışa aktarılmış dosyalar silinmez.</p>' +
-      sourcesHtml + '<div id="set-del-preview"></div></div>' +
-      '<div class="panel"><h2>İşlem Geçmişi (Son 30)</h2>' + auditHtml + '</div>';
+      '<div class="actions"><button>Asistan ayarlarını kaydet</button></div></form>' +
+      '<hr class="divider"><details><summary>İşlem Geçmişi (Son 30)</summary>' + auditHtml + '</details>' +
+      '</details></div>';
+
+    if (typeof window.renderMailSettingsSection === "function") {
+      await window.renderMailSettingsSection($("settings-mail-host"));
+    }
 
     $("ai-settings-form").onsubmit = action(async () => {
       const f = $("ai-settings-form");
