@@ -1,0 +1,5 @@
+Unvan;Cari kod;Vergi numarası;Şirket;Kayıt tarihi;Belge numarası;Borç;Alacak;Para birimi;İşlem durumu;Devir kaydı;Açıklama
+Demo Tedarik 13 A.Ş.;0013;1234567891;Demo Holding A.Ş. (KURGUSAL);02-10-2026;DMO-13;(100,00);0;TRY;İşlendi;Hayır;Parantez negatif + geçersiz VKN
+Demo Tedarik 13 A.Ş.;0013;2255398955;Demo Holding A.Ş. (KURGUSAL);20261003;DMO-14;100,00-;0;TRY;İşlendi;Hayır;Sonda eksi
+Demo Tedarik 13 A.Ş.;0013;2255398955;Demo Holding A.Ş. (KURGUSAL);04.10.2026 11:20;DMO-15;₺ 250,00;0;TRY;İşlendi;Hayır;TL simgesi
+Demo Tedarik 13 A.Ş.;0013;2255398955;Demo Holding A.Ş. (KURGUSAL);05.10.2026;DMO-16;1.234;0;TRY;İşlendi;Hayır;Belirsiz binlik/ondalık

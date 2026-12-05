@@ -1,0 +1,203 @@
+Unvan;Cari kod;Vergi numarası;Şirket;Kayıt tarihi;Belge numarası;Borç;Alacak;Para birimi;İşlem durumu;Devir kaydı;Açıklama
+Gıda Örnek-15 Ltd. Şti.;00115;9900000015;Örnek Şirket;06.10.2026;FTR-2026-000199;52.405,28;0,00;EUR;İşlendi;Hayır;Satış faturası
+Kimya Örnek-09 Ltd. Şti.;00109;9900000009;Örnek Şirket;01.10.2026;DEVIR-2026;42.851,94;0,00;TRY;İşlendi;Evet;Devir
+Plastik Örnek-17 Ltd. Şti.;00117;9900000017;Örnek Şirket;28.10.2026;FTR-2026-000213;60.297,43;0,00;TRY;İşlendi;Hayır;Satış faturası
+Makine Örnek-08 A.Ş.;00108;9900000008;Örnek Şirket;24.10.2026;FTR-2026-000157;33.896,21;0,00;TRY;İşlendi;Hayır;Satış faturası
+KIMYA ÖRNEK-09 LTD. ŞTI.;00109;9900000009;Örnek Şirket;09.10.2026;TAH-2026-00164;0,00;31.801,00;TRY;İşlendi;Hayır;Tahsilat
+Plastik Örnek-17 Ltd. Şti.;00117;9900000017;Örnek Şirket;22.10.2026;TAH-2026-00217;0,00;161.778,00;TRY;İşlendi;Hayır;Tahsilat
+İnşaat Örnek-04 A.Ş.;00104;9900000004;Örnek Şirket;13.10.2026;FTR-2026-000123;83.631,28;0,00;TRY;İşlendi;Hayır;Satış faturası
+TEKSTIL ÖRNEK-01 LTD. ŞTI.;00101;9900000001;Örnek Şirket;17.10.2026;FTR-2026-000101;85.558,15;0,00;TRY;İşlendi;Hayır;Satış faturası
+  Tekstil Örnek-01 Ltd. Şti.  ;00101;9900000001;Örnek Şirket;08.10.2026;FTR-2026-000102;18.469,60;0,00;TRY;İşlendi;Hayır;Satış faturası
+Mobilya Örnek-22 A.Ş.;00122;9900000022;Örnek Şirket;05.10.2026;FTR-2026-000254;7.511,04;0,00;TRY;İşlendi;Hayır;Satış faturası
+AMBALAJ ÖRNEK-07 LTD. ŞTI.;00107;9900000007;Örnek Şirket;01.10.2026;DEVIR-2026;55.102,90;0,00;TRY;İşlendi;Evet;Devir
+Lojistik Örnek-14 A.Ş.;00114;9900000014;Örnek Şirket;28.10.2026;FTR-2026-000191;77.052,96;0,00;TRY;İşlendi;Hayır;Satış faturası
+Makine Örnek-08 A.Ş.;00108;9900000008;Örnek Şirket;09.10.2026;FTR-2026-000151;87.681,74;0,00;TRY;İşlendi;Hayır;Satış faturası
+Yazılım Örnek-06 A.Ş.;00106;9900000006;Örnek Şirket;14.10.2026;FTR-2026-000139;68.685,69;0,00;TRY;İşlendi;Hayır;Satış faturası
+Ambalaj Örnek-07 Ltd. Şti.;00107;9900000007;Örnek Şirket;15.10.2026;FTR-2026-000146;82.714,98;0,00;TRY;İşlendi;Hayır;Satış faturası
+Ambalaj Örnek-07 Ltd. Şti.;00107;9900000007;Örnek Şirket;07.10.2026;FTR-2026-000144;61.637,21;0,00;TRY;İşlendi;Hayır;Satış faturası
+Makine Örnek-08 A.Ş.;00108;9900000008;Örnek Şirket;01.10.2026;DEVIR-2026;13.252,20;0,00;TRY;İşlendi;Evet;Devir
+Mobilya Örnek-10 A.Ş.;00110;9900000010;Örnek Şirket;14.10.2026;FTR-2026-000170;15.415,54;0,00;TRY;İşlendi;Hayır;Satış faturası
+MATBAA ÖRNEK-24 A.Ş.;00124;9900000024;Örnek Şirket;18.10.2026;FTR-2026-000270;31.331,92;0,00;TRY;İşlendi;Hayır;Satış faturası
+Lojistik Örnek-02 A.Ş.;00102;9900000002;Örnek Şirket;01.10.2026;DEVIR-2026;29.095,45;0,00;TRY;İşlendi;Evet;Devir
+Yazılım Örnek-18 A.Ş.;00118;9900000018;Örnek Şirket;28.10.2026;TAH-2026-00225;0,00;115.941,00;TRY;İşlendi;Hayır;Tahsilat
+Gıda Örnek-15 Ltd. Şti.;00115;9900000015;Örnek Şirket;14.10.2026;TAH-2026-00203;0,00;133.981,00;EUR;İşlendi;Hayır;Tahsilat
+Gıda Örnek-15 Ltd. Şti.;00115;9900000015;Örnek Şirket;15.10.2026;TAH-2026-00204;0,00;140.079,00;EUR;İşlendi;Hayır;Tahsilat
+MOBILYA ÖRNEK-10 A.Ş.;00110;9900000010;Örnek Şirket;19.10.2026;FTR-2026-000167;80.603,46;0,00;TRY;İşlendi;Hayır;Satış faturası
+İnşaat Örnek-04 A.Ş.;00104;9900000004;Örnek Şirket;09.10.2026;FTR-2026-000124;89.272,11;0,00;TRY;İşlendi;Hayır;Satış faturası
+OTOMOTIV ÖRNEK-11 LTD. ŞTI.;00111;9900000011;Örnek Şirket;01.10.2026;DEVIR-2026;54.159,69;0,00;TRY;İşlendi;Evet;Devir
+Plastik Örnek-17 Ltd. Şti.;00117;9900000017;Örnek Şirket;01.10.2026;FTR-2026-000212;31.860,27;0,00;TRY;İşlendi;Hayır;Satış faturası
+Kimya Örnek-09 Ltd. Şti.;00109;9900000009;Örnek Şirket;20.10.2026;FTR-2026-000161;21.520,04;0,00;TRY;İşlendi;Hayır;Satış faturası
+Yazılım Örnek-18 A.Ş.;00118;9900000018;Örnek Şirket;06.10.2026;FTR-2026-000222;74.407,53;0,00;TRY;İşlendi;Hayır;Satış faturası
+Plastik Örnek-05 Ltd. Şti.;00105;9900000005;Örnek Şirket;16.10.2026;FTR-2026-000130;73.292,96;0,00;TRY;İşlendi;Hayır;Satış faturası
+AMBALAJ ÖRNEK-19 LTD. ŞTI.;00119;9900000019;Örnek Şirket;10.10.2026;FTR2026000228;11.973,16;0,00;TRY;İşlendi;Hayır;Satış faturası
+  Otomotiv Örnek-23 Ltd. Şti.  ;00123;9900000023;Örnek Şirket;06.10.2026;FTR-2026-000261;22.256,42;0,00;TRY;İşlendi;Hayır;Satış faturası
+Gıda Örnek-15 Ltd. Şti.;00115;9900000015;Örnek Şirket;13.10.2026;FTR-2026-000198;14.446,75;0,00;EUR;İşlendi;Hayır;Satış faturası
+Plastik Örnek-05 Ltd. Şti.;00105;9900000005;Örnek Şirket;26.10.2026;TAH-2026-00134;0,00;54.468,00;TRY;İşlendi;Hayır;Tahsilat
+MOBILYA ÖRNEK-10 A.Ş.;00110;9900000010;Örnek Şirket;08.10.2026;FTR-2026-000166;92.820,65;0,00;TRY;İşlendi;Hayır;Satış faturası
+Kimya Örnek-21 Ltd. Şti.;00121;9900000021;Örnek Şirket;10.10.2026;FTR-2026-000247;56.706,76;0,00;TRY;İşlendi;Hayır;Satış faturası
+Makine Örnek-20 A.Ş.;00120;9900000020;Örnek Şirket;04.10.2026;FTR-2026-000235;21.889,38;0,00;TRY;İşlendi;Hayır;Satış faturası
+Otomotiv Örnek-23 Ltd. Şti.;00123;9900000023;Örnek Şirket;01.10.2026;DEVIR-2026;37.221,13;0,00;TRY;İşlendi;Evet;Devir
+İnşaat Örnek-04 A.Ş.;00104;9900000004;Örnek Şirket;19.10.2026;FTR-2026-000128;5.507,40;0,00;TRY;İşlendi;Hayır;Satış faturası
+MATBAA ÖRNEK-12 A.Ş.;00112;9900000012;Örnek Şirket;16.10.2026;FTR-2026-000179;86.878,87;0,00;TRY;İşlendi;Hayır;Satış faturası
+  Gıda Örnek-15 Ltd. Şti.  ;00115;9900000015;Örnek Şirket;25.10.2026;FTR-2026-000202;84.733,83;0,00;EUR;İşlendi;Hayır;Satış faturası
+Gıda Örnek-15 Ltd. Şti.;00115;9900000015;Örnek Şirket;15.10.2026;FTR-2026-000201;45.448,51;0,00;EUR;İşlendi;Hayır;Satış faturası
+YAZILIM ÖRNEK-06 A.Ş.;00106;9900000006;Örnek Şirket;26.10.2026;FTR-2026-000136;93.214,06;0,00;TRY;İşlendi;Hayır;Satış faturası
+Makine Örnek-20 A.Ş.;00120;9900000020;Örnek Şirket;18.10.2026;TAH-2026-00241;0,00;127.879,00;TRY;İşlendi;Hayır;Tahsilat
+Kimya Örnek-09 Ltd. Şti.;00109;9900000009;Örnek Şirket;08.10.2026;FTR-2026-000160;34.601,71;0,00;TRY;İşlendi;Hayır;Satış faturası
+Kimya Örnek-09 Ltd. Şti.;00109;9900000009;Örnek Şirket;26.10.2026;TAH-2026-00165;0,00;59.159,00;TRY;İşlendi;Hayır;Tahsilat
+Kimya Örnek-21 Ltd. Şti.;00121;9900000021;Örnek Şirket;15.10.2026;TAH-2026-00249;0,00;123.606,00;TRY;İşlendi;Hayır;Tahsilat
+  İnşaat Örnek-04 A.Ş.  ;00104;9900000004;Örnek Şirket;26.10.2026;FTR-2026-000127;88.153,83;0,00;TRY;İşlendi;Hayır;Satış faturası
+Otomotiv Örnek-23 Ltd. Şti.;00123;9900000023;Örnek Şirket;01.10.2026;FTR-2026-000262;92.338,04;0,00;TRY;İşlendi;Hayır;Satış faturası
+Makine Örnek-20 A.Ş.;00120;9900000020;Örnek Şirket;20.10.2026;FTR-2026-000240;37.427,75;0,00;TRY;İşlendi;Hayır;Satış faturası
+Mobilya Örnek-22 A.Ş.;00122;9900000022;Örnek Şirket;05.10.2026;TAH-2026-00256;0,00;48.813,00;TRY;İşlendi;Hayır;Tahsilat
+Yazılım Örnek-18 A.Ş.;00118;9900000018;Örnek Şirket;25.10.2026;TAH-2026-00226;0,00;102.347,00;TRY;İşlendi;Hayır;Tahsilat
+Ambalaj Örnek-19 Ltd. Şti.;00119;9900000019;Örnek Şirket;18.10.2026;TAH-2026-00233;0,00;117.911,00;TRY;İşlendi;Hayır;Tahsilat
+Ambalaj Örnek-19 Ltd. Şti.;00119;9900000019;Örnek Şirket;28.10.2026;FTR2026000232;70.312,12;0,00;TRY;İşlendi;Hayır;Satış faturası
+Mobilya Örnek-22 A.Ş.;00122;9900000022;Örnek Şirket;12.10.2026;FTR-2026-000255;88.925,02;0,00;TRY;İşlendi;Hayır;Satış faturası
+İnşaat Örnek-04 A.Ş.;00104;9900000004;Örnek Şirket;09.10.2026;TAH-2026-00129;0,00;225.446,00;TRY;İşlendi;Hayır;Tahsilat
+Otomotiv Örnek-23 Ltd. Şti.;00123;9900000023;Örnek Şirket;25.10.2026;FTR-2026-000260;38.086,94;0,00;TRY;İşlendi;Hayır;Satış faturası
+Lojistik Örnek-02 A.Ş.;00102;9900000002;Örnek Şirket;28.10.2026;TAH-2026-00113;0,00;99.869,00;TRY;İşlendi;Hayır;Tahsilat
+Gıda Örnek-03 Ltd. Şti.;00103;9900000003;Örnek Şirket;01.10.2026;DEVIR-2026;11.402,17;0,00;TRY;İşlendi;Evet;Devir
+Lojistik Örnek-02 A.Ş.;00102;9900000002;Örnek Şirket;22.10.2026;FTR-2026-000109;83.506,46;0,00;TRY;İşlendi;Hayır;Satış faturası
+Ambalaj Örnek-19 Ltd. Şti.;00119;9900000019;Örnek Şirket;19.10.2026;FTR2026000227;47.686,99;0,00;TRY;İşlendi;Hayır;Satış faturası
+Makine Örnek-20 A.Ş.;00120;9900000020;Örnek Şirket;11.10.2026;FTR-2026-000236;60.021,73;0,00;TRY;İşlendi;Hayır;Satış faturası
+İnşaat Örnek-16 A.Ş.;00116;9900000016;Örnek Şirket;27.10.2026;FTR-2026-000207;47.191,49;0,00;TRY;İşlendi;Hayır;Satış faturası
+Mobilya Örnek-22 A.Ş.;00122;9900000022;Örnek Şirket;09.10.2026;TAH-2026-00257;0,00;45.736,00;TRY;İşlendi;Hayır;Tahsilat
+Yazılım Örnek-18 A.Ş.;00118;9900000018;Örnek Şirket;04.10.2026;FTR-2026-000221;45.493,65;0,00;TRY;İşlendi;Hayır;Satış faturası
+Matbaa Örnek-24 A.Ş.;00124;9900000024;Örnek Şirket;05.10.2026;TAH-2026-00275;0,00;100.382,00;TRY;İşlendi;Hayır;Tahsilat
+İnşaat Örnek-04 A.Ş.;00104;9900000004;Örnek Şirket;26.10.2026;FTR-2026-000122;86.202,90;0,00;TRY;İşlendi;Hayır;Satış faturası
+  Otomotiv Örnek-23 Ltd. Şti.  ;00123;9900000023;Örnek Şirket;13.10.2026;FTR-2026-000264;94.346,46;0,00;TRY;İşlendi;Hayır;Satış faturası
+  Gıda Örnek-03 Ltd. Şti.  ;00103;9900000003;Örnek Şirket;12.10.2026;FTR-2026-000119;63.131,85;0,00;TRY;İşlendi;Hayır;Satış faturası
+Matbaa Örnek-12 A.Ş.;00112;9900000012;Örnek Şirket;22.10.2026;FTR-2026-000180;56.239,01;0,00;TRY;İşlendi;Hayır;Satış faturası
+Yazılım Örnek-06 A.Ş.;00106;9900000006;Örnek Şirket;26.10.2026;FTR-2026-000138;81.594,89;0,00;TRY;İşlendi;Hayır;Satış faturası
+Yazılım Örnek-18 A.Ş.;00118;9900000018;Örnek Şirket;22.10.2026;FTR-2026-000223;19.039,84;0,00;TRY;İşlendi;Hayır;Satış faturası
+Lojistik Örnek-14 A.Ş.;00114;9900000014;Örnek Şirket;07.10.2026;FTR-2026-000194;90.158,60;0,00;TRY;İşlendi;Hayır;Satış faturası
+Lojistik Örnek-02 A.Ş.;00102;9900000002;Örnek Şirket;09.10.2026;FTR-2026-000111;67.892,02;0,00;TRY;İşlendi;Hayır;Satış faturası
+İnşaat Örnek-16 A.Ş.;00116;9900000016;Örnek Şirket;26.10.2026;FTR-2026-000206;89.279,87;0,00;TRY;İşlendi;Hayır;Satış faturası
+  Tekstil Örnek-01 Ltd. Şti.  ;00101;9900000001;Örnek Şirket;01.10.2026;DEVIR-2026;14.992,50;0,00;TRY;İşlendi;Evet;Devir
+Makine Örnek-08 A.Ş.;00108;9900000008;Örnek Şirket;03.10.2026;FTR-2026-000154;81.637,40;0,00;TRY;İşlendi;Hayır;Satış faturası
+MATBAA ÖRNEK-24 A.Ş.;00124;9900000024;Örnek Şirket;01.10.2026;DEVIR-2026;45.168,28;0,00;TRY;İşlendi;Evet;Devir
+Tekstil Örnek-13 Ltd. Şti.;00113;9900000013;Örnek Şirket;15.10.2026;FTR-2026-000186;57.691,71;0,00;TRY;İşlendi;Hayır;Satış faturası
+Gıda Örnek-03 Ltd. Şti.;00103;9900000003;Örnek Şirket;21.10.2026;FTR-2026-000117;24.887,14;0,00;TRY;İşlendi;Hayır;Satış faturası
+Yazılım Örnek-06 A.Ş.;00106;9900000006;Örnek Şirket;23.10.2026;FTR-2026-000137;85.454,78;0,00;TRY;İşlendi;Hayır;Satış faturası
+Tekstil Örnek-13 Ltd. Şti.;00113;9900000013;Örnek Şirket;18.10.2026;FTR-2026-000188;12.911,58;0,00;TRY;İşlendi;Hayır;Satış faturası
+Tekstil Örnek-13 Ltd. Şti.;00113;9900000013;Örnek Şirket;01.10.2026;DEVIR-2026;48.588,35;0,00;TRY;İşlendi;Evet;Devir
+Makine Örnek-08 A.Ş.;00108;9900000008;Örnek Şirket;27.10.2026;FTR-2026-000153;72.683,44;0,00;TRY;İşlendi;Hayır;Satış faturası
+Lojistik Örnek-02 A.Ş.;00102;9900000002;Örnek Şirket;07.10.2026;FTR-2026-000110;53.969,57;0,00;TRY;İşlendi;Hayır;Satış faturası
+Matbaa Örnek-12 A.Ş.;00112;9900000012;Örnek Şirket;15.10.2026;FTR-2026-000181;52.197,66;0,00;TRY;İşlendi;Hayır;Satış faturası
+Makine Örnek-20 A.Ş.;00120;9900000020;Örnek Şirket;13.10.2026;FTR-2026-000238;7.627,16;0,00;TRY;İşlendi;Hayır;Satış faturası
+Kimya Örnek-21 Ltd. Şti.;00121;9900000021;Örnek Şirket;10.10.2026;FTR-2026-000243;66.521,30;0,00;TRY;İşlendi;Hayır;Satış faturası
+İNŞAAT ÖRNEK-04 A.Ş.;00104;9900000004;Örnek Şirket;17.10.2026;FTR-2026-000126;81.644,73;0,00;TRY;İşlendi;Hayır;Satış faturası
+Gıda Örnek-15 Ltd. Şti.;00115;9900000015;Örnek Şirket;06.10.2026;FTR-2026-000200;58.974,69;0,00;EUR;İşlendi;Hayır;Satış faturası
+Tekstil Örnek-01 Ltd. Şti.;00101;9900000001;Örnek Şirket;14.10.2026;FTR-2026-000103;94.625,10;0,00;TRY;İşlendi;Hayır;Satış faturası
+Gıda Örnek-15 Ltd. Şti.;00115;9900000015;Örnek Şirket;01.10.2026;DEVIR-2026;20.603,24;0,00;EUR;İşlendi;Evet;Devir
+Makine Örnek-08 A.Ş.;00108;9900000008;Örnek Şirket;04.10.2026;FTR-2026-000156;63.347,30;0,00;TRY;İşlendi;Hayır;Satış faturası
+Mobilya Örnek-10 A.Ş.;00110;9900000010;Örnek Şirket;09.10.2026;TAH-2026-00171;0,00;129.653,00;TRY;İşlendi;Hayır;Tahsilat
+Otomotiv Örnek-11 Ltd. Şti.;00111;9900000011;Örnek Şirket;26.10.2026;FTR-2026-000173;66.749,47;0,00;TRY;İşlendi;Hayır;Satış faturası
+Ambalaj Örnek-07 Ltd. Şti.;00107;9900000007;Örnek Şirket;25.10.2026;FTR-2026-000147;87.026,33;0,00;TRY;İşlendi;Hayır;Satış faturası
+  Plastik Örnek-05 Ltd. Şti.  ;00105;9900000005;Örnek Şirket;20.10.2026;TAH-2026-09005;0,00;12.500,00;TRY;İşlendi;Hayır;Tahsilat
+Otomotiv Örnek-23 Ltd. Şti.;00123;9900000023;Örnek Şirket;22.10.2026;TAH-2026-09024;0,00;345,50;TRY;İşlendi;Hayır;Tahsilat
+Otomotiv Örnek-23 Ltd. Şti.;00123;9900000023;Örnek Şirket;22.10.2026;FTR-2026-000263;92.070,22;0,00;TRY;İşlendi;Hayır;Satış faturası
+  Tekstil Örnek-13 Ltd. Şti.  ;00113;9900000013;Örnek Şirket;20.10.2026;FTR-2026-000185;73.997,27;0,00;TRY;İşlendi;Hayır;Satış faturası
+Tekstil Örnek-01 Ltd. Şti.;00101;9900000001;Örnek Şirket;08.10.2026;FTR-2026-000106;75.253,46;0,00;TRY;İşlendi;Hayır;Satış faturası
+  Lojistik Örnek-14 A.Ş.  ;00114;9900000014;Örnek Şirket;10.10.2026;TAH-2026-00195;0,00;81.575,00;TRY;İşlendi;Hayır;Tahsilat
+Mobilya Örnek-22 A.Ş.;00122;9900000022;Örnek Şirket;06.10.2026;FTR-2026-000252;20.140,74;0,00;TRY;İşlendi;Hayır;Satış faturası
+Gıda Örnek-03 Ltd. Şti.;00103;9900000003;Örnek Şirket;18.10.2026;TAH-2026-00120;0,00;67.804,00;TRY;İşlendi;Hayır;Tahsilat
+MAKINE ÖRNEK-08 A.Ş.;00108;9900000008;Örnek Şirket;06.10.2026;FTR-2026-000152;77.237,48;0,00;TRY;İşlendi;Hayır;Satış faturası
+Plastik Örnek-17 Ltd. Şti.;00117;9900000017;Örnek Şirket;26.10.2026;FTR-2026-000211;92.695,91;0,00;TRY;İşlendi;Hayır;Satış faturası
+Yazılım Örnek-06 A.Ş.;00106;9900000006;Örnek Şirket;01.10.2026;FTR-2026-000141;46.386,74;0,00;TRY;İşlendi;Hayır;Satış faturası
+Otomotiv Örnek-23 Ltd. Şti.;00123;9900000023;Örnek Şirket;22.10.2026;TAH-2026-09023;0,00;1.100,00;TRY;İşlendi;Hayır;Tahsilat
+Mobilya Örnek-22 A.Ş.;00122;9900000022;Örnek Şirket;24.10.2026;FTR-2026-000251;10.669,59;0,00;TRY;İşlendi;Hayır;Satış faturası
+Yazılım Örnek-18 A.Ş.;00118;9900000018;Örnek Şirket;25.10.2026;FTR-2026-000224;11.387,81;0,00;TRY;İşlendi;Hayır;Satış faturası
+Gıda Örnek-03 Ltd. Şti.;00103;9900000003;Örnek Şirket;15.10.2026;FTR-2026-000116;49.501,59;0,00;TRY;İşlendi;Hayır;Satış faturası
+Gıda Örnek-03 Ltd. Şti.;00103;9900000003;Örnek Şirket;23.10.2026;TAH-2026-00121;0,00;109.324,00;TRY;İşlendi;Hayır;Tahsilat
+Plastik Örnek-17 Ltd. Şti.;00117;9900000017;Örnek Şirket;01.10.2026;DEVIR-2026;12.811,43;0,00;TRY;İşlendi;Evet;Devir
+PLASTIK ÖRNEK-17 LTD. ŞTI.;00117;9900000017;Örnek Şirket;12.10.2026;FTR-2026-000214;27.549,81;0,00;TRY;İşlendi;Hayır;Satış faturası
+TEKSTIL ÖRNEK-13 LTD. ŞTI.;00113;9900000013;Örnek Şirket;25.10.2026;TAH-2026-00190;0,00;120.640,00;TRY;İşlendi;Hayır;Tahsilat
+Plastik Örnek-05 Ltd. Şti.;00105;9900000005;Örnek Şirket;28.10.2026;FTR-2026-000132;39.657,62;0,00;TRY;İşlendi;Hayır;Satış faturası
+  Tekstil Örnek-01 Ltd. Şti.  ;00101;9900000001;Örnek Şirket;27.10.2026;FTR-2026-000104;93.157,51;0,00;TRY;İşlendi;Hayır;Satış faturası
+Gıda Örnek-15 Ltd. Şti.;00115;9900000015;Örnek Şirket;14.10.2026;FTR-2026-000197;90.674,39;0,00;EUR;İşlendi;Hayır;Satış faturası
+OTOMOTIV ÖRNEK-11 LTD. ŞTI.;00111;9900000011;Örnek Şirket;04.10.2026;FTR-2026-000176;3.620,93;0,00;TRY;İşlendi;Hayır;Satış faturası
+KIMYA ÖRNEK-21 LTD. ŞTI.;00121;9900000021;Örnek Şirket;10.10.2026;FTR-2026-000248;21.771,09;0,00;TRY;İşlendi;Hayır;Satış faturası
+Ambalaj Örnek-19 Ltd. Şti.;00119;9900000019;Örnek Şirket;06.10.2026;FTR2026000229;54.031,42;0,00;TRY;İşlendi;Hayır;Satış faturası
+MOBILYA ÖRNEK-10 A.Ş.;00110;9900000010;Örnek Şirket;01.10.2026;DEVIR-2026;46.271,02;0,00;TRY;İşlendi;Evet;Devir
+  Otomotiv Örnek-11 Ltd. Şti.  ;00111;9900000011;Örnek Şirket;13.10.2026;FTR-2026-000175;34.250,29;0,00;TRY;İşlendi;Hayır;Satış faturası
+Ambalaj Örnek-19 Ltd. Şti.;00119;9900000019;Örnek Şirket;06.10.2026;TAH-2026-00234;0,00;55.131,00;TRY;İşlendi;Hayır;Tahsilat
+Lojistik Örnek-14 A.Ş.;00114;9900000014;Örnek Şirket;16.10.2026;FTR-2026-000192;32.879,96;0,00;TRY;İşlendi;Hayır;Satış faturası
+  Otomotiv Örnek-23 Ltd. Şti.  ;00123;9900000023;Örnek Şirket;25.10.2026;FTR-2026-000258;41.398,88;0,00;TRY;İşlendi;Hayır;Satış faturası
+Mobilya Örnek-22 A.Ş.;00122;9900000022;Örnek Şirket;04.10.2026;FTR-2026-000253;21.833,16;0,00;TRY;İşlendi;Hayır;Satış faturası
+Plastik Örnek-05 Ltd. Şti.;00105;9900000005;Örnek Şirket;21.10.2026;FTR-2026-000133;21.720,42;0,00;TRY;İşlendi;Hayır;Satış faturası
+Yazılım Örnek-06 A.Ş.;00106;9900000006;Örnek Şirket;01.10.2026;DEVIR-2026;38.728,94;0,00;TRY;İşlendi;Evet;Devir
+Plastik Örnek-05 Ltd. Şti.;00105;9900000005;Örnek Şirket;22.10.2026;TAH-2026-00135;0,00;43.997,00;TRY;İşlendi;Hayır;Tahsilat
+AMBALAJ ÖRNEK-07 LTD. ŞTI.;00107;9900000007;Örnek Şirket;16.10.2026;FTR-2026-000143;18.540,00;0,00;TRY;İşlendi;Hayır;Satış faturası
+Tekstil Örnek-13 Ltd. Şti.;00113;9900000013;Örnek Şirket;02.10.2026;FTR-2026-000189;68.217,44;0,00;TRY;İşlendi;Hayır;Satış faturası
+Otomotiv Örnek-23 Ltd. Şti.;00123;9900000023;Örnek Şirket;09.10.2026;TAH-2026-00265;0,00;121.452,00;TRY;İşlendi;Hayır;Tahsilat
+Kimya Örnek-21 Ltd. Şti.;00121;9900000021;Örnek Şirket;01.10.2026;DEVIR-2026;47.048,88;0,00;TRY;İşlendi;Evet;Devir
+Matbaa Örnek-24 A.Ş.;00124;9900000024;Örnek Şirket;11.10.2026;FTR-2026-000267;45.510,99;0,00;TRY;İşlendi;Hayır;Satış faturası
+MAKINE ÖRNEK-20 A.Ş.;00120;9900000020;Örnek Şirket;08.10.2026;TAH-2026-00242;0,00;105.139,00;TRY;İşlendi;Hayır;Tahsilat
+Kimya Örnek-09 Ltd. Şti.;00109;9900000009;Örnek Şirket;25.10.2026;FTR-2026-000162;8.742,54;0,00;TRY;İşlendi;Hayır;Satış faturası
+Ambalaj Örnek-19 Ltd. Şti.;00119;9900000019;Örnek Şirket;09.10.2026;FTR2026000230;45.014,76;0,00;TRY;İşlendi;Hayır;Satış faturası
+Otomotiv Örnek-23 Ltd. Şti.;00123;9900000023;Örnek Şirket;22.10.2026;FTR-2026-000259;71.879,63;0,00;TRY;İşlendi;Hayır;Satış faturası
+Plastik Örnek-05 Ltd. Şti.;00105;9900000005;Örnek Şirket;01.10.2026;DEVIR-2026;48.890,58;0,00;TRY;İşlendi;Evet;Devir
+Yazılım Örnek-18 A.Ş.;00118;9900000018;Örnek Şirket;01.10.2026;DEVIR-2026;29.721,23;0,00;TRY;İşlendi;Evet;Devir
+Matbaa Örnek-24 A.Ş.;00124;9900000024;Örnek Şirket;27.10.2026;FTR-2026-000269;16.256,68;0,00;TRY;İşlendi;Hayır;Satış faturası
+Gıda Örnek-15 Ltd. Şti.;00115;9900000015;Örnek Şirket;14.10.2026;FTR-2026-000196;47.019,40;0,00;EUR;İşlendi;Hayır;Satış faturası
+Ambalaj Örnek-07 Ltd. Şti.;00107;9900000007;Örnek Şirket;26.10.2026;FTR-2026-000148;84.659,12;0,00;TRY;İşlendi;Hayır;Satış faturası
+Makine Örnek-08 A.Ş.;00108;9900000008;Örnek Şirket;16.10.2026;FTR-2026-000155;45.955,59;0,00;TRY;İşlendi;Hayır;Satış faturası
+İnşaat Örnek-16 A.Ş.;00116;9900000016;Örnek Şirket;01.10.2026;DEVIR-2026;42.294,31;0,00;TRY;İşlendi;Evet;Devir
+Tekstil Örnek-01 Ltd. Şti.;00101;9900000001;Örnek Şirket;24.10.2026;TAH-2026-00107;0,00;101.048,00;TRY;İşlendi;Hayır;Tahsilat
+  Ambalaj Örnek-07 Ltd. Şti.  ;00107;9900000007;Örnek Şirket;18.10.2026;FTR-2026-000149;74.101,61;0,00;TRY;İşlendi;Hayır;Satış faturası
+İnşaat Örnek-04 A.Ş.;00104;9900000004;Örnek Şirket;19.10.2026;FTR-2026-000125;71.708,62;0,00;TRY;İşlendi;Hayır;Satış faturası
+Tekstil Örnek-13 Ltd. Şti.;00113;9900000013;Örnek Şirket;22.10.2026;FTR-2026-000187;40.395,69;0,00;TRY;İşlendi;Hayır;Satış faturası
+Kimya Örnek-21 Ltd. Şti.;00121;9900000021;Örnek Şirket;02.10.2026;FTR-2026-000244;61.030,22;0,00;TRY;İşlendi;Hayır;Satış faturası
+Yazılım Örnek-18 A.Ş.;00118;9900000018;Örnek Şirket;05.10.2026;FTR-2026-000219;94.486,72;0,00;TRY;İşlendi;Hayır;Satış faturası
+Matbaa Örnek-24 A.Ş.;00124;9900000024;Örnek Şirket;06.10.2026;TAH-2026-00274;0,00;102.709,00;TRY;İşlendi;Hayır;Tahsilat
+Yazılım Örnek-06 A.Ş.;00106;9900000006;Örnek Şirket;10.10.2026;FTR-2026-000140;35.229,12;0,00;TRY;İşlendi;Hayır;Satış faturası
+Ambalaj Örnek-19 Ltd. Şti.;00119;9900000019;Örnek Şirket;01.10.2026;DEVIR-2026;47.498,92;0,00;TRY;İşlendi;Evet;Devir
+Gıda Örnek-03 Ltd. Şti.;00103;9900000003;Örnek Şirket;01.10.2026;FTR-2026-000118;53.091,38;0,00;TRY;İşlendi;Hayır;Satış faturası
+Yazılım Örnek-06 A.Ş.;00106;9900000006;Örnek Şirket;09.10.2026;TAH-2026-00142;0,00;162.868,00;TRY;İşlendi;Hayır;Tahsilat
+MATBAA ÖRNEK-12 A.Ş.;00112;9900000012;Örnek Şirket;04.10.2026;FTR-2026-000182;55.950,89;0,00;TRY;İşlendi;Hayır;Satış faturası
+Otomotiv Örnek-11 Ltd. Şti.;00111;9900000011;Örnek Şirket;03.10.2026;FTR-2026-000177;66.571,75;0,00;TRY;İşlendi;Hayır;Satış faturası
+Tekstil Örnek-13 Ltd. Şti.;00113;9900000013;Örnek Şirket;02.11.2026;FTR-2026-009013;31.800,00;0,00;TRY;İşlendi;Hayır;Satış faturası
+Matbaa Örnek-24 A.Ş.;00124;9900000024;Örnek Şirket;21.10.2026;FTR-2026-000268;24.512,85;0,00;TRY;İşlendi;Hayır;Satış faturası
+Matbaa Örnek-24 A.Ş.;00124;9900000024;Örnek Şirket;27.10.2026;FTR-2026-000272;87.492,72;0,00;TRY;İşlendi;Hayır;Satış faturası
+Makine Örnek-20 A.Ş.;00120;9900000020;Örnek Şirket;01.10.2026;DEVIR-2026;6.927,50;0,00;TRY;İşlendi;Evet;Devir
+Plastik Örnek-17 Ltd. Şti.;00117;9900000017;Örnek Şirket;28.10.2026;TAH-2026-00218;0,00;100.530,00;TRY;İşlendi;Hayır;Tahsilat
+Mobilya Örnek-22 A.Ş.;00122;9900000022;Örnek Şirket;01.10.2026;DEVIR-2026;33.729,62;0,00;TRY;İşlendi;Evet;Devir
+İNŞAAT ÖRNEK-04 A.Ş.;00104;9900000004;Örnek Şirket;01.10.2026;DEVIR-2026;14.768,36;0,00;TRY;İşlendi;Evet;Devir
+  Makine Örnek-20 A.Ş.  ;00120;9900000020;Örnek Şirket;20.10.2026;FTR-2026-000239;54.276,69;0,00;TRY;İşlendi;Hayır;Satış faturası
+Otomotiv Örnek-23 Ltd. Şti.;00123;9900000023;Örnek Şirket;05.10.2026;TAH-2026-00266;0,00;128.044,00;TRY;İşlendi;Hayır;Tahsilat
+Mobilya Örnek-10 A.Ş.;00110;9900000010;Örnek Şirket;20.10.2026;FTR-2026-000168;23.264,43;0,00;TRY;İşlendi;Hayır;Satış faturası
+YAZILIM ÖRNEK-18 A.Ş.;00118;9900000018;Örnek Şirket;26.10.2026;FTR-2026-000220;18.271,44;0,00;TRY;İşlendi;Hayır;Satış faturası
+Plastik Örnek-17 Ltd. Şti.;00117;9900000017;Örnek Şirket;07.10.2026;FTR-2026-000215;91.574,96;0,00;TRY;İşlendi;Hayır;Satış faturası
+Kimya Örnek-21 Ltd. Şti.;00121;9900000021;Örnek Şirket;05.10.2026;TAH-2026-00250;0,00;119.317,00;TRY;İşlendi;Hayır;Tahsilat
+Kimya Örnek-21 Ltd. Şti.;00121;9900000021;Örnek Şirket;23.10.2026;FTR-2026-000246;48.466,27;0,00;TRY;İşlendi;Hayır;Satış faturası
+Gıda Örnek-03 Ltd. Şti.;00103;9900000003;Örnek Şirket;10.10.2026;FTR-2026-000115;91.522,28;0,00;TRY;İşlendi;Hayır;Satış faturası
+Lojistik Örnek-14 A.Ş.;00114;9900000014;Örnek Şirket;05.10.2026;FTR-2026-000193;4.684,26;0,00;TRY;İşlendi;Hayır;Satış faturası
+Lojistik Örnek-02 A.Ş.;00102;9900000002;Örnek Şirket;16.10.2026;TAH-2026-00112;0,00;124.539,00;TRY;İşlendi;Hayır;Tahsilat
+Ambalaj Örnek-19 Ltd. Şti.;00119;9900000019;Örnek Şirket;01.10.2026;FTR2026000231;11.799,35;0,00;TRY;İşlendi;Hayır;Satış faturası
+Ambalaj Örnek-07 Ltd. Şti.;00107;9900000007;Örnek Şirket;14.10.2026;TAH-2026-00150;0,00;154.579,00;TRY;İşlendi;Hayır;Tahsilat
+Mobilya Örnek-10 A.Ş.;00110;9900000010;Örnek Şirket;10.10.2026;FTR-2026-000169;85.928,19;0,00;TRY;İşlendi;Hayır;Satış faturası
+Lojistik Örnek-14 A.Ş.;00114;9900000014;Örnek Şirket;01.10.2026;DEVIR-2026;8.794,72;0,00;TRY;İşlendi;Evet;Devir
+Plastik Örnek-17 Ltd. Şti.;00117;9900000017;Örnek Şirket;20.10.2026;FTR-2026-000216;19.653,51;0,00;TRY;İşlendi;Hayır;Satış faturası
+Kimya Örnek-09 Ltd. Şti.;00109;9900000009;Örnek Şirket;09.10.2026;FTR-2026-000163;92.928,86;0,00;TRY;İşlendi;Hayır;Satış faturası
+Matbaa Örnek-12 A.Ş.;00112;9900000012;Örnek Şirket;10.10.2026;TAH-2026-00184;0,00;61.853,00;TRY;İşlendi;Hayır;Tahsilat
+Ambalaj Örnek-07 Ltd. Şti.;00107;9900000007;Örnek Şirket;23.10.2026;FTR-2026-000145;44.889,30;0,00;TRY;İşlendi;Hayır;Satış faturası
+İnşaat Örnek-16 A.Ş.;00116;9900000016;Örnek Şirket;26.10.2026;FTR-2026-000205;89.708,18;0,00;TRY;İşlendi;Hayır;Satış faturası
+MATBAA ÖRNEK-24 A.Ş.;00124;9900000024;Örnek Şirket;21.10.2026;FTR-2026-000271;7.626,82;0,00;TRY;İşlendi;Hayır;Satış faturası
+Matbaa Örnek-12 A.Ş.;00112;9900000012;Örnek Şirket;19.10.2026;TAH-2026-00183;0,00;93.341,00;TRY;İşlendi;Hayır;Tahsilat
+  İnşaat Örnek-16 A.Ş.  ;00116;9900000016;Örnek Şirket;12.10.2026;TAH-2026-00209;0,00;49.017,00;TRY;İşlendi;Hayır;Tahsilat
+Tekstil Örnek-01 Ltd. Şti.;00101;9900000001;Örnek Şirket;25.10.2026;FTR-2026-000105;83.610,09;0,00;TRY;İşlendi;Hayır;Satış faturası
+PLASTIK ÖRNEK-05 LTD. ŞTI.;00105;9900000005;Örnek Şirket;16.10.2026;FTR-2026-000131;25.142,86;0,00;TRY;İşlendi;Hayır;Satış faturası
+MATBAA ÖRNEK-24 A.Ş.;00124;9900000024;Örnek Şirket;11.10.2026;FTR-2026-000273;45.747,00;0,00;TRY;İşlendi;Hayır;Satış faturası
+Kimya Örnek-21 Ltd. Şti.;00121;9900000021;Örnek Şirket;01.10.2026;FTR-2026-000245;74.523,04;0,00;TRY;İşlendi;Hayır;Satış faturası
+Lojistik Örnek-02 A.Ş.;00102;9900000002;Örnek Şirket;01.10.2026;FTR-2026-000108;76.689,56;0,00;TRY;İşlendi;Hayır;Satış faturası
+Makine Örnek-08 A.Ş.;00108;9900000008;Örnek Şirket;09.10.2026;TAH-2026-00158;0,00;154.833,00;TRY;İşlendi;Hayır;Tahsilat
+Otomotiv Örnek-11 Ltd. Şti.;00111;9900000011;Örnek Şirket;17.10.2026;FTR-2026-000174;26.170,25;0,00;TRY;İşlendi;Hayır;Satış faturası
+Plastik Örnek-17 Ltd. Şti.;00117;9900000017;Örnek Şirket;14.10.2026;FTR-2026-000210;56.688,99;0,00;TRY;İşlendi;Hayır;Satış faturası
+Makine Örnek-08 A.Ş.;00108;9900000008;Örnek Şirket;05.10.2026;TAH-2026-00159;0,00;105.274,00;TRY;İşlendi;Hayır;Tahsilat
+İnşaat Örnek-16 A.Ş.;00116;9900000016;Örnek Şirket;28.10.2026;FTR-2026-000208;17.115,54;0,00;TRY;İşlendi;Hayır;Satış faturası
+MAKINE ÖRNEK-20 A.Ş.;00120;9900000020;Örnek Şirket;20.10.2026;FTR-2026-000237;77.761,60;0,00;TRY;İşlendi;Hayır;Satış faturası
+Otomotiv Örnek-11 Ltd. Şti.;00111;9900000011;Örnek Şirket;14.10.2026;FTR-2026-000172;0,00;86.428,24;TRY;İşlendi;Hayır;Satış faturası
+Matbaa Örnek-12 A.Ş.;00112;9900000012;Örnek Şirket;01.10.2026;DEVIR-2026;7.163,44;0,00;TRY;İşlendi;Evet;Devir
+OTOMOTIV ÖRNEK-11 LTD. ŞTI.;00111;9900000011;Örnek Şirket;16.10.2026;TAH-2026-00178;0,00;111.780,00;TRY;İşlendi;Hayır;Tahsilat

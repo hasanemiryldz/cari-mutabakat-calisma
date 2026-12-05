@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Muhasebe Çalışma Alanı · Cari Ekstre Mutabakatı</title>
+  <link rel="stylesheet" href="style.css?v=10">
+  <script defer src="boot.js?v=5"></script>
+  <script defer src="ui.js?v=6"></script>
+  <script defer src="mvp.js?v=4"></script>
+  <script defer src="mail.js?v=2"></script>
+  <script defer src="v2_ui.js?v=6"></script>
+</head>
+<body>
+<div id="startup" class="startup-screen"><div class="startup-card">
+  <p>Cari Ekstre Mutabakatı</p>
+  <h1 id="startup-title">Uygulamayı yerel olarak başlatın</h1>
+  <p id="startup-message">ZIP dosyasını tamamen çıkarın ve proje klasöründeki <strong>Baslat.cmd</strong> dosyasını çalıştırın.</p>
+  <a href="http://127.0.0.1:8770/">Yerel uygulamayı aç</a>
+</div></div>
+
+<div id="workspace-shell" class="shell" hidden>
+  <aside>
+    <div class="brand"><span aria-hidden="true">M</span><div>Mutabakat<small>Cari Ekstre Aracı</small></div></div>
+    <nav aria-label="Ana menü">
+      <button data-page="control" aria-current="page">Kontrol ve şablonlar</button>
+      <button data-page="results">Sonuçlar ve ay devri</button>
+      <button data-page="followup">Fark takibi ve karşı taraf</button>
+      <button data-page="closing">Kapanış özeti</button>
+      <button data-page="settings">Ayarlar</button>
+    </nav>
+    <div class="local"><i></i> Yerel · Çevrimdışı</div>
+  </aside>
+
+  <main>
+    <header>
+      <div>
+        <h1 id="title">Kontrol ve şablonlar</h1>
+        <p id="subtitle">Muhasebe ölçüsünü ve karşılaştırılabilir veri kapsamını seçin.</p>
+      </div>
+      <div class="header-right">
+        <div id="mode">Veri yüklenmedi</div>
+        <button type="button" id="open-reports-btn">Testler ve Raporlar</button>
+      </div>
+    </header>
+
+    <div id="demo-banner" class="notice" hidden>
+      <strong>KURGUSAL DEMO VERİSİ</strong> — Bu çalışma alanı tamamen kurgusal test verisi kullanır; gerçek verilerle karıştırılmaz.
+    </div>
+    <div id="message" role="status" hidden></div>
+
+    <!-- 1. KONTROL VE ŞABLONLAR -->
+    <section id="control">
+      <div class="panel" id="quick-reconcile-panel">
+        <div class="daily-top">
+          <h2>Hızlı Cari Ekstre Mutabakatı (Hedef ≤ 60 sn)</h2>
+          <div id="first-value-badge" class="badge badge-due" hidden></div>
+        </div>
+        <p class="muted">A (kendi defteriniz) ve B (karşı taraf / ikinci kaynak) dosyalarını sürükleyip bırakın. Sütun eşlemesi ve dönem kapsamı önerilir; inceleyip onayladıktan sonra karşılaştırılır.</p>
+        <div id="quick-dropzone" class="dropzone" tabindex="0">
+          <strong>İki dosyayı buraya sürükleyip bırakın (.xlsx / .csv)</strong>
+          <div class="grid" style="margin-top:12px">
+            <label id="drop-slot-a" class="file-slot">A kaynağı (Bizim defter)
+              <input id="quick-file-a" type="file" accept=".xlsx,.csv">
+              <small id="quick-name-a" class="muted">Dosya seçilmedi</small>
+            </label>
+            <label id="drop-slot-b" class="file-slot">B kaynağı (Karşı taraf / ikinci kaynak)
+              <input id="quick-file-b" type="file" accept=".xlsx,.csv">
+              <small id="quick-name-b" class="muted">Dosya seçilmedi</small>
+            </label>
+          </div>
+          <div class="actions">
+            <button type="button" id="quick-inspect-btn" class="primary">Sütunları ve kapsamı tahmin et</button>
+            <button type="button" id="quick-swap-btn">Yer değiştir (A ↔ B)</button>
+            <button type="button" id="quick-demo-btn">Tek tuşla Jüri Demosu</button>
+          </div>
+        </div>
+        <div id="quick-confirm-card" class="confirm-card" hidden></div>
+      </div>
+
+      <div class="panel">
+        <details id="advanced-control">
+          <summary>Gelişmiş kontrol ayarları (18 alanlık kapsam formu)</summary>
+          <div class="actions">
+            <button type="button" data-go="results">Kontrol geçmişi</button>
+            <button type="button" data-go="import">Tekil kaynak yükle</button>
+          </div>
+          <form id="control-form">
+            <div class="grid">
+              <label>Kayıtlı kontrol şablonu<select name="template"></select></label>
+              <label>Şirket<input name="company" required placeholder="Örn. Örnek Şirket"></label>
+              <label>A kaynağı<select name="a" required></select></label>
+              <label>B kaynağı<select name="b"></select></label>
+              <label>Kontrol başlangıcı<input type="date" name="start" required></label>
+              <label>Kontrol bitişi<input type="date" name="end" required></label>
+              <label>A kaynağı kapsam başlangıcı<input type="date" name="a_start"></label>
+              <label>A kaynağı kapsam bitişi<input type="date" name="a_end"></label>
+              <label>B kaynağı kapsam başlangıcı<input type="date" name="b_start"></label>
+              <label>B kaynağı kapsam bitişi<input type="date" name="b_end"></label>
+              <label>Dönem grubu<select name="bucket"><option value="month">Ay bazında</option><option value="asof">Bitiş tarihi itibarıyla</option></select></label>
+              <label>Cari gruplama<select name="group"></select></label>
+              <label>Hareketlerde işaret<select name="sign"><option value="debit">Borç − alacak</option><option value="credit">Alacak − borç</option></select></label>
+              <label>Para birimi<input name="currency" placeholder="Tümü ayrı ayrı"></label>
+              <label>İşlem durumları<input name="statuses" placeholder="Virgülle ayırın, boşsa tümü"></label>
+              <label>Vergi/tutar kapsamı<input name="tax_scope" placeholder="Örn. KDV dahil / ortak kapsam"></label>
+              <label>Devir kayıtları<select name="opening"><option value="none">Devir ayrımı uygulanmıyor</option><option value="exclude">Devir kayıtlarını çıkar</option><option value="include">Devir kayıtlarını dahil et</option></select></label>
+              <label>Fark toleransı<input name="tolerance" value="0" inputmode="decimal"></label>
+            </div>
+            <div id="control-source-info"></div>
+            <label class="check"><input type="checkbox" name="confirm"> Karşılaştırma kaynaklarının hesap ve tutar kapsamını doğruladım</label>
+            <label class="check"><input type="checkbox" name="reviewed"> Şablondan farklı kaynak yapısını ve yeni sütun eşlemesini kontrol ettim</label>
+            <div class="actions"><button class="primary">Kontrolü çalıştır</button></div>
+          </form>
+        </details>
+      </div>
+
+      <div class="panel">
+        <h2>Onaylı cari eşleştirmeleri</h2>
+        <p>Seçili şirket ve gruplama için B anahtarını A anahtarına bağlayın. Yalnızca yeni çalıştırmalarda uygulanır; geçmiş sonuçlar değişmez.</p>
+        <form id="alias-form">
+          <div class="grid">
+            <label>A cari anahtarı<input name="a" list="alias-keys-list" required placeholder="Dosyadan seçin veya arayın"></label>
+            <label>B cari anahtarı<input name="b" list="alias-keys-list" required placeholder="Dosyadan seçin veya arayın"></label>
+          </div>
+          <datalist id="alias-keys-list"></datalist>
+          <label class="check"><input name="approved" type="checkbox" required> Bu iki anahtarın eşleştiğini doğruladım</label>
+          <div class="actions">
+            <button type="submit" class="primary">Eşleştirmeyi kaydet</button>
+            <button type="button" id="alias-suggest-btn">Önerileri tara</button>
+            <button type="button" id="alias-preview-btn">Etkiyi önizle</button>
+          </div>
+        </form>
+        <div id="alias-suggestions"></div>
+        <div id="alias-list"></div>
+      </div>
+    </section>
+
+    <!-- TEKİL KAYNAK YÜKLEME (Gelişmiş ayarlardan açılır) -->
+    <section id="import" hidden>
+      <div class="panel">
+        <h2>Tekil kaynak yükle</h2>
+        <div class="actions"><button type="button" data-go="control">Kontrol ve şablonlara dön</button></div>
+        <div class="grid">
+          <label>Excel veya CSV dosyası<input id="file" type="file" accept=".xlsx,.csv"></label>
+          <label>Başlık satırı<input id="heading" type="number" value="1" min="1" max="50000"></label>
+          <label>Dosya rolü<select id="role"><option value="a">A kaynağı</option><option value="b">B kaynağı</option></select></label>
+          <label>İçe aktarma eşlemesi için şablon<select id="import-template"></select></label>
+        </div>
+        <div class="actions"><button id="preview" class="primary">Önizle</button><span class="muted">UTF-8 / Windows-1254 CSV veya .xlsx · En fazla 10 MB</span></div>
+        <div id="import-step" hidden>
+          <h3>Önizleme ve alan eşleştirmesi</h3>
+          <div class="grid">
+            <label>Çalışma sayfası<select id="sheet"></select></label>
+            <label>Muhasebe veri türü<select id="kind"></select></label>
+            <label>Tutar ölçüsü<select id="measure"></select></label>
+            <label>Tarih alanı<select id="datefield"><option value="date">Kayıt tarihi</option><option value="doc_date">Belge tarihi</option></select></label>
+            <label>Sayı biçimi<select id="number-format"><option value="auto">Otomatik (belirsizse uyar)</option><option value="tr">Türkçe (1.234,56)</option><option value="en">İngilizce (1,234.56)</option></select></label>
+            <label>Tarih biçimi<select id="date-format"><option value="auto">Otomatik (belirsizse uyar)</option><option value="dmy">GG/AA/YYYY</option><option value="mdy">AA/GG/YYYY</option></select></label>
+          </div>
+          <div id="preview-data"></div>
+          <div id="mapping" class="grid"></div>
+          <div class="actions"><button id="validate">Satırları doğrula</button></div>
+          <div id="validation"></div>
+          <div id="approval" hidden>
+            <label class="check"><input id="example" type="checkbox"> Kurgusal örnek veri</label>
+            <label class="check" id="partial-label" hidden><input id="partial" type="checkbox"> Yalnızca geçerli satırları içe aktar</label>
+            <div class="actions"><button id="commit" class="primary">İçe aktarmayı onayla</button></div>
+          </div>
+        </div>
+      </div>
+      <div class="panel"><h2>Kayıtlı kaynaklar</h2><div id="source-list"></div></div>
+    </section>
+
+    <!-- 2. SONUÇLAR VE AY DEVRİ -->
+    <section id="results" hidden>
+      <div class="panel">
+        <h2>Kontrol geçmişi ve kanıtlı fark nedenleri</h2>
+        <div class="actions">
+          <button type="button" data-go="control">Yeni kontrol</button>
+          <button type="button" data-go="report">Fark listesi ve Excel</button>
+          <button type="button" id="download-unexplained-btn">Açıklanamayan fark Excel</button>
+        </div>
+        <label>Çalıştırma<select id="run-choice"></select></label>
+        <div id="currency-summary-box"></div>
+        <div id="results-view"></div>
+      </div>
+      <div id="rollover-panel" class="panel" hidden></div>
+      <div id="unexplained-panel" class="panel" hidden></div>
+      <div id="detail-view" hidden></div>
+      <div class="panel">
+        <h2>Kontrolü şablon olarak kaydet</h2>
+        <p>Geçerli çalıştırmanın sütun eşlemeleri, kapsam ayarları ve seçili rapor sütunları saklanır.</p>
+        <form id="template-form">
+          <label>Şablon adı<input name="name" required></label>
+          <div class="actions"><button>Şablonu kaydet</button></div>
+        </form>
+      </div>
+    </section>
+
+    <!-- FARK LİSTESİ VE EXCEL (Bağlamsal alt görünüm) -->
+    <section id="report" hidden>
+      <div class="panel">
+        <h2>Fark listesi filtreleri ve Excel çıktısı</h2>
+        <div class="actions"><button type="button" data-go="results">Sonuçlara dön</button></div>
+        <form id="report-form">
+          <div class="grid">
+            <label>Çalıştırma<select name="run" required></select></label>
+            <label>Unvan veya cari<input name="query"></label>
+            <label>Dönem bitişi başlangıcı<input name="start" type="date"></label>
+            <label>Dönem bitişi sonu<input name="end" type="date"></label>
+            <label>Kontrol sonucu<select name="result"></select></label>
+            <label>Takip durumu<select name="status"></select></label>
+            <label>Pivot gruplaması<select name="pivot"><option value="period">Dönem</option><option value="token">Cari</option><option value="both">Cari ve dönem</option></select></label>
+          </div>
+          <details><summary>Excel ve detay sütunları</summary><div id="report-columns" class="columns"></div></details>
+          <div class="actions">
+            <button class="primary">Fark listesini oluştur</button>
+            <button type="button" id="download" disabled>Excel indir (Fark listesi)</button>
+          </div>
+        </form>
+      </div>
+      <div id="report-view"></div>
+    </section>
+
+    <!-- 3. FARK TAKİBİ VE KARŞI TARAF -->
+    <section id="followup" hidden>
+      <div id="followup-view"></div>
+    </section>
+
+    <!-- 4. KAPANIŞ ÖZETİ -->
+    <section id="closing" hidden>
+      <div id="closing-view"></div>
+    </section>
+
+    <!-- 5. AYARLAR -->
+    <section id="settings" hidden>
+      <div id="settings-view"></div>
+    </section>
+
+    <!-- MUTABAKAT E-POSTASI (Taslak / SMTP / Yanıt Döngüsü) -->
+    <section id="mail" hidden></section>
+
+    <dialog id="record-dialog" aria-label="Kayıt Detayı">
+      <div id="record-inner"></div>
+      <form method="dialog" style="margin-top:12px"><button>Kapat</button></form>
+    </dialog>
+
+    <dialog id="reports-dialog" aria-label="Testler ve Raporlar">
+      <div id="reports-dialog-body"></div>
+      <form method="dialog" style="margin-top:12px"><button>Kapat</button></form>
+    </dialog>
+  </main>
+</div>
+</body>
+</html>

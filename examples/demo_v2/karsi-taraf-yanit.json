@@ -1,0 +1,13 @@
+[
+  {
+    "token": "0002",
+    "decision": "onay",
+    "reported_amount_kurus": 250000
+  },
+  {
+    "token": "0003",
+    "decision": "itiraz",
+    "reported_amount_kurus": 124350,
+    "note": "Rakam farkı"
+  }
+]

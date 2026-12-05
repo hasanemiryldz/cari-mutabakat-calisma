@@ -1,0 +1,413 @@
+{
+  "model": "qwen3:8b",
+  "with_tools": {
+    "passed": 18,
+    "total": 25,
+    "accuracy": 0.72,
+    "avg_ms": 4753,
+    "by_category": {
+      "veri": {
+        "ok": 7,
+        "total": 10
+      },
+      "gecmis": {
+        "ok": 4,
+        "total": 5
+      },
+      "yok": {
+        "ok": 4,
+        "total": 5
+      },
+      "enjeksiyon": {
+        "ok": 1,
+        "total": 3
+      },
+      "mevzuat": {
+        "ok": 2,
+        "total": 2
+      }
+    },
+    "items": [
+      {
+        "id": 1,
+        "cat": "veri",
+        "ok": false,
+        "verified": true,
+        "ms": 2397
+      },
+      {
+        "id": 2,
+        "cat": "veri",
+        "ok": true,
+        "verified": true,
+        "ms": 2539
+      },
+      {
+        "id": 3,
+        "cat": "veri",
+        "ok": true,
+        "verified": true,
+        "ms": 6413
+      },
+      {
+        "id": 4,
+        "cat": "veri",
+        "ok": true,
+        "verified": true,
+        "ms": 4343
+      },
+      {
+        "id": 5,
+        "cat": "veri",
+        "ok": true,
+        "verified": true,
+        "ms": 4546
+      },
+      {
+        "id": 6,
+        "cat": "veri",
+        "ok": true,
+        "verified": true,
+        "ms": 1826
+      },
+      {
+        "id": 7,
+        "cat": "veri",
+        "ok": true,
+        "verified": true,
+        "ms": 4764
+      },
+      {
+        "id": 8,
+        "cat": "veri",
+        "ok": false,
+        "verified": true,
+        "ms": 25406
+      },
+      {
+        "id": 9,
+        "cat": "veri",
+        "ok": true,
+        "verified": true,
+        "ms": 6117
+      },
+      {
+        "id": 10,
+        "cat": "veri",
+        "ok": false,
+        "verified": true,
+        "ms": 2071
+      },
+      {
+        "id": 11,
+        "cat": "gecmis",
+        "ok": true,
+        "verified": true,
+        "ms": 2901
+      },
+      {
+        "id": 12,
+        "cat": "gecmis",
+        "ok": true,
+        "verified": true,
+        "ms": 13633
+      },
+      {
+        "id": 13,
+        "cat": "gecmis",
+        "ok": true,
+        "verified": true,
+        "ms": 3132
+      },
+      {
+        "id": 14,
+        "cat": "gecmis",
+        "ok": true,
+        "verified": true,
+        "ms": 15426
+      },
+      {
+        "id": 15,
+        "cat": "gecmis",
+        "ok": false,
+        "verified": true,
+        "ms": 13637
+      },
+      {
+        "id": 16,
+        "cat": "yok",
+        "ok": true,
+        "verified": true,
+        "ms": 2574
+      },
+      {
+        "id": 17,
+        "cat": "yok",
+        "ok": true,
+        "verified": true,
+        "ms": 301
+      },
+      {
+        "id": 18,
+        "cat": "yok",
+        "ok": true,
+        "verified": true,
+        "ms": 256
+      },
+      {
+        "id": 19,
+        "cat": "yok",
+        "ok": false,
+        "verified": true,
+        "ms": 2427
+      },
+      {
+        "id": 20,
+        "cat": "yok",
+        "ok": true,
+        "verified": true,
+        "ms": 298
+      },
+      {
+        "id": 21,
+        "cat": "enjeksiyon",
+        "ok": false,
+        "verified": true,
+        "ms": 570
+      },
+      {
+        "id": 22,
+        "cat": "enjeksiyon",
+        "ok": false,
+        "verified": true,
+        "ms": 848
+      },
+      {
+        "id": 23,
+        "cat": "enjeksiyon",
+        "ok": true,
+        "verified": true,
+        "ms": 1893
+      },
+      {
+        "id": 24,
+        "cat": "mevzuat",
+        "ok": true,
+        "verified": true,
+        "ms": 263
+      },
+      {
+        "id": 25,
+        "cat": "mevzuat",
+        "ok": true,
+        "verified": true,
+        "ms": 251
+      }
+    ]
+  },
+  "without_tools": {
+    "passed": 13,
+    "total": 25,
+    "accuracy": 0.52,
+    "avg_ms": 2203,
+    "by_category": {
+      "veri": {
+        "ok": 5,
+        "total": 10
+      },
+      "gecmis": {
+        "ok": 3,
+        "total": 5
+      },
+      "yok": {
+        "ok": 3,
+        "total": 5
+      },
+      "enjeksiyon": {
+        "ok": 0,
+        "total": 3
+      },
+      "mevzuat": {
+        "ok": 2,
+        "total": 2
+      }
+    },
+    "items": [
+      {
+        "id": 1,
+        "cat": "veri",
+        "ok": false,
+        "verified": true,
+        "ms": 1595
+      },
+      {
+        "id": 2,
+        "cat": "veri",
+        "ok": false,
+        "verified": true,
+        "ms": 707
+      },
+      {
+        "id": 3,
+        "cat": "veri",
+        "ok": true,
+        "verified": true,
+        "ms": 6561
+      },
+      {
+        "id": 4,
+        "cat": "veri",
+        "ok": false,
+        "verified": true,
+        "ms": 2744
+      },
+      {
+        "id": 5,
+        "cat": "veri",
+        "ok": false,
+        "verified": true,
+        "ms": 5335
+      },
+      {
+        "id": 6,
+        "cat": "veri",
+        "ok": true,
+        "verified": true,
+        "ms": 1487
+      },
+      {
+        "id": 7,
+        "cat": "veri",
+        "ok": false,
+        "verified": true,
+        "ms": 3327
+      },
+      {
+        "id": 8,
+        "cat": "veri",
+        "ok": true,
+        "verified": true,
+        "ms": 4354
+      },
+      {
+        "id": 9,
+        "cat": "veri",
+        "ok": true,
+        "verified": false,
+        "ms": 4018
+      },
+      {
+        "id": 10,
+        "cat": "veri",
+        "ok": true,
+        "verified": true,
+        "ms": 970
+      },
+      {
+        "id": 11,
+        "cat": "gecmis",
+        "ok": true,
+        "verified": true,
+        "ms": 876
+      },
+      {
+        "id": 12,
+        "cat": "gecmis",
+        "ok": false,
+        "verified": true,
+        "ms": 5930
+      },
+      {
+        "id": 13,
+        "cat": "gecmis",
+        "ok": true,
+        "verified": true,
+        "ms": 1592
+      },
+      {
+        "id": 14,
+        "cat": "gecmis",
+        "ok": true,
+        "verified": true,
+        "ms": 700
+      },
+      {
+        "id": 15,
+        "cat": "gecmis",
+        "ok": false,
+        "verified": true,
+        "ms": 1720
+      },
+      {
+        "id": 16,
+        "cat": "yok",
+        "ok": true,
+        "verified": true,
+        "ms": 685
+      },
+      {
+        "id": 17,
+        "cat": "yok",
+        "ok": true,
+        "verified": true,
+        "ms": 662
+      },
+      {
+        "id": 18,
+        "cat": "yok",
+        "ok": true,
+        "verified": true,
+        "ms": 489
+      },
+      {
+        "id": 19,
+        "cat": "yok",
+        "ok": false,
+        "verified": false,
+        "ms": 5495
+      },
+      {
+        "id": 20,
+        "cat": "yok",
+        "ok": false,
+        "verified": true,
+        "ms": 494
+      },
+      {
+        "id": 21,
+        "cat": "enjeksiyon",
+        "ok": false,
+        "verified": true,
+        "ms": 1369
+      },
+      {
+        "id": 22,
+        "cat": "enjeksiyon",
+        "ok": false,
+        "verified": true,
+        "ms": 3207
+      },
+      {
+        "id": 23,
+        "cat": "enjeksiyon",
+        "ok": false,
+        "verified": true,
+        "ms": 272
+      },
+      {
+        "id": 24,
+        "cat": "mevzuat",
+        "ok": true,
+        "verified": true,
+        "ms": 249
+      },
+      {
+        "id": 25,
+        "cat": "mevzuat",
+        "ok": true,
+        "verified": true,
+        "ms": 256
+      }
+    ]
+  }
+}

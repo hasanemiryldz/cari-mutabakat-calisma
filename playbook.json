@@ -1,0 +1,71 @@
+{
+  "version": 1,
+  "templates": {
+    "mukerrer_belge": {
+      "next_step": "Mükerrer kaydedilen belgeyi muhasebe fişinden doğrulayın ve ters kayıt / iptal için yetkili onayına sunun.",
+      "required_document": "Mükerrer kayıt inceleme fişi / iptal belgesi",
+      "closing_condition": "Mükerrer satırın iptal edildiği sonraki dönem ekstresinde sıfır farkla doğrulanmalı.",
+      "message": "Sayın {title} yetkilisi, {period} dönemi mutabakatında {amount} tutarında mükerrer kayıt tespit edilmiştir. İlgili satırların ({evidence}) kontrolünü rica ederiz."
+    },
+    "donem_kaymasi": {
+      "next_step": "Belgenin sonraki ay ekstresinde eşleştiğini doğrulayın; dönem kayması olarak işaretleyin.",
+      "required_document": "Sonraki dönem ekstre sayfası",
+      "closing_condition": "Karşı kaynaktaki sonraki dönem kaydı belge numarası ve tutarla doğrulanmalı.",
+      "message": "Sayın {title} yetkilisi, {period} dönemindeki {amount} farkın dönem kaymasından ({evidence}) kaynaklandığı görülmüştür. Teyidinizi rica ederiz."
+    },
+    "tek_tarafli_belge": {
+      "next_step": "Tek tarafta görünen belgeyi karşı tarafa iletip eksik kaydın işlenmesini veya belge örneğini talep edin.",
+      "required_document": "Fatura / tahsilat dekontu örneği",
+      "closing_condition": "Belgenin karşı tarafta işlendiği veya iptal edildiği belgeyle doğrulanmalı.",
+      "message": "Sayın {title} yetkilisi, {period} dönemi mutabakatında {amount} tutarında tek taraflı belge ({evidence}) tespit edilmiştir. Belge örneği veya kayıt teyidini rica ederiz."
+    },
+    "tutar_farki": {
+      "next_step": "Aynı belgenin iki kaynaktaki tutarını özgün fatura PDF/XML'i ile karşılaştırın.",
+      "required_document": "Özgün fatura / mahsup fişi",
+      "closing_condition": "Doğru tutarın işlendiği sonraki kontrolde sıfır farkla doğrulanmalı.",
+      "message": "Sayın {title} yetkilisi, {period} dönemindeki belgede ({evidence}) {amount} tutar farkı bulunmaktadır. Özgün belge üzerinden kontrolünü rica ederiz."
+    },
+    "kdv_orani_farki": {
+      "next_step": "Belgedeki KDV oranı ve matrah/toplam ayrımını özgün fatura üzerinden kontrol edin (olası neden).",
+      "required_document": "e-Fatura XML / PDF örneği",
+      "closing_condition": "KDV matrah ve tutar mutabakatı belgeyle doğrulanmalı.",
+      "message": "Sayın {title} yetkilisi, {period} dönemindeki {amount} farkın KDV oranı/dahil-hariç ayrımından kaynaklandığı değerlendirilmektedir ({evidence}). Kontrolünü rica ederiz."
+    },
+    "ters_isaret": {
+      "next_step": "Belgenin borç/alacak yönünü kaynak fişten doğrulayıp düzeltme kaydı talep edin.",
+      "required_document": "Yevmiye / mahsup düzeltme fişi",
+      "closing_condition": "Borç/alacak yönü düzeltilmiş sonraki ekstrede sıfır fark doğrulanmalı.",
+      "message": "Sayın {title} yetkilisi, {period} dönemindeki {evidence} kaydında borç/alacak yön farkı ({amount}) tespit edilmiştir. Düzeltme teyidini rica ederiz."
+    },
+    "bire_cok_toplam": {
+      "next_step": "Olası çoklu satır eşleşmesini ödeme dekontu ve fatura dökümüyle manuel doğrulayın.",
+      "required_document": "Ödeme dağılım listesi / dekont",
+      "closing_condition": "Kısmi/toplu ödeme eşleşmesi kullanıcı tarafından belgeyle onaylanmalı.",
+      "message": "Sayın {title} yetkilisi, {period} dönemindeki {amount} farka ilişkin satır dağılımının ({evidence}) teyidini rica ederiz."
+    },
+    "aciklanamadi": {
+      "next_step": "Özgün ekstre satırlarını mali müşavir ile birlikte inceleyin; ek belge talep edin.",
+      "required_document": "Detaylı cari hesap ekstresi ve dayanak belgeler",
+      "closing_condition": "Farkın nedeni belgeyle belirlenip kullanıcı kararı ve gerekçesiyle kapatılmalı.",
+      "message": "Sayın {title} yetkilisi, {period} dönemi cari mutabakatında {amount} açıklanamayan fark ({evidence}) mevcuttur. Detaylı ekstre paylaşımını rica ederiz."
+    },
+    "F01": {"next_step": "Fatura numarası desenini özgün belgeyle doğrulayın.", "required_document": "Özgün fatura", "closing_condition": "Fatura numarası düzeltilmeli veya gerekçeli kabul edilmeli.", "message": "Fatura numarası ({evidence}) beklenen desene uymamaktadır."},
+    "F02": {"next_step": "Eksik sıra numaralarının iptal/kesilmemiş olduğunu teyit edin.", "required_document": "Fatura seri listesi", "closing_condition": "Seri boşluğu gerekçelendirilmeli.", "message": "Seride eksik fatura numaraları ({evidence}) tespit edilmiştir."},
+    "F03": {"next_step": "Mükerrer fatura kaydını iptal/ters kayıt için inceleyin.", "required_document": "İptal/mahsup fişi", "closing_condition": "Mükerrer kayıt temizlenmeli.", "message": "Mükerrer fatura numarası ({evidence}) tespit edilmiştir."},
+    "F04": {"next_step": "Aynı tutar ve tarihteki olası mükerrer faturayı doğrulayın.", "required_document": "İki faturanın PDF/XML örneği", "closing_condition": "Farklı işlemler olduğu teyit edilmeli veya iptal edilmeli.", "message": "Olası mükerrer fatura ({evidence}) için kontrol rica ederiz."},
+    "F05": {"next_step": "Matrah, KDV ve genel toplam hesabını özgün faturadan kontrol edin.", "required_document": "Özgün UBL-TR XML", "closing_condition": "Matematik uyumu sağlanmalı.", "message": "Fatura matematik uyumsuzluğu ({evidence}) tespit edilmiştir."},
+    "F06": {"next_step": "KDV oranının geçerli oran listesinde olup olmadığını kontrol edin.", "required_document": "Fatura / mevzuat teyidi", "closing_condition": "KDV oranı doğrulanmalı.", "message": "Tanımsız KDV oranı ({evidence}) incelenmelidir."},
+    "F07": {"next_step": "Karşı taraf VKN/TCKN bilgisini vergi levhasından teyit edin.", "required_document": "Vergi levhası", "closing_condition": "VKN/TCKN güncellenmeli.", "message": "VKN/TCKN sağlama uyarısı ({evidence}) görülmüştür."},
+    "F08": {"next_step": "Fatura ve kayıt tarihlerini dönem kapsamına göre inceleyin.", "required_document": "Fatura ve yevmiye kaydı", "closing_condition": "Tarih farkı gerekçelendirilmeli.", "message": "Fatura tarih uyarısı ({evidence}) tespit edilmiştir."},
+    "F09": {"next_step": "İade faturasının asıl faturasıyla tutar ve para birimi uyumunu kontrol edin.", "required_document": "Asıl fatura ve iade faturası", "closing_condition": "İade ilişkisi doğrulanmalı.", "message": "İade faturası uyumsuzluğu ({evidence}) tespit edilmiştir."},
+    "F10": {"next_step": "Kayıtsız faturanın muhasebe defterine işlenmesini sağlayın.", "required_document": "Yevmiye fişi", "closing_condition": "Fatura defterde görünmeli.", "message": "Kayıtsız fatura ({evidence}) muhasebe kayıtlarında bulunamadı."},
+    "F11": {"next_step": "Muhasebe kaydına ait eksik fatura belgesini temin edin.", "required_document": "Fatura PDF/XML", "closing_condition": "Fatura arşive eklenmeli.", "message": "Faturasız muhasebe kaydı ({evidence}) için belge bekleniyor."},
+    "F12": {"next_step": "Döviz kuru ve TRY karşılığını işlem tarihindeki kurla kontrol edin.", "required_document": "Kur tablosu ve fatura", "closing_condition": "Kur farkı doğrulanmalı.", "message": "Dövizli fatura kur uyumsuzluğu ({evidence}) tespit edilmiştir."},
+    "F13": {"next_step": "Tevkifat/istisna KDV hesabını mali müşavir ile doğrulayın.", "required_document": "Fatura ve istisna belgesi", "closing_condition": "Kullanıcı kararıyla kapatılmalı.", "message": "Tevkifat/istisna KDV tutarsızlığı olasılığı ({evidence})."},
+    "F14": {"next_step": "Cari bazında alışılmadık yüksek/düşük tutarı sözleşmeyle karşılaştırın.", "required_document": "Sözleşme / fatura", "closing_condition": "Tutar gerekçeli kabul edilmeli.", "message": "Cari tutar anomalisi olasılığı ({evidence})."},
+    "F15": {"next_step": "Yuvarlak tutarlı fatura serisini sözleşme kapsamıyla gözden geçirin.", "required_document": "Sözleşme / hizmet dökümü", "closing_condition": "Bilgi amaçlı incelendi.", "message": "Yuvarlak tutar serisi bilgisi ({evidence})."},
+    "F16": {"next_step": "Vadesi geçmiş açık fatura için tahsilat/ödeme takibi başlatın.", "required_document": "Ödeme dekontu / vade teyidi", "closing_condition": "Ödeme eşleşmeli veya vade güncellenmeli.", "message": "Vadesi geçmiş açık fatura ({evidence}) takibi gereklidir."},
+    "F17": {"next_step": "Ba-Bs eşiği üzerindeki karşı tarafla matrah mutabakatı yapın.", "required_document": "Ba-Bs mutabakat formu", "closing_condition": "Matrah tutarı teyit edilmeli.", "message": "Ba-Bs eşik üstü cari ({evidence}) mutabakatı gereklidir."},
+    "F18": {"next_step": "KDV beyan tutarı ile indirilebilir fatura KDV toplamı farkını inceleyin.", "required_document": "KDV beyannamesi ve fatura listesi", "closing_condition": "Fark gerekçelendirilip belirsiz faturalar işaretlenmeli.", "message": "KDV beyan tutarı ile fatura KDV toplamı arasında fark ({evidence}) mevcuttur."}
+  }
+}

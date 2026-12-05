@@ -1,0 +1,12 @@
+cari_kod;unvan;fark_turu;belge;a_tutar;b_tutar;aciklama
+00103;Gıda Örnek-03 Ltd. Şti.;yalniz_A;FTR-2026-000114;16.293,28;;Fatura karşı kaynakta yok
+00105;Plastik Örnek-05 Ltd. Şti.;yalniz_B;TAH-2026-09005;;12.500,00;Tahsilat yalnız ikinci kaynakta
+00107;Ambalaj Örnek-07 Ltd. Şti.;rakam_yer_degistirme;FTR-2026-000143;18.450,00;18.540,00;18.450,00 / 18.540,00: iki basamak yer değiştirmiş
+00109;Kimya Örnek-09 Ltd. Şti.;mukerrer;FTR-2026-000160;69.203,42;34.601,71;Aynı belge A'da iki kez
+00111;Otomotiv Örnek-11 Ltd. Şti.;ters_isaret;FTR-2026-000172;86.428,24;-86.428,24;B'de borç yerine alacak
+00113;Tekstil Örnek-13 Ltd. Şti.;donem_kaymasi;FTR-2026-009013;31.800,00;31.800,00;A'da 30.10.2026, B'de 02.11.2026 kayıtlı
+00115;Gıda Örnek-15 Ltd. Şti.;para_birimi;;;;"Aynı cari B'de EUR etiketli; tutarlar aynı"
+00117;Plastik Örnek-17 Ltd. Şti.;iade_cifti;FTR-2026-009017 / IAD-2026-0017;0,00;;"Fatura ve iadesi yalnız A'da; net etki sıfır"
+00119;Ambalaj Örnek-19 Ltd. Şti.;belge_no_bicimi;FTR-2026-…;;;"B'de tirelersiz yazılmış; tutarlar aynı"
+00121;Kimya Örnek-21 Ltd. Şti.;aciklanamayan;DUZ-2026-0021;417,35;;Karşılığı olmayan düzeltme satırı
+00123;Otomotiv Örnek-23 Ltd. Şti.;kombinasyon;TAH-2026-09023 + TAH-2026-09024;;1.445,50;İki B-only tahsilat farkın tamamını açıklıyor

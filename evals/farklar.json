@@ -1,0 +1,882 @@
+[
+  {
+    "id": "F01",
+    "origin": "sentetik",
+    "expected_cause": "tek_tarafli_belge",
+    "delta": 10000,
+    "explain_candidates": [
+      {
+        "belge": "DOC-001",
+        "tur": "tek_tarafli_belge",
+        "tutar": 10000,
+        "kapsam": "tamamini",
+        "guven": "yuksek"
+      },
+      {
+        "belge": "DOC-ALT-001",
+        "tur": "belge_eksik",
+        "tutar": null,
+        "kapsam": "kismen",
+        "guven": "dusuk"
+      }
+    ]
+  },
+  {
+    "id": "F02",
+    "origin": "sentetik",
+    "expected_cause": "tutar_farki",
+    "delta": 10500,
+    "explain_candidates": [
+      {
+        "belge": "DOC-002",
+        "tur": "tutar_farki",
+        "tutar": 10500,
+        "kapsam": "tamamini",
+        "guven": "yuksek"
+      },
+      {
+        "belge": "DOC-ALT-002",
+        "tur": "belge_eksik",
+        "tutar": null,
+        "kapsam": "kismen",
+        "guven": "dusuk"
+      }
+    ]
+  },
+  {
+    "id": "F03",
+    "origin": "sentetik",
+    "expected_cause": "kdv_net_brut",
+    "delta": 11000,
+    "explain_candidates": [
+      {
+        "belge": "DOC-003",
+        "tur": "kdv_net_brut",
+        "tutar": 11000,
+        "kapsam": "tamamini",
+        "guven": "yuksek"
+      },
+      {
+        "belge": "DOC-ALT-003",
+        "tur": "belge_eksik",
+        "tutar": null,
+        "kapsam": "kismen",
+        "guven": "dusuk"
+      }
+    ]
+  },
+  {
+    "id": "F04",
+    "origin": "sentetik",
+    "expected_cause": "yinelenen_kayit",
+    "delta": 11500,
+    "explain_candidates": [
+      {
+        "belge": "DOC-004",
+        "tur": "yinelenen_kayit",
+        "tutar": 11500,
+        "kapsam": "tamamini",
+        "guven": "yuksek"
+      },
+      {
+        "belge": "DOC-ALT-004",
+        "tur": "belge_eksik",
+        "tutar": null,
+        "kapsam": "kismen",
+        "guven": "dusuk"
+      }
+    ]
+  },
+  {
+    "id": "F05",
+    "origin": "sentetik",
+    "expected_cause": "tarih_kaymasi",
+    "delta": 12000,
+    "explain_candidates": [
+      {
+        "belge": "DOC-005",
+        "tur": "tarih_kaymasi",
+        "tutar": 12000,
+        "kapsam": "tamamini",
+        "guven": "yuksek"
+      },
+      {
+        "belge": "DOC-ALT-005",
+        "tur": "belge_eksik",
+        "tutar": null,
+        "kapsam": "kismen",
+        "guven": "dusuk"
+      }
+    ]
+  },
+  {
+    "id": "F06",
+    "origin": "sentetik",
+    "expected_cause": "tek_tarafli_belge",
+    "delta": 12500,
+    "explain_candidates": [
+      {
+        "belge": "DOC-006",
+        "tur": "tek_tarafli_belge",
+        "tutar": 12500,
+        "kapsam": "tamamini",
+        "guven": "yuksek"
+      },
+      {
+        "belge": "DOC-ALT-006",
+        "tur": "belge_eksik",
+        "tutar": null,
+        "kapsam": "kismen",
+        "guven": "dusuk"
+      }
+    ]
+  },
+  {
+    "id": "F07",
+    "origin": "sentetik",
+    "expected_cause": "tutar_farki",
+    "delta": 13000,
+    "explain_candidates": [
+      {
+        "belge": "DOC-007",
+        "tur": "tutar_farki",
+        "tutar": 13000,
+        "kapsam": "tamamini",
+        "guven": "yuksek"
+      },
+      {
+        "belge": "DOC-ALT-007",
+        "tur": "belge_eksik",
+        "tutar": null,
+        "kapsam": "kismen",
+        "guven": "dusuk"
+      }
+    ]
+  },
+  {
+    "id": "F08",
+    "origin": "sentetik",
+    "expected_cause": "kdv_net_brut",
+    "delta": 13500,
+    "explain_candidates": [
+      {
+        "belge": "DOC-008",
+        "tur": "kdv_net_brut",
+        "tutar": 13500,
+        "kapsam": "tamamini",
+        "guven": "yuksek"
+      },
+      {
+        "belge": "DOC-ALT-008",
+        "tur": "belge_eksik",
+        "tutar": null,
+        "kapsam": "kismen",
+        "guven": "dusuk"
+      }
+    ]
+  },
+  {
+    "id": "F09",
+    "origin": "sentetik",
+    "expected_cause": "yinelenen_kayit",
+    "delta": 14000,
+    "explain_candidates": [
+      {
+        "belge": "DOC-009",
+        "tur": "yinelenen_kayit",
+        "tutar": 14000,
+        "kapsam": "tamamini",
+        "guven": "yuksek"
+      },
+      {
+        "belge": "DOC-ALT-009",
+        "tur": "belge_eksik",
+        "tutar": null,
+        "kapsam": "kismen",
+        "guven": "dusuk"
+      }
+    ]
+  },
+  {
+    "id": "F10",
+    "origin": "sentetik",
+    "expected_cause": "tarih_kaymasi",
+    "delta": 14500,
+    "explain_candidates": [
+      {
+        "belge": "DOC-010",
+        "tur": "tarih_kaymasi",
+        "tutar": 14500,
+        "kapsam": "tamamini",
+        "guven": "yuksek"
+      },
+      {
+        "belge": "DOC-ALT-010",
+        "tur": "belge_eksik",
+        "tutar": null,
+        "kapsam": "kismen",
+        "guven": "dusuk"
+      }
+    ]
+  },
+  {
+    "id": "F11",
+    "origin": "sentetik",
+    "expected_cause": "tek_tarafli_belge",
+    "delta": 15000,
+    "explain_candidates": [
+      {
+        "belge": "DOC-011",
+        "tur": "tek_tarafli_belge",
+        "tutar": 15000,
+        "kapsam": "tamamini",
+        "guven": "yuksek"
+      },
+      {
+        "belge": "DOC-ALT-011",
+        "tur": "belge_eksik",
+        "tutar": null,
+        "kapsam": "kismen",
+        "guven": "dusuk"
+      }
+    ]
+  },
+  {
+    "id": "F12",
+    "origin": "sentetik",
+    "expected_cause": "tutar_farki",
+    "delta": 15500,
+    "explain_candidates": [
+      {
+        "belge": "DOC-012",
+        "tur": "tutar_farki",
+        "tutar": 15500,
+        "kapsam": "tamamini",
+        "guven": "yuksek"
+      },
+      {
+        "belge": "DOC-ALT-012",
+        "tur": "belge_eksik",
+        "tutar": null,
+        "kapsam": "kismen",
+        "guven": "dusuk"
+      }
+    ]
+  },
+  {
+    "id": "F13",
+    "origin": "sentetik",
+    "expected_cause": "kdv_net_brut",
+    "delta": 16000,
+    "explain_candidates": [
+      {
+        "belge": "DOC-013",
+        "tur": "kdv_net_brut",
+        "tutar": 16000,
+        "kapsam": "tamamini",
+        "guven": "yuksek"
+      },
+      {
+        "belge": "DOC-ALT-013",
+        "tur": "belge_eksik",
+        "tutar": null,
+        "kapsam": "kismen",
+        "guven": "dusuk"
+      }
+    ]
+  },
+  {
+    "id": "F14",
+    "origin": "sentetik",
+    "expected_cause": "yinelenen_kayit",
+    "delta": 16500,
+    "explain_candidates": [
+      {
+        "belge": "DOC-014",
+        "tur": "yinelenen_kayit",
+        "tutar": 16500,
+        "kapsam": "tamamini",
+        "guven": "yuksek"
+      },
+      {
+        "belge": "DOC-ALT-014",
+        "tur": "belge_eksik",
+        "tutar": null,
+        "kapsam": "kismen",
+        "guven": "dusuk"
+      }
+    ]
+  },
+  {
+    "id": "F15",
+    "origin": "sentetik",
+    "expected_cause": "tarih_kaymasi",
+    "delta": 17000,
+    "explain_candidates": [
+      {
+        "belge": "DOC-015",
+        "tur": "tarih_kaymasi",
+        "tutar": 17000,
+        "kapsam": "tamamini",
+        "guven": "yuksek"
+      },
+      {
+        "belge": "DOC-ALT-015",
+        "tur": "belge_eksik",
+        "tutar": null,
+        "kapsam": "kismen",
+        "guven": "dusuk"
+      }
+    ]
+  },
+  {
+    "id": "F16",
+    "origin": "sentetik",
+    "expected_cause": "tek_tarafli_belge",
+    "delta": 17500,
+    "explain_candidates": [
+      {
+        "belge": "DOC-016",
+        "tur": "tek_tarafli_belge",
+        "tutar": 17500,
+        "kapsam": "tamamini",
+        "guven": "yuksek"
+      },
+      {
+        "belge": "DOC-ALT-016",
+        "tur": "belge_eksik",
+        "tutar": null,
+        "kapsam": "kismen",
+        "guven": "dusuk"
+      }
+    ]
+  },
+  {
+    "id": "F17",
+    "origin": "sentetik",
+    "expected_cause": "tutar_farki",
+    "delta": 18000,
+    "explain_candidates": [
+      {
+        "belge": "DOC-017",
+        "tur": "tutar_farki",
+        "tutar": 18000,
+        "kapsam": "tamamini",
+        "guven": "yuksek"
+      },
+      {
+        "belge": "DOC-ALT-017",
+        "tur": "belge_eksik",
+        "tutar": null,
+        "kapsam": "kismen",
+        "guven": "dusuk"
+      }
+    ]
+  },
+  {
+    "id": "F18",
+    "origin": "sentetik",
+    "expected_cause": "kdv_net_brut",
+    "delta": 18500,
+    "explain_candidates": [
+      {
+        "belge": "DOC-018",
+        "tur": "kdv_net_brut",
+        "tutar": 18500,
+        "kapsam": "tamamini",
+        "guven": "yuksek"
+      },
+      {
+        "belge": "DOC-ALT-018",
+        "tur": "belge_eksik",
+        "tutar": null,
+        "kapsam": "kismen",
+        "guven": "dusuk"
+      }
+    ]
+  },
+  {
+    "id": "F19",
+    "origin": "sentetik",
+    "expected_cause": "yinelenen_kayit",
+    "delta": 19000,
+    "explain_candidates": [
+      {
+        "belge": "DOC-019",
+        "tur": "yinelenen_kayit",
+        "tutar": 19000,
+        "kapsam": "tamamini",
+        "guven": "yuksek"
+      },
+      {
+        "belge": "DOC-ALT-019",
+        "tur": "belge_eksik",
+        "tutar": null,
+        "kapsam": "kismen",
+        "guven": "dusuk"
+      }
+    ]
+  },
+  {
+    "id": "F20",
+    "origin": "sentetik",
+    "expected_cause": "tarih_kaymasi",
+    "delta": 19500,
+    "explain_candidates": [
+      {
+        "belge": "DOC-020",
+        "tur": "tarih_kaymasi",
+        "tutar": 19500,
+        "kapsam": "tamamini",
+        "guven": "yuksek"
+      },
+      {
+        "belge": "DOC-ALT-020",
+        "tur": "belge_eksik",
+        "tutar": null,
+        "kapsam": "kismen",
+        "guven": "dusuk"
+      }
+    ]
+  },
+  {
+    "id": "F21",
+    "origin": "sentetik",
+    "expected_cause": "tek_tarafli_belge",
+    "delta": 20000,
+    "explain_candidates": [
+      {
+        "belge": "DOC-021",
+        "tur": "tek_tarafli_belge",
+        "tutar": 20000,
+        "kapsam": "tamamini",
+        "guven": "yuksek"
+      },
+      {
+        "belge": "DOC-ALT-021",
+        "tur": "belge_eksik",
+        "tutar": null,
+        "kapsam": "kismen",
+        "guven": "dusuk"
+      }
+    ]
+  },
+  {
+    "id": "F22",
+    "origin": "sentetik",
+    "expected_cause": "tutar_farki",
+    "delta": 20500,
+    "explain_candidates": [
+      {
+        "belge": "DOC-022",
+        "tur": "tutar_farki",
+        "tutar": 20500,
+        "kapsam": "tamamini",
+        "guven": "yuksek"
+      },
+      {
+        "belge": "DOC-ALT-022",
+        "tur": "belge_eksik",
+        "tutar": null,
+        "kapsam": "kismen",
+        "guven": "dusuk"
+      }
+    ]
+  },
+  {
+    "id": "F23",
+    "origin": "sentetik",
+    "expected_cause": "kdv_net_brut",
+    "delta": 21000,
+    "explain_candidates": [
+      {
+        "belge": "DOC-023",
+        "tur": "kdv_net_brut",
+        "tutar": 21000,
+        "kapsam": "tamamini",
+        "guven": "yuksek"
+      },
+      {
+        "belge": "DOC-ALT-023",
+        "tur": "belge_eksik",
+        "tutar": null,
+        "kapsam": "kismen",
+        "guven": "dusuk"
+      }
+    ]
+  },
+  {
+    "id": "F24",
+    "origin": "sentetik",
+    "expected_cause": "yinelenen_kayit",
+    "delta": 21500,
+    "explain_candidates": [
+      {
+        "belge": "DOC-024",
+        "tur": "yinelenen_kayit",
+        "tutar": 21500,
+        "kapsam": "tamamini",
+        "guven": "yuksek"
+      },
+      {
+        "belge": "DOC-ALT-024",
+        "tur": "belge_eksik",
+        "tutar": null,
+        "kapsam": "kismen",
+        "guven": "dusuk"
+      }
+    ]
+  },
+  {
+    "id": "F25",
+    "origin": "sentetik",
+    "expected_cause": "tarih_kaymasi",
+    "delta": 22000,
+    "explain_candidates": [
+      {
+        "belge": "DOC-025",
+        "tur": "tarih_kaymasi",
+        "tutar": 22000,
+        "kapsam": "tamamini",
+        "guven": "yuksek"
+      },
+      {
+        "belge": "DOC-ALT-025",
+        "tur": "belge_eksik",
+        "tutar": null,
+        "kapsam": "kismen",
+        "guven": "dusuk"
+      }
+    ]
+  },
+  {
+    "id": "F26",
+    "origin": "sentetik",
+    "expected_cause": "tek_tarafli_belge",
+    "delta": 22500,
+    "explain_candidates": [
+      {
+        "belge": "DOC-026",
+        "tur": "tek_tarafli_belge",
+        "tutar": 22500,
+        "kapsam": "tamamini",
+        "guven": "yuksek"
+      },
+      {
+        "belge": "DOC-ALT-026",
+        "tur": "belge_eksik",
+        "tutar": null,
+        "kapsam": "kismen",
+        "guven": "dusuk"
+      }
+    ]
+  },
+  {
+    "id": "F27",
+    "origin": "sentetik",
+    "expected_cause": "tutar_farki",
+    "delta": 23000,
+    "explain_candidates": [
+      {
+        "belge": "DOC-027",
+        "tur": "tutar_farki",
+        "tutar": 23000,
+        "kapsam": "tamamini",
+        "guven": "yuksek"
+      },
+      {
+        "belge": "DOC-ALT-027",
+        "tur": "belge_eksik",
+        "tutar": null,
+        "kapsam": "kismen",
+        "guven": "dusuk"
+      }
+    ]
+  },
+  {
+    "id": "F28",
+    "origin": "sentetik",
+    "expected_cause": "kdv_net_brut",
+    "delta": 23500,
+    "explain_candidates": [
+      {
+        "belge": "DOC-028",
+        "tur": "kdv_net_brut",
+        "tutar": 23500,
+        "kapsam": "tamamini",
+        "guven": "yuksek"
+      },
+      {
+        "belge": "DOC-ALT-028",
+        "tur": "belge_eksik",
+        "tutar": null,
+        "kapsam": "kismen",
+        "guven": "dusuk"
+      }
+    ]
+  },
+  {
+    "id": "F29",
+    "origin": "sentetik",
+    "expected_cause": "yinelenen_kayit",
+    "delta": 24000,
+    "explain_candidates": [
+      {
+        "belge": "DOC-029",
+        "tur": "yinelenen_kayit",
+        "tutar": 24000,
+        "kapsam": "tamamini",
+        "guven": "yuksek"
+      },
+      {
+        "belge": "DOC-ALT-029",
+        "tur": "belge_eksik",
+        "tutar": null,
+        "kapsam": "kismen",
+        "guven": "dusuk"
+      }
+    ]
+  },
+  {
+    "id": "F30",
+    "origin": "sentetik",
+    "expected_cause": "tarih_kaymasi",
+    "delta": 24500,
+    "explain_candidates": [
+      {
+        "belge": "DOC-030",
+        "tur": "tarih_kaymasi",
+        "tutar": 24500,
+        "kapsam": "tamamini",
+        "guven": "yuksek"
+      },
+      {
+        "belge": "DOC-ALT-030",
+        "tur": "belge_eksik",
+        "tutar": null,
+        "kapsam": "kismen",
+        "guven": "dusuk"
+      }
+    ]
+  },
+  {
+    "id": "F31",
+    "origin": "sentetik",
+    "expected_cause": "tek_tarafli_belge",
+    "delta": 25000,
+    "explain_candidates": [
+      {
+        "belge": "DOC-031",
+        "tur": "tek_tarafli_belge",
+        "tutar": 25000,
+        "kapsam": "tamamini",
+        "guven": "yuksek"
+      },
+      {
+        "belge": "DOC-ALT-031",
+        "tur": "belge_eksik",
+        "tutar": null,
+        "kapsam": "kismen",
+        "guven": "dusuk"
+      }
+    ]
+  },
+  {
+    "id": "F32",
+    "origin": "sentetik",
+    "expected_cause": "tutar_farki",
+    "delta": 25500,
+    "explain_candidates": [
+      {
+        "belge": "DOC-032",
+        "tur": "tutar_farki",
+        "tutar": 25500,
+        "kapsam": "tamamini",
+        "guven": "yuksek"
+      },
+      {
+        "belge": "DOC-ALT-032",
+        "tur": "belge_eksik",
+        "tutar": null,
+        "kapsam": "kismen",
+        "guven": "dusuk"
+      }
+    ]
+  },
+  {
+    "id": "F33",
+    "origin": "sentetik",
+    "expected_cause": "kdv_net_brut",
+    "delta": 26000,
+    "explain_candidates": [
+      {
+        "belge": "DOC-033",
+        "tur": "kdv_net_brut",
+        "tutar": 26000,
+        "kapsam": "tamamini",
+        "guven": "yuksek"
+      },
+      {
+        "belge": "DOC-ALT-033",
+        "tur": "belge_eksik",
+        "tutar": null,
+        "kapsam": "kismen",
+        "guven": "dusuk"
+      }
+    ]
+  },
+  {
+    "id": "F34",
+    "origin": "sentetik",
+    "expected_cause": "yinelenen_kayit",
+    "delta": 26500,
+    "explain_candidates": [
+      {
+        "belge": "DOC-034",
+        "tur": "yinelenen_kayit",
+        "tutar": 26500,
+        "kapsam": "tamamini",
+        "guven": "yuksek"
+      },
+      {
+        "belge": "DOC-ALT-034",
+        "tur": "belge_eksik",
+        "tutar": null,
+        "kapsam": "kismen",
+        "guven": "dusuk"
+      }
+    ]
+  },
+  {
+    "id": "F35",
+    "origin": "sentetik",
+    "expected_cause": "tarih_kaymasi",
+    "delta": 27000,
+    "explain_candidates": [
+      {
+        "belge": "DOC-035",
+        "tur": "tarih_kaymasi",
+        "tutar": 27000,
+        "kapsam": "tamamini",
+        "guven": "yuksek"
+      },
+      {
+        "belge": "DOC-ALT-035",
+        "tur": "belge_eksik",
+        "tutar": null,
+        "kapsam": "kismen",
+        "guven": "dusuk"
+      }
+    ]
+  },
+  {
+    "id": "F36",
+    "origin": "sentetik",
+    "expected_cause": "tek_tarafli_belge",
+    "delta": 27500,
+    "explain_candidates": [
+      {
+        "belge": "DOC-036",
+        "tur": "tek_tarafli_belge",
+        "tutar": 27500,
+        "kapsam": "tamamini",
+        "guven": "yuksek"
+      },
+      {
+        "belge": "DOC-ALT-036",
+        "tur": "belge_eksik",
+        "tutar": null,
+        "kapsam": "kismen",
+        "guven": "dusuk"
+      }
+    ]
+  },
+  {
+    "id": "F37",
+    "origin": "sentetik",
+    "expected_cause": "tutar_farki",
+    "delta": 28000,
+    "explain_candidates": [
+      {
+        "belge": "DOC-037",
+        "tur": "tutar_farki",
+        "tutar": 28000,
+        "kapsam": "tamamini",
+        "guven": "yuksek"
+      },
+      {
+        "belge": "DOC-ALT-037",
+        "tur": "belge_eksik",
+        "tutar": null,
+        "kapsam": "kismen",
+        "guven": "dusuk"
+      }
+    ]
+  },
+  {
+    "id": "F38",
+    "origin": "sentetik",
+    "expected_cause": "kdv_net_brut",
+    "delta": 28500,
+    "explain_candidates": [
+      {
+        "belge": "DOC-038",
+        "tur": "kdv_net_brut",
+        "tutar": 28500,
+        "kapsam": "tamamini",
+        "guven": "yuksek"
+      },
+      {
+        "belge": "DOC-ALT-038",
+        "tur": "belge_eksik",
+        "tutar": null,
+        "kapsam": "kismen",
+        "guven": "dusuk"
+      }
+    ]
+  },
+  {
+    "id": "F39",
+    "origin": "sentetik",
+    "expected_cause": "yinelenen_kayit",
+    "delta": 29000,
+    "explain_candidates": [
+      {
+        "belge": "DOC-039",
+        "tur": "yinelenen_kayit",
+        "tutar": 29000,
+        "kapsam": "tamamini",
+        "guven": "yuksek"
+      },
+      {
+        "belge": "DOC-ALT-039",
+        "tur": "belge_eksik",
+        "tutar": null,
+        "kapsam": "kismen",
+        "guven": "dusuk"
+      }
+    ]
+  },
+  {
+    "id": "F40",
+    "origin": "sentetik",
+    "expected_cause": "tarih_kaymasi",
+    "delta": 29500,
+    "explain_candidates": [
+      {
+        "belge": "DOC-040",
+        "tur": "tarih_kaymasi",
+        "tutar": 29500,
+        "kapsam": "tamamini",
+        "guven": "yuksek"
+      },
+      {
+        "belge": "DOC-ALT-040",
+        "tur": "belge_eksik",
+        "tutar": null,
+        "kapsam": "kismen",
+        "guven": "dusuk"
+      }
+    ]
+  }
+]

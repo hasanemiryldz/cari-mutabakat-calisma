@@ -1,0 +1,10 @@
+Unvan;Cari kod;Vergi numarası;Şirket;Kayıt tarihi;Belge numarası;Borç;Alacak;Para birimi;İşlem durumu;Devir kaydı;Açıklama
+MAVİ AŞ;0001;0011111111;Örnek Şirket;02.10.2026;A-01;100,00;0;TRY;İşlendi;Evet;Devir
+Mavi AŞ;0001;0011111111;Örnek Şirket;05.10.2026;A-02;600,00;100,00;TRY;İşlendi;Hayır;
+Mavi AŞ;0001;0011111111;Örnek Şirket;08.10.2026;A-03;200,00;0;TRY;İşlendi;Hayır;
+Mavi AŞ;0002;0011111111;Örnek Şirket;03.10.2026;A-04;200,00;0;TRY;İşlendi;Hayır;
+Deniz Ltd;0003;0022222222;Örnek Şirket;11.10.2026;A-05;350,00;0;TRY;İşlendi;Hayır;
+Kuzey Tekstil Ltd;0004;0033333333;Örnek Şirket;09.10.2026;A-06;50,00;0;TRY;İşlendi;Hayır;
+Sedir Ofis;0005;0044444444;Örnek Şirket;07.10.2026;A-07;20,00;0;USD;İşlendi;Hayır;
+Mercan Tasarım;0007;0066666666;Örnek Şirket;06.10.2026;B-08;15,00;0;TRY;İşlendi;Hayır;
+Genel toplam;;;;;;1485,00;100,00;TRY;;;

@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "advisory": "Mevzuat ve kurum politikası kullanıcı tarafından doğrulanmalıdır.",
+  "vat_rates": [0, 1, 10, 20],
+  "babs_threshold_kurus": 500000,
+  "invoice_number_pattern": "^[A-Z0-9]{3}\\d{4}\\d{9}$",
+  "math_tolerance_kurus_per_line": 1,
+  "fx_tolerance_kurus": 5,
+  "max_date_gap_days": 15,
+  "period_shift_days": 15,
+  "bank_match_days": 10,
+  "aging_buckets": [30, 60, 90],
+  "anomaly_min_samples": 6,
+  "anomaly_mad_multiplier": 3.5,
+  "round_amount_min_kurus": 100000,
+  "round_amount_min_count": 3
+}

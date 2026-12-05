@@ -1,0 +1,11 @@
+Abonelik;Fatura No;Fatura Tarihi;Dönem Başlangıcı;Dönem Bitişi;Ücret Türü;Tutar;Para Birimi;Vergi Hariç;KDV;Diğer Vergiler;Toplam;Açıklama;Operatör notu
+005001;ORNEK-EKI-001;08.11.2026;01.10.2026;31.10.2026;Aylık hizmet bedeli;120,00;TRY;100,00;20,00;;120,00;Kapanış sonrası;=1+1
+005001;ORNEK-EKI-001;08.11.2026;01.10.2026;31.10.2026;Aylık hizmet bedeli;20,00;TRY;;;;;Ayrı ek hizmet;
+005001;ORNEK-EYL-001;10.10.2026;01.09.2026;14.09.2026;Aylık hizmet bedeli;75,00;TRY;;;;;Kapanış öncesi;
+005001;ORNEK-EYL-001;10.10.2026;15.09.2026;30.09.2026;Aylık hizmet bedeli;60,00;TRY;;;;;Kapanış gününü kapsıyor;
+005001;ORNEK-EKI-001;08.11.2026;01.10.2026;31.10.2026;Cihaz taksiti;50,00;TRY;;;;;Cihaz bedeli;
+005001;ORNEK-EKI-001;08.11.2026;;31.10.2026;Aylık hizmet bedeli;30,00;TRY;;;;;Başlangıç bilinmiyor;
+005002;ORNEK-EKI-001;08.11.2026;01.10.2026;31.10.2026;Aylık hizmet bedeli;90,00;TRY;;;;;Teyit bekleniyor;
+005003;ORNEK-EKI-001;08.11.2026;01.10.2026;31.10.2026;Aylık hizmet bedeli;35,00;TRY;;;;;İsteğe bağlı liste kontrolü;
+Genel toplam;;;;;;480,00;TRY;;;;;;
+

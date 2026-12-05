@@ -1,0 +1,24 @@
+{
+  "sheets": {
+    "summary": "Özet",
+    "detail": "Detay",
+    "party_summary": "Cari Özet",
+    "excluded": "Elenen Satırlar",
+    "constraints": "Kısıtlar ve Varsayımlar",
+    "warnings": "Uyarılar"
+  },
+  "detail_columns": [
+    {"key": "token", "label": "Cari kodu"},
+    {"key": "title", "label": "Unvan"},
+    {"key": "document", "label": "Belge no"},
+    {"key": "date", "label": "Tarih"},
+    {"key": "a_amount", "label": "A tutarı"},
+    {"key": "b_amount", "label": "B tutarı"},
+    {"key": "delta", "label": "Fark"},
+    {"key": "currency", "label": "Para birimi"},
+    {"key": "status", "label": "Durum"},
+    {"key": "reason", "label": "Olası neden"},
+    {"key": "source_ref", "label": "Kaynak satır"}
+  ],
+  "footer": "Muhasebe Çalışma Alanı · Yerel Çalışma Kâğıdı · Sayfa &P / &N"
+}

@@ -1,0 +1,642 @@
+{
+  "seed": 202611,
+  "company": "Demo Holding A.Ş. (KURGUSAL)",
+  "company_vkn": "9209010546",
+  "vkn_warning": "Tüm VKN/TCKN numaraları KURGUSAL olarak üretilmiştir; rastlantıyla gerçek bir mükellefle çakışabilir.",
+  "xml_count": 30,
+  "invoices": [
+    {
+      "invoice_id": "CLN2026000000001",
+      "supplier_vkn": "5625803387",
+      "counterparty_title": "Demo Tedarik 01 A.Ş.",
+      "issue_date": "2026-10-01",
+      "due_date": "2026-11-15",
+      "currency": "TRY",
+      "tax_exclusive_kurus": 101100,
+      "tax_amount_kurus": 20220,
+      "payable_kurus": 121320,
+      "invoice_type": "SATIS",
+      "deductible": true
+    },
+    {
+      "invoice_id": "CLN2026000000002",
+      "supplier_vkn": "5625803387",
+      "counterparty_title": "Demo Tedarik 01 A.Ş.",
+      "issue_date": "2026-10-02",
+      "due_date": "2026-11-15",
+      "currency": "TRY",
+      "tax_exclusive_kurus": 102200,
+      "tax_amount_kurus": 20440,
+      "payable_kurus": 122640,
+      "invoice_type": "SATIS",
+      "deductible": true
+    },
+    {
+      "invoice_id": "CLN2026000000003",
+      "supplier_vkn": "5625803387",
+      "counterparty_title": "Demo Tedarik 01 A.Ş.",
+      "issue_date": "2026-10-03",
+      "due_date": "2026-11-15",
+      "currency": "TRY",
+      "tax_exclusive_kurus": 103300,
+      "tax_amount_kurus": 20660,
+      "payable_kurus": 123960,
+      "invoice_type": "SATIS",
+      "deductible": true
+    },
+    {
+      "invoice_id": "CLN2026000000004",
+      "supplier_vkn": "5625803387",
+      "counterparty_title": "Demo Tedarik 01 A.Ş.",
+      "issue_date": "2026-10-04",
+      "due_date": "2026-11-15",
+      "currency": "TRY",
+      "tax_exclusive_kurus": 104400,
+      "tax_amount_kurus": 20880,
+      "payable_kurus": 125280,
+      "invoice_type": "SATIS",
+      "deductible": true
+    },
+    {
+      "invoice_id": "CLN2026000000005",
+      "supplier_vkn": "5625803387",
+      "counterparty_title": "Demo Tedarik 01 A.Ş.",
+      "issue_date": "2026-10-05",
+      "due_date": "2026-11-15",
+      "currency": "TRY",
+      "tax_exclusive_kurus": 105500,
+      "tax_amount_kurus": 21100,
+      "payable_kurus": 126600,
+      "invoice_type": "SATIS",
+      "deductible": true
+    },
+    {
+      "invoice_id": "CLN2026000000006",
+      "supplier_vkn": "5625803387",
+      "counterparty_title": "Demo Tedarik 01 A.Ş.",
+      "issue_date": "2026-10-06",
+      "due_date": "2026-11-15",
+      "currency": "TRY",
+      "tax_exclusive_kurus": 106600,
+      "tax_amount_kurus": 21320,
+      "payable_kurus": 127920,
+      "invoice_type": "SATIS",
+      "deductible": true
+    },
+    {
+      "invoice_id": "CLN2026000000007",
+      "supplier_vkn": "5625803387",
+      "counterparty_title": "Demo Tedarik 01 A.Ş.",
+      "issue_date": "2026-10-07",
+      "due_date": "2026-11-15",
+      "currency": "TRY",
+      "tax_exclusive_kurus": 107700,
+      "tax_amount_kurus": 21540,
+      "payable_kurus": 129240,
+      "invoice_type": "SATIS",
+      "deductible": true
+    },
+    {
+      "invoice_id": "CLN2026000000008",
+      "supplier_vkn": "5625803387",
+      "counterparty_title": "Demo Tedarik 01 A.Ş.",
+      "issue_date": "2026-10-08",
+      "due_date": "2026-11-15",
+      "currency": "TRY",
+      "tax_exclusive_kurus": 108800,
+      "tax_amount_kurus": 21760,
+      "payable_kurus": 130560,
+      "invoice_type": "SATIS",
+      "deductible": true
+    },
+    {
+      "invoice_id": "CLN2026000000009",
+      "supplier_vkn": "5625803387",
+      "counterparty_title": "Demo Tedarik 01 A.Ş.",
+      "issue_date": "2026-10-09",
+      "due_date": "2026-11-15",
+      "currency": "TRY",
+      "tax_exclusive_kurus": 109900,
+      "tax_amount_kurus": 21980,
+      "payable_kurus": 131880,
+      "invoice_type": "SATIS",
+      "deductible": true
+    },
+    {
+      "invoice_id": "CLN2026000000010",
+      "supplier_vkn": "5625803387",
+      "counterparty_title": "Demo Tedarik 01 A.Ş.",
+      "issue_date": "2026-10-10",
+      "due_date": "2026-11-15",
+      "currency": "TRY",
+      "tax_exclusive_kurus": 111000,
+      "tax_amount_kurus": 22200,
+      "payable_kurus": 133200,
+      "invoice_type": "SATIS",
+      "deductible": true
+    },
+    {
+      "invoice_id": "CLN2026000000011",
+      "supplier_vkn": "5625803387",
+      "counterparty_title": "Demo Tedarik 01 A.Ş.",
+      "issue_date": "2026-10-11",
+      "due_date": "2026-11-15",
+      "currency": "TRY",
+      "tax_exclusive_kurus": 112100,
+      "tax_amount_kurus": 22420,
+      "payable_kurus": 134520,
+      "invoice_type": "SATIS",
+      "deductible": true
+    },
+    {
+      "invoice_id": "CLN2026000000012",
+      "supplier_vkn": "5625803387",
+      "counterparty_title": "Demo Tedarik 01 A.Ş.",
+      "issue_date": "2026-10-12",
+      "due_date": "2026-11-15",
+      "currency": "TRY",
+      "tax_exclusive_kurus": 113200,
+      "tax_amount_kurus": 22640,
+      "payable_kurus": 135840,
+      "invoice_type": "SATIS",
+      "deductible": true
+    },
+    {
+      "invoice_id": "GAP2026000000001",
+      "supplier_vkn": "5342536889",
+      "issue_date": "2026-10-05",
+      "currency": "TRY",
+      "tax_exclusive_kurus": 50000,
+      "tax_amount_kurus": 10000,
+      "payable_kurus": 60000,
+      "invoice_type": "SATIS",
+      "deductible": true
+    },
+    {
+      "invoice_id": "GAP2026000000003",
+      "supplier_vkn": "5342536889",
+      "issue_date": "2026-10-06",
+      "currency": "TRY",
+      "tax_exclusive_kurus": 50000,
+      "tax_amount_kurus": 10000,
+      "payable_kurus": 60000,
+      "invoice_type": "SATIS",
+      "deductible": true
+    },
+    {
+      "invoice_id": "DUP2026000000001",
+      "supplier_vkn": "9524733848",
+      "issue_date": "2026-10-07",
+      "currency": "TRY",
+      "tax_exclusive_kurus": 50000,
+      "tax_amount_kurus": 10000,
+      "payable_kurus": 60000,
+      "invoice_type": "SATIS",
+      "deductible": true
+    },
+    {
+      "invoice_id": "DUP2026000000001",
+      "supplier_vkn": "9524733848",
+      "issue_date": "2026-10-07",
+      "currency": "TRY",
+      "tax_exclusive_kurus": 50000,
+      "tax_amount_kurus": 10000,
+      "payable_kurus": 60000,
+      "invoice_type": "SATIS",
+      "deductible": true
+    },
+    {
+      "invoice_id": "MTH2026000000001",
+      "supplier_vkn": "5871077709",
+      "issue_date": "2026-10-08",
+      "currency": "TRY",
+      "tax_exclusive_kurus": 100000,
+      "tax_amount_kurus": 20000,
+      "payable_kurus": 125000,
+      "invoice_type": "SATIS",
+      "deductible": true
+    },
+    {
+      "invoice_id": "VAT2026000000001",
+      "supplier_vkn": "9807216227",
+      "issue_date": "2026-10-09",
+      "currency": "TRY",
+      "tax_exclusive_kurus": 100000,
+      "tax_amount_kurus": 18000,
+      "payable_kurus": 118000,
+      "invoice_type": "SATIS",
+      "vat_rate": 18,
+      "deductible": null
+    },
+    {
+      "invoice_id": "FUT2026000000001",
+      "supplier_vkn": "9464269857",
+      "issue_date": "2026-12-20",
+      "currency": "TRY",
+      "tax_exclusive_kurus": 50000,
+      "tax_amount_kurus": 10000,
+      "payable_kurus": 60000,
+      "invoice_type": "SATIS",
+      "deductible": true
+    },
+    {
+      "invoice_id": "IAD2026000000001",
+      "supplier_vkn": "5625803387",
+      "issue_date": "2026-10-15",
+      "currency": "TRY",
+      "tax_exclusive_kurus": 300000,
+      "tax_amount_kurus": 60000,
+      "payable_kurus": 360000,
+      "invoice_type": "IADE",
+      "ref_invoice_id": "CLN2026000000001",
+      "deductible": false
+    },
+    {
+      "invoice_id": "UNR2026000000001",
+      "supplier_vkn": "5839717665",
+      "issue_date": "2026-10-16",
+      "currency": "TRY",
+      "tax_exclusive_kurus": 75000,
+      "tax_amount_kurus": 15000,
+      "payable_kurus": 90000,
+      "invoice_type": "SATIS",
+      "deductible": true
+    },
+    {
+      "invoice_id": "FXM2026000000001",
+      "supplier_vkn": "9002328622",
+      "issue_date": "2026-10-17",
+      "currency": "EUR",
+      "tax_exclusive_kurus": 100000,
+      "tax_amount_kurus": 0,
+      "payable_kurus": 100000,
+      "fx_rate": 36.0,
+      "try_equivalent_kurus": 3000000,
+      "invoice_type": "SATIS",
+      "deductible": null
+    },
+    {
+      "invoice_id": "ANM2026000000001",
+      "supplier_vkn": "7454642246",
+      "issue_date": "2026-10-11",
+      "currency": "TRY",
+      "tax_exclusive_kurus": 100700,
+      "tax_amount_kurus": 0,
+      "payable_kurus": 100700,
+      "invoice_type": "SATIS",
+      "deductible": false
+    },
+    {
+      "invoice_id": "ANM2026000000002",
+      "supplier_vkn": "7454642246",
+      "issue_date": "2026-10-12",
+      "currency": "TRY",
+      "tax_exclusive_kurus": 101400,
+      "tax_amount_kurus": 0,
+      "payable_kurus": 101400,
+      "invoice_type": "SATIS",
+      "deductible": false
+    },
+    {
+      "invoice_id": "ANM2026000000003",
+      "supplier_vkn": "7454642246",
+      "issue_date": "2026-10-13",
+      "currency": "TRY",
+      "tax_exclusive_kurus": 102100,
+      "tax_amount_kurus": 0,
+      "payable_kurus": 102100,
+      "invoice_type": "SATIS",
+      "deductible": false
+    },
+    {
+      "invoice_id": "ANM2026000000004",
+      "supplier_vkn": "7454642246",
+      "issue_date": "2026-10-14",
+      "currency": "TRY",
+      "tax_exclusive_kurus": 102800,
+      "tax_amount_kurus": 0,
+      "payable_kurus": 102800,
+      "invoice_type": "SATIS",
+      "deductible": false
+    },
+    {
+      "invoice_id": "ANM2026000000005",
+      "supplier_vkn": "7454642246",
+      "issue_date": "2026-10-15",
+      "currency": "TRY",
+      "tax_exclusive_kurus": 103500,
+      "tax_amount_kurus": 0,
+      "payable_kurus": 103500,
+      "invoice_type": "SATIS",
+      "deductible": false
+    },
+    {
+      "invoice_id": "ANM2026000000006",
+      "supplier_vkn": "7454642246",
+      "issue_date": "2026-10-16",
+      "currency": "TRY",
+      "tax_exclusive_kurus": 104200,
+      "tax_amount_kurus": 0,
+      "payable_kurus": 104200,
+      "invoice_type": "SATIS",
+      "deductible": false
+    },
+    {
+      "invoice_id": "ANM2026000000007",
+      "supplier_vkn": "7454642246",
+      "issue_date": "2026-10-18",
+      "currency": "TRY",
+      "tax_exclusive_kurus": 2500000,
+      "tax_amount_kurus": 0,
+      "payable_kurus": 2500000,
+      "invoice_type": "SATIS",
+      "deductible": false
+    },
+    {
+      "invoice_id": "OVD2026000000001",
+      "supplier_vkn": "6875945207",
+      "issue_date": "2026-09-01",
+      "due_date": "2026-09-20",
+      "currency": "TRY",
+      "tax_exclusive_kurus": 600000,
+      "tax_amount_kurus": 120000,
+      "payable_kurus": 720000,
+      "invoice_type": "SATIS",
+      "deductible": true
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "D01",
+      "area": "mutabakat",
+      "title": "Tam eşleşen kontrol grubu (0001)",
+      "expected": "0 bulgu"
+    },
+    {
+      "id": "D02",
+      "area": "mutabakat",
+      "title": "Tek taraflı belge (0002)",
+      "expected": "tek_tarafli_belge (kanıtlı)"
+    },
+    {
+      "id": "D03",
+      "area": "mutabakat",
+      "title": "Rakam yer değiştirme (0003)",
+      "expected": "tutar_farki (1234,50 vs 1243,50)"
+    },
+    {
+      "id": "D04",
+      "area": "mutabakat",
+      "title": "Ters işaret (0004)",
+      "expected": "ters_isaret (kanıtlı)"
+    },
+    {
+      "id": "D05",
+      "area": "mutabakat",
+      "title": "Mükerrer kayıt (0005)",
+      "expected": "mukerrer_belge (kanıtlı)"
+    },
+    {
+      "id": "D06",
+      "area": "ay_devri",
+      "title": "Dönem kayması (0006: 30.10 -> 02.11)",
+      "expected": "donem_kaymasi (kanıtlı)"
+    },
+    {
+      "id": "D07",
+      "area": "mutabakat",
+      "title": "EUR vs USD (0007)",
+      "expected": "Kapsam karşılaştırılamıyor"
+    },
+    {
+      "id": "D08",
+      "area": "mutabakat",
+      "title": "İade/iptal çifti (0008)",
+      "expected": "Net sıfır çift"
+    },
+    {
+      "id": "D09",
+      "area": "mutabakat",
+      "title": "1'e 2 kombinasyon (0009)",
+      "expected": "bire_cok_toplam (olası)"
+    },
+    {
+      "id": "D10",
+      "area": "mutabakat",
+      "title": "KDV oranı farkı (0010)",
+      "expected": "kdv_orani_farki (olası)"
+    },
+    {
+      "id": "D11",
+      "area": "ogrenme",
+      "title": "Unvan varyantı 3 dönem (0011)",
+      "expected": "Kanonik unvan eşleşmesi / kural önerisi"
+    },
+    {
+      "id": "D12",
+      "area": "mutabakat",
+      "title": "Açıklanamayan fark (0012)",
+      "expected": "Açıklanamayan Fark Raporu + mali müşavir uyarısı"
+    },
+    {
+      "id": "D13",
+      "area": "intake",
+      "title": "Kirli dosya (parantez, ₺, VKN, 1.234)",
+      "expected": "Belirsiz 1.234 reddedilir, diğerleri temizlenir"
+    },
+    {
+      "id": "D14",
+      "area": "paket",
+      "title": "Yanıtsız paket + geçmiş hedef tarihi",
+      "expected": "eskalasyon gerekli"
+    },
+    {
+      "id": "D15",
+      "area": "paket",
+      "title": "Karşı taraf yanıtı (onay + itiraz)",
+      "expected": "tutar uyuşmazlığı işaretlenir"
+    },
+    {
+      "id": "D16",
+      "area": "fatura",
+      "title": "Fatura sıra boşluğu (F02)",
+      "expected": "F02 (eksik GAP2026000000002)"
+    },
+    {
+      "id": "D17",
+      "area": "fatura",
+      "title": "Mükerrer fatura no (F03)",
+      "expected": "F03 (hata, kanıtlı)"
+    },
+    {
+      "id": "D18",
+      "area": "fatura",
+      "title": "Matematik hatası (F05)",
+      "expected": "F05 (hata, kanıtlı)"
+    },
+    {
+      "id": "D19",
+      "area": "fatura",
+      "title": "Tanımsız KDV %18 (F06)",
+      "expected": "F06 (hata, kanıtlı)"
+    },
+    {
+      "id": "D20",
+      "area": "fatura",
+      "title": "Gelecek tarihli fatura (F08)",
+      "expected": "F08 (hata, kanıtlı)"
+    },
+    {
+      "id": "D21",
+      "area": "fatura",
+      "title": "Asıldan büyük iade (F09)",
+      "expected": "F09 (hata, kanıtlı)"
+    },
+    {
+      "id": "D22",
+      "area": "fatura",
+      "title": "Kayıtsız fatura (F10)",
+      "expected": "F10 (hata, kanıtlı)"
+    },
+    {
+      "id": "D23",
+      "area": "fatura",
+      "title": "Faturasız kayıt (F11)",
+      "expected": "F11 (uyarı, kanıtlı)"
+    },
+    {
+      "id": "D24",
+      "area": "fatura",
+      "title": "Kur uyumsuzluğu (F12)",
+      "expected": "F12 (hata, kanıtlı)"
+    },
+    {
+      "id": "D25",
+      "area": "fatura",
+      "title": "Tutar anomalisi MAD (F14)",
+      "expected": "F14 (uyarı, olası)"
+    },
+    {
+      "id": "D26",
+      "area": "yaslandirma",
+      "title": "Vadesi geçmiş açık fatura (F16)",
+      "expected": "F16 (uyarı, kanıtlı)"
+    },
+    {
+      "id": "D27",
+      "area": "babs",
+      "title": "Ba-Bs eşik üstü/altı (F17)",
+      "expected": "F17 (bilgi, TRY ayrı)"
+    },
+    {
+      "id": "D28",
+      "area": "kdv",
+      "title": "KDV beyan farkı (F18)",
+      "expected": "F18 + belirsiz bayrak ayrı"
+    },
+    {
+      "id": "D29",
+      "area": "banka",
+      "title": "Üçlü eşleştirme (tam/kısmi/eşleşmeyen)",
+      "expected": "3 durum da ayrışır"
+    },
+    {
+      "id": "D30",
+      "area": "hizmet",
+      "title": "Hizmet gideri kapanış sonrası ücret",
+      "expected": "Mevcut örnek mantığı korunur"
+    },
+    {
+      "id": "D31",
+      "area": "depolama",
+      "title": "v2 yedek bozulma reddi + legacy göç",
+      "expected": "Tamper reddi + eşit satır sayısı"
+    }
+  ],
+  "walkthrough_12_steps": [
+    {
+      "step": 1,
+      "scenario_id": "D01",
+      "title": "Tam eşleşen kontrol grubu (0001)",
+      "expected": "0 bulgu",
+      "area": "mutabakat"
+    },
+    {
+      "step": 2,
+      "scenario_id": "D02",
+      "title": "Tek taraflı belge (0002)",
+      "expected": "tek_tarafli_belge (kanıtlı)",
+      "area": "mutabakat"
+    },
+    {
+      "step": 3,
+      "scenario_id": "D03",
+      "title": "Rakam yer değiştirme (0003)",
+      "expected": "tutar_farki (1234,50 vs 1243,50)",
+      "area": "mutabakat"
+    },
+    {
+      "step": 4,
+      "scenario_id": "D04",
+      "title": "Ters işaret (0004)",
+      "expected": "ters_isaret (kanıtlı)",
+      "area": "mutabakat"
+    },
+    {
+      "step": 5,
+      "scenario_id": "D05",
+      "title": "Mükerrer kayıt (0005)",
+      "expected": "mukerrer_belge (kanıtlı)",
+      "area": "mutabakat"
+    },
+    {
+      "step": 6,
+      "scenario_id": "D06",
+      "title": "Dönem kayması (0006: 30.10 -> 02.11)",
+      "expected": "donem_kaymasi (kanıtlı)",
+      "area": "ay_devri"
+    },
+    {
+      "step": 7,
+      "scenario_id": "D07",
+      "title": "EUR vs USD (0007)",
+      "expected": "Kapsam karşılaştırılamıyor",
+      "area": "mutabakat"
+    },
+    {
+      "step": 8,
+      "scenario_id": "D08",
+      "title": "İade/iptal çifti (0008)",
+      "expected": "Net sıfır çift",
+      "area": "mutabakat"
+    },
+    {
+      "step": 9,
+      "scenario_id": "D09",
+      "title": "1'e 2 kombinasyon (0009)",
+      "expected": "bire_cok_toplam (olası)",
+      "area": "mutabakat"
+    },
+    {
+      "step": 10,
+      "scenario_id": "D10",
+      "title": "KDV oranı farkı (0010)",
+      "expected": "kdv_orani_farki (olası)",
+      "area": "mutabakat"
+    },
+    {
+      "step": 11,
+      "scenario_id": "D11",
+      "title": "Unvan varyantı 3 dönem (0011)",
+      "expected": "Kanonik unvan eşleşmesi / kural önerisi",
+      "area": "ogrenme"
+    },
+    {
+      "step": 12,
+      "scenario_id": "D12",
+      "title": "Açıklanamayan fark (0012)",
+      "expected": "Açıklanamayan Fark Raporu + mali müşavir uyarısı",
+      "area": "mutabakat"
+    }
+  ]
+}
