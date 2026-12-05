@@ -63,8 +63,8 @@
       '<div class="wizard-context">' +
       '<div><span>Cari</span><strong>' + esc(meta.title) + '</strong></div>' +
       '<div><span>Dönem</span><strong>' + esc(displayDate(meta.period)) + '</strong></div>' +
-      '<div><span>Bizim tutar</span><strong>' + esc(money(meta.ours)) + ' ' + esc(meta.currency) + '</strong></div>' +
-      '<div><span>Karşı taraf</span><strong>' + esc(money(meta.theirs)) + ' ' + esc(meta.currency) + '</strong></div>' +
+      '<div><span>Bizim kayıtlarımız</span><strong>' + esc(money(meta.ours)) + ' ' + esc(meta.currency) + '</strong></div>' +
+      '<div><span>Karşı tarafın kayıtları</span><strong>' + esc(money(meta.theirs)) + ' ' + esc(meta.currency) + '</strong></div>' +
       '<div><span>Fark</span><strong>' + esc(money(meta.delta)) + ' ' + esc(meta.currency) + '</strong></div>' +
       '<div><span>Sonuç</span><span class="badge ' + badgeCls + '">' + esc(meta.result) + '</span></div>' +
       '</div>'
@@ -654,7 +654,10 @@
       '<button type="button" data-mail="weekly-metrics" class="btn-ghost">Haftalık özet</button>' +
       '</div>' +
       '<div id="mail-summary"></div>' +
-      (rows.length ? table(["Cari ve alıcı", "Tür", "Durum", "Yanıt", "Zaman", ""], rows) : empty("Henüz gönderilmiş veya hazırlanmış e-posta yok.")) +
+      (rows.length ? table(["Firma ve alıcı", "Tür", "Durum", "Yanıt", "Zaman", ""], rows)
+        : '<div class="empty-guide"><strong>Henüz gönderilmiş veya hazırlanmış bir yanıt yok.</strong>' +
+          '<p class="muted">Sonuçlar ekranından bir firmayı seçip "Yanıtı hazırla" dediğinizde hazırladığınız taslaklar ve gönderimler burada listelenir.</p>' +
+          '<div class="actions"><button type="button" class="primary" data-go="results">Sonuçlara git</button></div></div>') +
       '</div>';
   };
 

@@ -57,44 +57,128 @@
   window.showDetail = async function (id, scroll = false) {
     await prevShowDetail(id, scroll);
     if (!current) return;
+    const row = (current.results || []).find(r => r.id === id);
     const card = lastResolvedCards[id];
-    if (!card) return;
+    const expObj = row?.explanation || {};
+    const cur = row?.currency || "";
+    const title = row?.title || card?.title || "Firma Detayı";
+
+    const isMatch = row && (row.result === "Eşleşti" || row.result === "Tolerans içi");
+    const statusBadge = isMatch
+      ? '<span class="badge badge-due">Doğrulandı</span>'
+      : (row?.status === "Karşı taraftan bilgi bekleniyor"
+          ? '<span class="badge badge-info">Bilgi bekleniyor</span>'
+          : '<span class="badge badge-unclaimed">İncelenmeli</span>');
+
+    const whatFound = row
+      ? 'Bizim kayıtlarımızda <strong>' + esc(money(row.a)) + ' ' + esc(cur) + '</strong>, ' +
+        'karşı tarafın kayıtlarında <strong>' + esc(money(row.b)) + ' ' + esc(cur) + '</strong> görünüyor. ' +
+        (row.delta ? 'Arada <strong>' + esc(money(row.delta)) + ' ' + esc(cur) + '</strong> fark var (' + esc(expObj.primary_label || row.result) + ').' : 'Tutarlar uyumlu.')
+      : esc(card?.next_step || "");
+
+    const unverifiedItems = [];
+    if (expObj.unexplained_amount) {
+      unverifiedItems.push("<strong>" + esc(money(expObj.unexplained_amount)) + " " + esc(cur) + "</strong> tutarındaki kısmın nedeni kayıtlarda otomatik eşleşmedi; ilgili belgelerin kontrolü gerekiyor.");
+    }
+    if (!isMatch) {
+      unverifiedItems.push("Karşı tarafın yazılı teyidi henüz alınmadı; bu fark kesinleşmiş bir karşı taraf hatası olarak kabul edilmez.");
+    }
+    if (!unverifiedItems.length) {
+      unverifiedItems.push("Ek doğrulama gerektiren açık bir fark bulunmuyor.");
+    }
+
     const box = document.createElement("div");
-    box.className = "panel wizard-panel";
+    box.className = "panel wizard-panel diff-story-card";
     box.innerHTML =
-      '<div class="daily-top"><div><h2>' + esc(card.title || "Cari Detayı") + '</h2>' +
-      '<p class="muted">' + esc(card.next_step) + '</p></div>' +
-      '<button type="button" class="primary" data-detail-wizard="' + esc(id) + '">İleri: E-postayı hazırla</button></div>' +
-      '<p><strong>Gerekli belge:</strong> ' + esc(card.required_document) + '</p>' +
-      '<details><summary>Paylaşım paketi ve kapanış koşulu</summary>' +
-      '<p class="muted" style="margin-top:8px">' + esc(card.closing_condition) + '</p>' +
+      '<div class="daily-top"><div><h2>' + esc(title) + '</h2>' +
+      '<p class="muted">' + esc(row?.token || "") + (row?.period ? ' · ' + esc(displayDate(row.period)) : '') + '</p></div>' +
+      statusBadge + '</div>' +
+      '<div class="diff-steps">' +
+      '<div class="diff-step"><h3>1. Ne bulundu?</h3><p>' + whatFound + '</p></div>' +
+      '<div class="diff-step"><h3>2. Hangi kayıtlar bunu gösteriyor?</h3>' +
+      '<div id="diff-evidence-box"><p class="muted">İlgili belge kayıtları yükleniyor…</p></div>' +
+      '<div class="actions"><button type="button" id="diff-see-source-btn" class="btn-ghost">Kaynağı gör</button></div></div>' +
+      '<div class="diff-step"><h3>3. Ne henüz doğrulanmadı?</h3><ul>' + unverifiedItems.map(i => '<li>' + i + '</li>').join("") + '</ul></div>' +
+      '<div class="diff-step"><h3>4. Şimdi ne yapılabilir?</h3>' +
+      (card ? '<p>' + esc(card.next_step) + (card.required_document ? ' <br><small class="muted">Gerekli belge: ' + esc(card.required_document) + '</small>' : '') + '</p>' : '') +
       '<div class="actions">' +
-      '<button type="button" data-v2-package="' + esc(card.token) + '">Paylaşım paketi oluştur</button>' +
-      '<button type="button" data-v2-package-xlsx="' + esc(card.token) + '" class="btn-ghost">Paket Excel indir</button></div></details>';
+      '<button type="button" class="primary btn-lg" data-detail-wizard="' + esc(id) + '">Yanıtı hazırla</button>' +
+      '<button type="button" id="diff-explain-ai-btn">Bu farkı açıkla</button>' +
+      '</div><div id="diff-ai-box" style="margin-top:12px"></div></div>' +
+      '</div>' +
+      (card ? '<details style="margin-top:14px"><summary>Ayrıntılar (paylaşım paketi ve kapanış koşulu)</summary>' +
+        '<p class="muted" style="margin-top:8px">' + esc(card.closing_condition) + '</p>' +
+        '<div class="actions"><button type="button" data-v2-package="' + esc(card.token) + '">Paylaşım paketi oluştur</button>' +
+        '<button type="button" data-v2-package-xlsx="' + esc(card.token) + '" class="btn-ghost">Paket Excel indir</button></div></details>' : '');
     $("detail-view").prepend(box);
+
+    const scrollToSources = () => {
+      const target = $("detail-view").querySelector(".source-block");
+      if (target) {
+        target.scrollIntoView({ behavior: "smooth", block: "start" });
+        target.classList.add("source-highlight");
+        setTimeout(() => target.classList.remove("source-highlight"), 2000);
+      }
+    };
+    box.querySelector("#diff-see-source-btn")?.addEventListener("click", scrollToSources);
     box.querySelector("[data-detail-wizard]")?.addEventListener("click", action(async () => {
       await window.startMailWizard(current.id, id);
     }));
+
+    // Load deterministic evidence immediately for Section 2
+    let cachedExplain = null;
     try {
       const rr = await api("ai-rank-reasons", { run: current.id, id });
+      cachedExplain = rr;
       const exp = rr.explain;
-      if (exp && (exp.aday || []).length) {
-        const ep = document.createElement("div");
-        ep.className = "panel";
-        const rowsHtml = table(
-          ["Belge", "Neden", "Tutar", "Açıklama"],
-          txt(exp.aday.map(c => [c.belge || "—", exp.turler[c.tur] || c.tur, c.tutar == null ? "—" : money(c.tutar), c.aciklama]))
-        );
-        const aiHtml = rr.available && (rr.siralama || []).length
-          ? '<h3>Önerilen Sıralama</h3><ul>' +
-            rr.siralama.map(s => '<li><strong>#' + (s.aday_no + 1) + '</strong> ' + esc(s.belge || s.tur) + ': ' + esc(s.aciklama) + '</li>').join("") +
-            '</ul><div class="actions"><button type="button" data-ai-fb="kabul" data-ai-sid="' + esc(rr.suggestion_id || "") + '">Kabul et</button>' +
-            '<button type="button" data-ai-fb="red" data-ai-sid="' + esc(rr.suggestion_id || "") + '" class="btn-ghost">Reddet</button></div>'
-          : "";
-        ep.innerHTML = '<h2>Farkın Olası Nedenleri</h2>' + rowsHtml + aiHtml;
-        $("detail-view").prepend(ep);
+      const evBox = $("diff-evidence-box");
+      if (evBox) {
+        if (exp && (exp.aday || []).length) {
+          evBox.innerHTML =
+            '<p style="margin:0 0 8px"><span class="badge badge-due">Kayıtlardan Doğrulandı</span> ' +
+            '<small class="muted">Aşağıdaki belgeler doğrudan yüklediğiniz iki dosyadan çıkarılmıştır.</small></p>' +
+            table(
+              ["Belge", "Bulgu türü", "Tutar", "Açıklama"],
+              txt(exp.aday.map(c => [c.belge || "—", exp.turler[c.tur] || c.tur, c.tutar == null ? "—" : money(c.tutar), c.aciklama]))
+            );
+        } else {
+          evBox.innerHTML = '<p class="muted">Farkı tek başına açıklayan belirli bir belge eşleşmedi; aşağıdaki ham kayıt satırlarını inceleyebilirsiniz.</p>';
+        }
       }
-    } catch (_) {}
+    } catch (_) {
+      if ($("diff-evidence-box")) $("diff-evidence-box").innerHTML = '<p class="muted">Belge kayıtları aşağıda listelenmiştir.</p>';
+    }
+
+    // One-click "Bu farkı açıkla" (AI / automatic suggestion clearly distinguished from verified data)
+    box.querySelector("#diff-explain-ai-btn")?.addEventListener("click", action(async () => {
+      const out = $("diff-ai-box");
+      if (!out) return;
+      out.innerHTML = notice("Fark kayıtları inceleniyor ve açıklama hazırlanıyor…");
+      const rr = cachedExplain || await api("ai-rank-reasons", { run: current.id, id });
+      const exp = rr.explain || {};
+      const items = (rr.available && (rr.siralama || []).length)
+        ? rr.siralama.map(s => '<li><strong>' + esc(s.belge || s.tur) + ':</strong> ' + esc(s.aciklama) + '</li>').join("")
+        : (exp.aday || []).slice(0, 3).map(c => '<li><strong>' + esc(c.belge || (exp.turler && exp.turler[c.tur]) || "Kayıt") + ':</strong> ' + esc(c.aciklama) + '</li>').join("");
+
+      const summaryBody = items
+        ? '<ul>' + items + '</ul>'
+        : '<p>Bu fark için kayıt bazlı ek açıklama bulunamadı; karşı taraftan ilgili dönem ekstresini istemeniz önerilir.</p>';
+
+      out.innerHTML =
+        '<div class="ai-suggestion-box">' +
+        '<div class="daily-top" style="margin-bottom:8px"><strong>Otomatik Açıklama ve Öneri</strong>' +
+        '<span class="badge badge-unclaimed">Öneri · Doğrulanmamış</span></div>' +
+        summaryBody +
+        '<p class="muted" style="margin:6px 0 0"><strong>Önerilen işlem:</strong> ' + esc(card?.next_step || "Yanıtı hazırla ile karşı taraftan belge teyidi isteyin.") + '</p>' +
+        '<div class="actions">' +
+        '<button type="button" id="ai-see-source-btn" class="btn-ghost">Kaynağı gör</button>' +
+        (rr.available && rr.suggestion_id
+          ? '<button type="button" data-ai-fb="kabul" data-ai-sid="' + esc(rr.suggestion_id) + '">Faydalı</button>' +
+            '<button type="button" data-ai-fb="red" data-ai-sid="' + esc(rr.suggestion_id) + '" class="btn-ghost">Uygun değil</button>'
+          : '') +
+        '</div></div>';
+      out.querySelector("#ai-see-source-btn")?.addEventListener("click", scrollToSources);
+    }));
   };
 
   // 3. E-posta Takibi Page (Sent emails, replies, reminders + open findings)
@@ -177,7 +261,12 @@
     if (!host) return;
     const run = current || state.runs[0];
     if (!run) {
-      host.innerHTML = '<div class="panel">' + empty("Kapanış özeti için önce bir mutabakat çalıştırın.") + '</div>';
+      host.innerHTML =
+        '<div class="panel wizard-panel"><div class="empty-guide">' +
+        '<strong>Kapanış özeti henüz hazır değil.</strong>' +
+        '<p class="muted">Kapanış durumunu görmek için önce iki dosyayı karşılaştırmanız gerekir.</p>' +
+        '<div class="actions"><button type="button" class="primary" data-go="control">Mutabakat Başlat</button></div>' +
+        '</div></div>';
       return;
     }
     const ready = await api("v2/closing-readiness", { company: run.spec.company, period_end: run.spec.end });
@@ -245,13 +334,15 @@
       (state.templates.length ? table(["Şablon", "Şirket", "Gruplama", "Tolerans"], txt(state.templates.map(t => [t.name, t.spec.company, config.groups[t.spec.group] || t.spec.group, money(t.spec.tolerance)]))) : empty("Kayıtlı şablon yok.")) +
       '<hr class="divider"><h3>Çalışma Dosyaları</h3>' +
       sourcesHtml + '<div id="set-del-preview"></div>' +
-      '<hr class="divider"><h3>Yerel Fark Asistanı (İsteğe Bağlı)</h3>' +
-      '<form id="ai-settings-form"><div class="grid">' +
-      '<label>Yerel adres<input name="host" value="' + esc(ais.host || "http://127.0.0.1:11434") + '"></label>' +
-      '<label>Model<input name="model" value="' + esc(ais.model || "qwen3:8b") + '"></label>' +
-      '<label>Zaman aşımı (sn)<input name="timeout" type="number" value="' + esc(ais.timeout || 60) + '"></label></div>' +
-      '<label class="check"><input type="checkbox" name="enabled"' + (ais.enabled ? " checked" : "") + '> Yerel Fark Asistanını etkinleştir</label>' +
-      '<div class="actions"><button>Asistan ayarlarını kaydet</button></div></form>' +
+      '<hr class="divider"><h3>Otomatik Yardımcı (İsteğe Bağlı)</h3>' +
+      '<p class="muted">Fark açıklamalarını ve gelen yanıtları özetlemek için bilgisayarınızdaki yerel yardımcıyı açıp kapatabilirsiniz. Kayıtları kendiliğinden değiştirmez.</p>' +
+      '<form id="ai-settings-form">' +
+      '<label class="check"><input type="checkbox" name="enabled"' + (ais.enabled ? " checked" : "") + '> Otomatik yardımcıyı etkinleştir</label>' +
+      '<details style="margin:8px 0"><summary>Bağlantı ayrıntıları</summary><div class="grid" style="margin-top:8px">' +
+      '<label>Yerel bağlantı adresi<input name="host" value="' + esc(ais.host || "http://127.0.0.1:11434") + '"></label>' +
+      '<label>Yardımcı profili<input name="model" value="' + esc(ais.model || "qwen3:8b") + '"></label>' +
+      '<label>Bekleme süresi (sn)<input name="timeout" type="number" value="' + esc(ais.timeout || 60) + '"></label></div></details>' +
+      '<div class="actions"><button>Yardımcı ayarlarını kaydet</button></div></form>' +
       '<hr class="divider"><details><summary>İşlem Geçmişi (Son 30)</summary>' + auditHtml + '</details>' +
       '</details></div>';
 
