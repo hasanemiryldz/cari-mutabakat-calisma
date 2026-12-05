@@ -1,4 +1,4 @@
-﻿# Otomatik Git Eşitleme (Auto-Sync)
+# Otomatik Git Eşitleme (Auto-Sync)
 # Bu betik proje klasöründeki değişiklikleri izler, 5 saniye bekler ve
 # değişiklik varsa otomatik olarak commit + push yapar.
 param(
