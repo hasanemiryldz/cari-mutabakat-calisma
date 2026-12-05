@@ -110,8 +110,8 @@ DEFAULT_TEMPLATES = {
             "- Sonuç: Mutabık değiliz\n\n"
             "DEĞERLENDİRME\n{{yorum}}\n\n"
             "FARKA KONU BELGELER\n{{belge_listesi}}\n\n"
-            "Farkın giderilebilmesi için yukarıdaki belgeleri kayıtlarınızla karşılaştırmanızı, eksik veya "
-            "hatalı kaydı ve varsa ilgili belgeyi {{yanit_tarihi}} tarihine kadar bize iletmenizi rica ederiz."
+            "Farkın netleştirilebilmesi için yukarıdaki belgeleri kayıtlarınızla karşılaştırmanızı, ilgili belge veya "
+            "açıklama bilgisini {{yanit_tarihi}} tarihine kadar bizimle paylaşmanızı rica ederiz."
             "{{yanit_baglantisi}}\n\nSaygılarımızla,\n{{imza}}"
         ),
     },
@@ -556,16 +556,78 @@ def prepare(state: dict[str, Any], body: dict[str, Any]) -> dict[str, Any]:
 
 
 def preview(state: dict[str, Any], body: dict[str, Any]) -> dict[str, Any]:
-    """Generate ready-to-copy reconciliation email preview (subject, body with DEĞERLENDİRME, recipients)."""
+    """Generate ready-to-edit reconciliation email preview and wizard context."""
     run = run_of(state, body["run"])
     row = next((r for r in run["results"] if r["id"] == body["id"]), None)
     if not row or row["result"] not in KINDS:
         raise ValueError("Bu sonuç için e-posta metni üretilmez.")
     box = mail(state)
+    settings = box["settings"]
     contact = _find_contact(box, run["spec"]["company"], row)
     lang = (contact or {}).get("language", "tr")
     kind, subject, text = compose(state, run, row, box, lang=lang)
-    return {"kind": kind, "subject": subject, "body": text, "to": _approved_emails(contact)}
+    ours_k, theirs_k = ("a", "b") if settings["a_side"] == "ours" else ("b", "a")
+    ours_val = row.get(ours_k)
+    theirs_val = row.get(theirs_k)
+    delta_val = (ours_val or 0) - (theirs_val or 0)
+    attachments = (
+        ["mutabakat-fark-ekstresi.xlsx", "mutabakat-fark-ekstresi.pdf"]
+        if kind == "diff" and settings.get("attach_diff_files", True)
+        else []
+    )
+    smtp_missing = []
+    if not settings.get("host"):
+        smtp_missing.append("SMTP sunucusu")
+    if not settings.get("from_email"):
+        smtp_missing.append("Gönderen e-posta adresi")
+    if settings.get("user") and not password():
+        smtp_missing.append("SMTP şifresi")
+
+    contacts_list = []
+    if contact:
+        if contact.get("contacts_list"):
+            contacts_list = list(contact["contacts_list"])
+        else:
+            contacts_list = [{"person": "", "role": "", "email": e, "approved": True} for e in contact.get("emails") or []]
+
+    identifier = key([run["id"], row["id"]])
+    existing = box["outbox"].get(identifier)
+    existing_draft = None
+    if existing and existing.get("status") in ("Taslak", "Hata", "Engellendi"):
+        existing_draft = {
+            "id": existing["id"],
+            "status": existing["status"],
+            "subject": existing.get("subject", subject),
+            "body": existing.get("body", text),
+            "to": existing.get("to") or [],
+            "edited": bool(existing.get("edited")),
+            "prepared_by": existing.get("prepared_by", ""),
+            "approved_by": existing.get("approved_by", ""),
+        }
+
+    return {
+        "kind": kind,
+        "subject": subject,
+        "body": text,
+        "to": _approved_emails(contact),
+        "contacts": contacts_list,
+        "company": run["spec"]["company"],
+        "title": row["title"],
+        "token": row["token"],
+        "period": row["period"],
+        "currency": row["currency"],
+        "result": row["result"],
+        "ours": ours_val,
+        "theirs": theirs_val,
+        "delta": delta_val,
+        "attachments": attachments,
+        "test_mode": bool(settings.get("test_mode", True)),
+        "test_to": settings.get("test_to", ""),
+        "require_approver": bool(settings.get("require_approver", False)),
+        "smtp_ready": len(smtp_missing) == 0,
+        "smtp_missing": smtp_missing,
+        "existing_draft": existing_draft,
+    }
 
 
 def check_ready(settings: dict[str, Any]) -> None:
@@ -1221,13 +1283,38 @@ def item_action(state: dict[str, Any], body: dict[str, Any]) -> dict[str, Any]:
     role = str(body.get("role") or "").strip()
 
     if action == "edit":
-        if item["status"] not in ("Taslak", "Hata"):
+        if item["status"] not in ("Taslak", "Hata", "Engellendi"):
             raise ValueError("Yalnızca gönderilmemiş taslaklar düzenlenir.")
         subject, text = clean_line(body.get("subject", "")), str(body.get("body", "")).strip()
         if not subject or not text:
             raise ValueError("Konu ve metin boş olamaz.")
+        chosen_to = body.get("to")
+        if chosen_to is not None:
+            if isinstance(chosen_to, str):
+                chosen_to = emails(chosen_to)
+            else:
+                chosen_to = [str(e).strip() for e in chosen_to if str(e).strip()]
+            run = state.get("runs", {}).get(item["run"])
+            row = next((r for r in (run["results"] if run else []) if r["id"] == item["row"]), None)
+            contact = _find_contact(box, item.get("company", ""), row or {"token": item.get("token", ""), "title": item.get("title", "")})
+            approved_set = {e.lower() for e in _approved_emails(contact)}
+            if not chosen_to:
+                raise ValueError("En az bir onaylı alıcı seçmelisiniz.")
+            unapproved = [e for e in chosen_to if e.lower() not in approved_set]
+            if unapproved:
+                raise ValueError("Yalnızca onaylı rehber adresleri seçilebilir: " + ", ".join(unapproved))
+            item["to"] = chosen_to
         body_hash = hashlib.sha256(text.encode("utf-8")).hexdigest()
-        item.update(subject=subject, body=text, body_sha256=body_hash, edited=True, status="Taslak", reason="", approved_by="")
+        new_status = "Taslak" if item.get("to") else "Engellendi"
+        item.update(
+            subject=subject,
+            body=text,
+            body_sha256=body_hash,
+            edited=True,
+            status=new_status,
+            reason="" if new_status == "Taslak" else item.get("reason", ""),
+            approved_by="",
+        )
         history(item, "Elle düzenlendi", actor=actor, role=role)
     elif action == "approve":
         if item["status"] != "Taslak":
