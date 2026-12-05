@@ -4,12 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Muhasebe Çalışma Alanı · Cari Ekstre Mutabakatı</title>
-  <link rel="stylesheet" href="style.css?v=10">
+  <link rel="stylesheet" href="style.css?v=11">
   <script defer src="boot.js?v=5"></script>
-  <script defer src="ui.js?v=6"></script>
-  <script defer src="mvp.js?v=4"></script>
-  <script defer src="mail.js?v=2"></script>
-  <script defer src="v2_ui.js?v=6"></script>
+  <script defer src="ui.js?v=7"></script>
+  <script defer src="mvp.js?v=5"></script>
+  <script defer src="mail.js?v=3"></script>
+  <script defer src="v2_ui.js?v=7"></script>
 </head>
 <body>
 <div id="startup" class="startup-screen"><div class="startup-card">
@@ -23,10 +23,10 @@
   <aside>
     <div class="brand"><span aria-hidden="true">M</span><div>Mutabakat<small>Cari Ekstre Aracı</small></div></div>
     <nav aria-label="Ana menü">
-      <button data-page="control" aria-current="page">Kontrol ve şablonlar</button>
-      <button data-page="results">Sonuçlar ve ay devri</button>
-      <button data-page="followup">Fark takibi ve karşı taraf</button>
-      <button data-page="closing">Kapanış özeti</button>
+      <button data-page="control" aria-current="page">Mutabakat Başlat</button>
+      <button data-page="results">Sonuçlar</button>
+      <button data-page="followup">E-posta Takibi</button>
+      <button data-page="closing">Kapanış Özeti</button>
       <button data-page="settings">Ayarlar</button>
     </nav>
     <div class="local"><i></i> Yerel · Çevrimdışı</div>
@@ -35,12 +35,11 @@
   <main>
     <header>
       <div>
-        <h1 id="title">Kontrol ve şablonlar</h1>
-        <p id="subtitle">Muhasebe ölçüsünü ve karşılaştırılabilir veri kapsamını seçin.</p>
+        <h1 id="title">Mutabakat Başlat</h1>
+        <p id="subtitle">İki ekstre dosyasını yükleyin, farkları hızlıca karşılaştıralım.</p>
       </div>
       <div class="header-right">
         <div id="mode">Veri yüklenmedi</div>
-        <button type="button" id="open-reports-btn">Testler ve Raporlar</button>
       </div>
     </header>
 
@@ -49,40 +48,39 @@
     </div>
     <div id="message" role="status" hidden></div>
 
-    <!-- 1. KONTROL VE ŞABLONLAR -->
+    <!-- 1. MUTABAKAT BAŞLAT -->
     <section id="control">
-      <div class="panel" id="quick-reconcile-panel">
+      <div class="panel wizard-panel" id="quick-reconcile-panel">
         <div class="daily-top">
-          <h2>Hızlı Cari Ekstre Mutabakatı (Hedef ≤ 60 sn)</h2>
+          <h2>Hangi iki dosyayı karşılaştırmak istersiniz?</h2>
           <div id="first-value-badge" class="badge badge-due" hidden></div>
         </div>
-        <p class="muted">A (kendi defteriniz) ve B (karşı taraf / ikinci kaynak) dosyalarını sürükleyip bırakın. Sütun eşlemesi ve dönem kapsamı önerilir; inceleyip onayladıktan sonra karşılaştırılır.</p>
+        <p class="muted">Kendi defteriniz (A) ve karşı taraf ekstresini (B) seçin veya sürükleyip bırakın.</p>
         <div id="quick-dropzone" class="dropzone" tabindex="0">
-          <strong>İki dosyayı buraya sürükleyip bırakın (.xlsx / .csv)</strong>
-          <div class="grid" style="margin-top:12px">
-            <label id="drop-slot-a" class="file-slot">A kaynağı (Bizim defter)
+          <div class="grid">
+            <label id="drop-slot-a" class="file-slot">1. Bizim defterimiz (A)
               <input id="quick-file-a" type="file" accept=".xlsx,.csv">
               <small id="quick-name-a" class="muted">Dosya seçilmedi</small>
             </label>
-            <label id="drop-slot-b" class="file-slot">B kaynağı (Karşı taraf / ikinci kaynak)
+            <label id="drop-slot-b" class="file-slot">2. Karşı taraf ekstresi (B)
               <input id="quick-file-b" type="file" accept=".xlsx,.csv">
               <small id="quick-name-b" class="muted">Dosya seçilmedi</small>
             </label>
           </div>
-          <div class="actions">
-            <button type="button" id="quick-inspect-btn" class="primary">Sütunları ve kapsamı tahmin et</button>
-            <button type="button" id="quick-swap-btn">Yer değiştir (A ↔ B)</button>
-            <button type="button" id="quick-demo-btn">Tek tuşla Jüri Demosu</button>
+          <div class="actions wizard-actions">
+            <button type="button" id="quick-inspect-btn" class="primary btn-lg">Devam et</button>
+            <button type="button" id="quick-swap-btn" class="btn-ghost">A ↔ B Yer değiştir</button>
+            <button type="button" id="quick-demo-btn" class="btn-ghost">Örnek veriyle dene</button>
           </div>
         </div>
         <div id="quick-confirm-card" class="confirm-card" hidden></div>
       </div>
 
-      <div class="panel">
+      <div class="panel subtle-panel">
         <details id="advanced-control">
-          <summary>Gelişmiş kontrol ayarları (18 alanlık kapsam formu)</summary>
+          <summary>Gelişmiş kontrol ve eşleştirme seçenekleri</summary>
           <div class="actions">
-            <button type="button" data-go="results">Kontrol geçmişi</button>
+            <button type="button" data-go="results">Geçmiş sonuçlar</button>
             <button type="button" data-go="import">Tekil kaynak yükle</button>
           </div>
           <form id="control-form">
@@ -111,27 +109,26 @@
             <label class="check"><input type="checkbox" name="reviewed"> Şablondan farklı kaynak yapısını ve yeni sütun eşlemesini kontrol ettim</label>
             <div class="actions"><button class="primary">Kontrolü çalıştır</button></div>
           </form>
-        </details>
-      </div>
 
-      <div class="panel">
-        <h2>Onaylı cari eşleştirmeleri</h2>
-        <p>Seçili şirket ve gruplama için B anahtarını A anahtarına bağlayın. Yalnızca yeni çalıştırmalarda uygulanır; geçmiş sonuçlar değişmez.</p>
-        <form id="alias-form">
-          <div class="grid">
-            <label>A cari anahtarı<input name="a" list="alias-keys-list" required placeholder="Dosyadan seçin veya arayın"></label>
-            <label>B cari anahtarı<input name="b" list="alias-keys-list" required placeholder="Dosyadan seçin veya arayın"></label>
-          </div>
-          <datalist id="alias-keys-list"></datalist>
-          <label class="check"><input name="approved" type="checkbox" required> Bu iki anahtarın eşleştiğini doğruladım</label>
-          <div class="actions">
-            <button type="submit" class="primary">Eşleştirmeyi kaydet</button>
-            <button type="button" id="alias-suggest-btn">Önerileri tara</button>
-            <button type="button" id="alias-preview-btn">Etkiyi önizle</button>
-          </div>
-        </form>
-        <div id="alias-suggestions"></div>
-        <div id="alias-list"></div>
+          <hr class="divider">
+          <h3>Onaylı cari eşleştirmeleri</h3>
+          <p class="muted">A ve B dosyalarındaki farklı cari kodlarını birbirine bağlayın.</p>
+          <form id="alias-form">
+            <div class="grid">
+              <label>A cari anahtarı<input name="a" list="alias-keys-list" required placeholder="Dosyadan seçin veya arayın"></label>
+              <label>B cari anahtarı<input name="b" list="alias-keys-list" required placeholder="Dosyadan seçin veya arayın"></label>
+            </div>
+            <datalist id="alias-keys-list"></datalist>
+            <label class="check"><input name="approved" type="checkbox" required> Bu iki anahtarın eşleştiğini doğruladım</label>
+            <div class="actions">
+              <button type="submit" class="primary">Eşleştirmeyi kaydet</button>
+              <button type="button" id="alias-suggest-btn">Önerileri tara</button>
+              <button type="button" id="alias-preview-btn">Etkiyi önizle</button>
+            </div>
+          </form>
+          <div id="alias-suggestions"></div>
+          <div id="alias-list"></div>
+        </details>
       </div>
     </section>
 
@@ -171,29 +168,50 @@
       <div class="panel"><h2>Kayıtlı kaynaklar</h2><div id="source-list"></div></div>
     </section>
 
-    <!-- 2. SONUÇLAR VE AY DEVRİ -->
+    <!-- 2. SONUÇLAR (1. ADIM) -->
     <section id="results" hidden>
-      <div class="panel">
-        <h2>Kontrol geçmişi ve kanıtlı fark nedenleri</h2>
-        <div class="actions">
-          <button type="button" data-go="control">Yeni kontrol</button>
-          <button type="button" data-go="report">Fark listesi ve Excel</button>
-          <button type="button" id="download-unexplained-btn">Açıklanamayan fark Excel</button>
+      <ol class="wizard-stepper" aria-label="İlerleme adımları">
+        <li class="step-active"><span>1</span><strong>Sonuçlar</strong></li>
+        <li><span>2</span><strong>E-posta</strong></li>
+        <li><span>3</span><strong>Alıcı</strong></li>
+        <li><span>4</span><strong>Gönder</strong></li>
+      </ol>
+
+      <div class="panel wizard-panel">
+        <div class="daily-top">
+          <div>
+            <h2>Mutabakat Sonuçları</h2>
+            <p class="muted" id="results-helper-text">E-posta hazırlamak istediğiniz cariyi seçin ve devam edin.</p>
+          </div>
+          <button type="button" id="results-primary-mail-btn" class="primary btn-lg" disabled>İleri: E-postayı hazırla</button>
         </div>
-        <label>Çalıştırma<select id="run-choice"></select></label>
+
+        <label class="run-picker">Kontrol dönemi<select id="run-choice"></select></label>
         <div id="currency-summary-box"></div>
         <div id="results-view"></div>
       </div>
-      <div id="rollover-panel" class="panel" hidden></div>
-      <div id="unexplained-panel" class="panel" hidden></div>
+
       <div id="detail-view" hidden></div>
-      <div class="panel">
-        <h2>Kontrolü şablon olarak kaydet</h2>
-        <p>Geçerli çalıştırmanın sütun eşlemeleri, kapsam ayarları ve seçili rapor sütunları saklanır.</p>
-        <form id="template-form">
-          <label>Şablon adı<input name="name" required></label>
-          <div class="actions"><button>Şablonu kaydet</button></div>
-        </form>
+
+      <div class="panel subtle-panel">
+        <details>
+          <summary>Ek raporlar ve şablon kaydetme</summary>
+          <div class="actions">
+            <button type="button" data-go="control">Yeni kontrol başlat</button>
+            <button type="button" data-go="report">Fark listesi ve Excel</button>
+            <button type="button" id="download-unexplained-btn">Açıklanamayan fark Excel</button>
+            <button type="button" id="v2-what-changed-btn">Önceki kontrolle karşılaştır</button>
+          </div>
+          <div id="v2-what-changed-out"></div>
+          <div id="rollover-panel" hidden style="margin-top:14px"></div>
+          <div id="unexplained-panel" hidden style="margin-top:14px"></div>
+          <hr class="divider">
+          <h3>Bu kontrolü şablon olarak kaydet</h3>
+          <form id="template-form">
+            <label>Şablon adı<input name="name" required placeholder="Örn. Aylık Cari Mutabakat"></label>
+            <div class="actions"><button>Şablonu kaydet</button></div>
+          </form>
+        </details>
       </div>
     </section>
 
