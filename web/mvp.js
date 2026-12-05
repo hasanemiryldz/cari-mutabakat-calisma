@@ -16,6 +16,13 @@
     quickProfile = null;
   }
 
+  function setQuickStatus(msg) {
+    const el = $("quick-status-line");
+    if (!el) return;
+    el.textContent = msg || "";
+    el.hidden = !msg;
+  }
+
   function bindSlotDrop(slotEl, role) {
     if (!slotEl) return;
     slotEl.ondragover = e => { e.preventDefault(); e.stopPropagation(); slotEl.classList.add("dragover"); };
@@ -25,12 +32,13 @@
       e.stopPropagation();
       slotEl.classList.remove("dragover");
       const file = [...(e.dataTransfer?.files || [])].find(f => /\.(csv|xlsx)$/i.test(f.name));
-      if (!file) { alertUser("Yalnızca .xlsx veya .csv dosyası bırakabilirsiniz.", true); return; }
+      if (!file) { alertUser("Yalnızca Excel (.xlsx) veya CSV (.csv) dosyası yükleyebilirsiniz.", true); return; }
       if (!quickStartTs) quickStartTs = performance.now();
       quickFiles[role] = file;
       paintQuickNames();
       invalidateConfirm();
-      alertUser(role.toUpperCase() + " kaynağı seçildi: " + file.name);
+      const label = role === "a" ? "Bizim kayıtlarımız" : "Karşı tarafın kayıtları";
+      setQuickStatus(label + " seçildi: " + file.name + ".");
     };
   }
 
@@ -76,105 +84,122 @@
       quickFiles.b = tmp;
       paintQuickNames();
       invalidateConfirm();
-      alertUser("A ve B kaynakları yer değiştirildi.");
+      setQuickStatus("Dosyalar yer değiştirildi: Bizim kayıtlarımız ↔ Karşı tarafın kayıtları.");
     };
 
     $("quick-inspect-btn").onclick = action(runQuickInspect);
 
     $("quick-demo-btn").onclick = action(async () => {
-      const res = await api("jury-demo/load", {});
-      await refresh();
-      $("run-choice").value = res.run.id;
-      await loadRun(res.run.id);
-      switchPage("results");
-      alertUser("Kurgusal Jüri Demosu yüklendi (" + res.company + ").");
+      setQuickStatus("Örnek dosyalar yükleniyor ve karşılaştırılıyor…");
+      try {
+        const res = await api("jury-demo/load", {});
+        await refresh();
+        $("run-choice").value = res.run.id;
+        await loadRun(res.run.id);
+        switchPage("results");
+        alertUser("Örnek veriler yüklendi ve karşılaştırıldı (" + res.company + "). Şimdi sonuçları inceleyebilirsiniz.");
+      } finally {
+        setQuickStatus("");
+      }
     });
   }
 
   async function runQuickInspect() {
-    if (!quickFiles.a || !quickFiles.b) throw new Error("Lütfen A ve B kaynak dosyalarını seçin veya sürükleyip bırakın.");
+    if (!quickFiles.a || !quickFiles.b) throw new Error("Lütfen hem 'Bizim kayıtlarımız' hem 'Karşı tarafın kayıtları' dosyasını seçin.");
     if (!quickStartTs) quickStartTs = performance.now();
-    const encA = await encode(quickFiles.a, 10);
-    const encB = await encode(quickFiles.b, 10);
-    const q = await api("quick-inspect", { file_a: encA, file_b: encB });
+    setQuickStatus("Dosyalar okunuyor ve sütunlar kontrol ediliyor…");
+    let q, encA, encB;
+    try {
+      encA = await encode(quickFiles.a, 10);
+      encB = await encode(quickFiles.b, 10);
+      q = await api("quick-inspect", { file_a: encA, file_b: encB });
+    } finally {
+      setQuickStatus("");
+    }
     quickProfile = { encA, encB, q };
 
     const inf = q.inferred;
     const missingHtml = (q.missing_confirmations || []).length
-      ? notice("Eksik veya onay gereken bilgi: " + q.missing_confirmations.join(" · "), true) : "";
+      ? notice("Kontrol etmeniz gereken bilgi: " + q.missing_confirmations.join(" · "), true) : "";
     const dupHtml = (q.a.duplicates?.length || q.b.duplicates?.length)
-      ? notice("Uyarı: Aynı dosya daha önce yüklenmiş. İsterseniz yeniden çalıştırabilirsiniz; sessizce birleştirilmez.") : "";
+      ? notice("Not: Bu dosya daha önce de yüklenmişti. İsterseniz yeniden karşılaştırabilirsiniz.") : "";
     const sampleA = (q.a.sample_rows || []).slice(0, 3);
     const sampleHtml = sampleA.length
-      ? '<details style="margin-top:8px"><summary>Örnek kayıt önizlemesi (A: ' + esc(q.a.name) + ' · ' + esc(q.a.meta?.encoding || "") + ')</summary>' +
+      ? '<details style="margin-top:8px"><summary>Örnek kayıt önizlemesi (' + esc(q.a.name) + ')</summary>' +
         table(["Satır", ...q.a.header], txt(sampleA.map(r => [r.number, ...q.a.header.map((_, i) => r.raw[i] || "")]))) + '</details>' : "";
 
     $("quick-confirm-card").hidden = false;
     $("quick-confirm-card").innerHTML =
+      '<div class="notice">' +
+      '<strong>Dosyalar alındı.</strong> Bizim kayıtlarımız: <strong>' + esc(q.a.row_count) + ' kayıt bulundu.</strong> · ' +
+      'Karşı tarafın kayıtları: <strong>' + esc(q.b.row_count) + ' kayıt bulundu.</strong></div>' +
       '<h3>Bilgiler doğru mu?</h3>' +
-      '<p class="muted">Dosyalar okundu. Şirket adını ve tarih aralığını kontrol edip karşılaştırmayı başlatın.</p>' +
+      '<p class="muted">Şirket adını ve tarih aralığını kontrol edip karşılaştırmayı başlatın.</p>' +
       missingHtml + dupHtml +
       '<div class="grid">' +
       '<label>Şirket adı<input id="qc-company" value="' + esc(inf.company) + '" required placeholder="Şirket adını girin"></label>' +
-      '<label>Cari eşleştirme alanı<select id="qc-group">' + opt(Object.entries(config.groups), inf.group) + '</select></label>' +
+      '<label>Firmaları nasıl eşleştirelim?<select id="qc-group">' + opt(Object.entries(config.groups), inf.group) + '</select></label>' +
       '<label>Başlangıç tarihi<input id="qc-start" type="date" value="' + esc(inf.start) + '" required></label>' +
       '<label>Bitiş tarihi<input id="qc-end" type="date" value="' + esc(inf.end) + '" required></label>' +
       '</div>' +
-      '<details style="margin-top:10px"><summary>Ek dosya ayarları (yön, devir, biçim)</summary>' +
+      '<details style="margin-top:10px"><summary>Ayrıntılar (dosya yönü, devreden bakiye, sayı/tarih biçimi)</summary>' +
       '<div class="grid" style="margin-top:10px">' +
-      '<label>B dosyası yönü<select id="qc-persp">' +
-      opt([["same", "Aynı yönlü ikinci kaynak"], ["counterparty", "Karşı taraf defteri (ters işaret)"]], inf.b_perspective || "same") + '</select></label>' +
-      '<label>Devir kayıtları<select id="qc-opening">' +
-      opt([["exclude", "Devirleri hariç tut"], ["include", "Devirleri dahil et"], ["none", "Ayrım yok"]], inf.opening) + '</select></label>' +
+      '<label>Karşı taraf dosyasının yönü<select id="qc-persp">' +
+      opt([["same", "Aynı yönlü ikinci kayıt"], ["counterparty", "Karşı taraf ekstresi (borç/alacak ters)"]], inf.b_perspective || "same") + '</select></label>' +
+      '<label>Önceki dönemden devreden bakiye<select id="qc-opening">' +
+      opt([["exclude", "Devir satırlarını hariç tut"], ["include", "Devir satırlarını dahil et"], ["none", "Ayrım yapma"]], inf.opening) + '</select></label>' +
       '<label>Sayı biçimi<select id="qc-numfmt">' +
       opt([["auto", "Otomatik"], ["tr", "Türkçe (1.234,56)"], ["en", "İngilizce (1,234.56)"]], "auto") + '</select></label>' +
       '<label>Tarih biçimi<select id="qc-datefmt">' +
       opt([["auto", "Otomatik"], ["dmy", "GG/AA/YYYY"], ["mdy", "AA/GG/YYYY"]], "auto") + '</select></label>' +
-      '<label class="check"><input id="qc-example" type="checkbox"' + (state.mode === "Örnek veri" || !state.mode ? " checked" : "") + '> Kurgusal örnek veri</label>' +
+      '<label class="check"><input id="qc-example" type="checkbox"' + (state.mode === "Örnek veri" || !state.mode ? " checked" : "") + '> Bu dosyalar deneme (örnek) verisidir</label>' +
       '</div></details>' +
-      '<p class="muted" style="margin-top:8px"><strong>A:</strong> ' + esc(q.a.name) + ' (' + esc(q.a.row_count) + ' satır) · ' +
-      '<strong>B:</strong> ' + esc(q.b.name) + ' (' + esc(q.b.row_count) + ' satır)</p>' +
       sampleHtml +
       '<div class="wizard-footer"><button type="button" id="quick-cancel-btn" class="btn-ghost">Vazgeç</button>' +
-      '<button type="button" id="quick-run-btn" class="primary btn-lg">Karşılaştırmayı başlat</button></div>';
+      '<button type="button" id="quick-run-btn" class="primary btn-lg">Dosyaları karşılaştır</button></div>';
 
     $("quick-cancel-btn").onclick = invalidateConfirm;
     $("quick-run-btn").onclick = action(async () => {
-      const elapsedMs = Math.max(100, Math.round(performance.now() - (quickStartTs || performance.now())));
-      const inferred = {
-        ...quickProfile.q.inferred,
-        company: $("qc-company").value.trim(),
-        group: $("qc-group").value,
-        start: $("qc-start").value,
-        end: $("qc-end").value,
-        a_start: $("qc-start").value,
-        a_end: $("qc-end").value,
-        b_start: $("qc-start").value,
-        b_end: $("qc-end").value,
-        b_perspective: $("qc-persp").value,
-        opening: $("qc-opening").value,
-        number_format: $("qc-numfmt").value,
-        date_format: $("qc-datefmt").value,
-      };
-      const res = await api("quick-run", {
-        file_a: quickProfile.encA,
-        file_b: quickProfile.encB,
-        profile_a: quickProfile.q.a,
-        profile_b: quickProfile.q.b,
-        inferred,
-        example: $("qc-example").checked,
-        allow_partial: true,
-        elapsed_ms: elapsedMs,
-      });
-      const sec = (elapsedMs / 1000).toFixed(1).replace(".", ",");
-      $("first-value-badge").textContent = "Ölçülen akış süresi: " + sec + " sn (hedef ≤ 60 sn)";
-      $("first-value-badge").hidden = false;
-      quickStartTs = null;
-      await refresh();
-      $("run-choice").value = res.run.id;
-      await loadRun(res.run.id);
-      switchPage("results");
-      alertUser("Mutabakat tamamlandı (" + sec + " sn).");
+      setQuickStatus("Kayıtlar karşılaştırılıyor, farklar hesaplanıyor…");
+      try {
+        const elapsedMs = Math.max(100, Math.round(performance.now() - (quickStartTs || performance.now())));
+        const inferred = {
+          ...quickProfile.q.inferred,
+          company: $("qc-company").value.trim(),
+          group: $("qc-group").value,
+          start: $("qc-start").value,
+          end: $("qc-end").value,
+          a_start: $("qc-start").value,
+          a_end: $("qc-end").value,
+          b_start: $("qc-start").value,
+          b_end: $("qc-end").value,
+          b_perspective: $("qc-persp").value,
+          opening: $("qc-opening").value,
+          number_format: $("qc-numfmt").value,
+          date_format: $("qc-datefmt").value,
+        };
+        const res = await api("quick-run", {
+          file_a: quickProfile.encA,
+          file_b: quickProfile.encB,
+          profile_a: quickProfile.q.a,
+          profile_b: quickProfile.q.b,
+          inferred,
+          example: $("qc-example").checked,
+          allow_partial: true,
+          elapsed_ms: elapsedMs,
+        });
+        const sec = (elapsedMs / 1000).toFixed(1).replace(".", ",");
+        $("first-value-badge").textContent = "Karşılaştırma süresi: " + sec + " sn";
+        $("first-value-badge").hidden = false;
+        quickStartTs = null;
+        await refresh();
+        $("run-choice").value = res.run.id;
+        await loadRun(res.run.id);
+        switchPage("results");
+        alertUser("Karşılaştırma tamamlandı (" + sec + " sn). Sonuçları aşağıda görebilirsiniz.");
+      } finally {
+        setQuickStatus("");
+      }
     });
   }
 
@@ -217,28 +242,42 @@
       const eligible = MAIL_ELIGIBLE.has(x.result);
       const isSelected = x.id === pickedRowId;
       const isMatch = x.result === "Eşleşti" || x.result === "Tolerans içi";
-      const badgeCls = isMatch ? "badge-due" : eligible ? "badge-unclaimed" : "badge-overdue";
-      const reasonSub = exp.primary_label && exp.primary_label !== x.result
-        ? '<br><small class="muted">' + esc(exp.primary_label) + '</small>' : "";
+      const isClosed = x.status === "Açıklandı veya kapatıldı";
+      const isWaiting = x.status === "Karşı taraftan bilgi bekleniyor";
+      let statusLabel = "İncelenmeli";
+      let badgeCls = "badge-unclaimed";
+      if (isMatch || isClosed) {
+        statusLabel = "Doğrulandı";
+        badgeCls = "badge-due";
+      } else if (isWaiting) {
+        statusLabel = "Bilgi bekleniyor";
+        badgeCls = "badge-info";
+      } else if (!eligible) {
+        statusLabel = "İncelenmeli";
+        badgeCls = "badge-overdue";
+      }
+      const detailLabel = (exp.primary_label && exp.primary_label !== x.result)
+        ? x.result + " · " + exp.primary_label
+        : x.result;
       return (
         '<tr data-select-row="' + esc(x.id) + '" class="' + (isSelected ? "result-row-selected" : "") + '">' +
         '<td><strong>' + esc(x.title) + '</strong><br><small class="muted">' + esc(x.token) + ' · ' + esc(displayDate(x.period)) + '</small></td>' +
         '<td class="num-col">' + esc(money(x.a)) + ' <small class="muted">' + esc(x.currency) + '</small></td>' +
         '<td class="num-col">' + esc(money(x.b)) + ' <small class="muted">' + esc(x.currency) + '</small></td>' +
         '<td class="num-col"><strong>' + esc(money(x.delta)) + '</strong> <small class="muted">' + esc(x.currency) + '</small></td>' +
-        '<td><span class="badge ' + badgeCls + '">' + esc(x.result) + '</span>' + reasonSub + '</td>' +
+        '<td><span class="badge ' + badgeCls + '">' + esc(statusLabel) + '</span><br><small class="muted">' + esc(detailLabel) + '</small></td>' +
         '<td class="act-col">' +
-        (eligible ? '<button type="button" class="primary" data-wiz-start="' + esc(x.id) + '">E-posta hazırla</button> ' : "") +
-        '<button type="button" class="btn-ghost" data-detail="' + esc(x.id) + '">İncele</button>' +
+        (eligible ? '<button type="button" class="primary" data-wiz-start="' + esc(x.id) + '">Yanıtı hazırla</button> ' : "") +
+        '<button type="button" class="btn-ghost" data-detail="' + esc(x.id) + '">Farkı incele</button>' +
         '</td></tr>'
       );
     }).join("");
 
     $("control-results-list").innerHTML = (slice.length
       ? '<div class="scroll"><table class="result-table"><thead><tr>' +
-        '<th>Cari ve dönem</th><th class="num-col">Bizim</th><th class="num-col">Karşı taraf</th><th class="num-col">Fark</th><th>Sonuç</th><th class="act-col">İşlem</th>' +
+        '<th>Firma ve dönem</th><th class="num-col">Bizim kayıtlarımız</th><th class="num-col">Karşı tarafın kayıtları</th><th class="num-col">Fark</th><th>Durum</th><th class="act-col">İşlem</th>' +
         '</tr></thead><tbody>' + bodyHtml + '</tbody></table></div>'
-      : empty("Bu kapsamda kontrol sonucu bulunamadı.")) +
+      : empty("Aradığınız ölçüte uyan kayıt bulunamadı.")) +
       (limit > 1
         ? '<div class="actions"><button id="control-prev"' + (resultPage === 1 ? ' disabled' : '') + '>Önceki</button>' +
           '<span>' + resultPage + ' / ' + limit + ' · ' + rows.length + ' cari</span><button id="control-next"' + (resultPage === limit ? ' disabled' : '') + '>Sonraki</button></div>'
