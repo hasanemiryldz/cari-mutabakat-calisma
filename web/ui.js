@@ -14,13 +14,13 @@ const money = n => n == null ? "—" : formatter.format(n / 100);
 const displayDate = v => v ? v.split("-").reverse().join(".") : "—";
 
 const pages = {
-  control: ["Kontrol ve şablonlar", "Muhasebe ölçüsünü ve karşılaştırılabilir veri kapsamını seçin."],
-  results: ["Sonuçlar ve ay devri", "Farkları iki kaynağın özgün satırlarıyla inceleyin ve dönemler arası değişimi görün."],
-  followup: ["Fark takibi ve karşı taraf", "Açık bulguları izleyin, karşı taraf paylaşım paketi üretin ve yeni ekstreyle düzeltmeyi doğrulayın."],
-  closing: ["Kapanış özeti", "Mutabakat açısından hazır/hazır değil durumu ve SHA-256 doğrulamalı kanıt paketi."],
-  settings: ["Ayarlar", "Kayıtlı şablonlar, onaylı eşleştirmeler, yedek/geri yükleme, kaynak silme ve işlem geçmişi."],
-  import: ["Tekil kaynak yükle", "Gelişmiş ayarlar için tek dosya önizleme, doğrulama ve sütun eşleme."],
-  report: ["Fark listesi ve Excel", "Kontrol geçmişini filtreleyin, pivot özeti inceleyin ve Excel çıktısını alın."]
+  control: ["Mutabakat Başlat", "İki ekstre dosyasını yükleyin, farkları hızlıca karşılaştıralım."],
+  results: ["Sonuçlar", "Cari bazındaki farkları görün ve seçtiğiniz cari için e-postayı hazırlayın."],
+  followup: ["E-posta Takibi", "Gönderilen e-postaları, karşı taraf yanıtlarını ve hatırlatmaları takip edin."],
+  closing: ["Kapanış Özeti", "Dönem kapanışına hazır olma durumunu görün ve kanıt paketini indirin."],
+  settings: ["Ayarlar", "E-posta gönderimi, onaylı alıcı rehberi, şablonlar ve çalışma alanı ayarları."],
+  import: ["Tekil kaynak yükle", "Tek bir dosyayı önizleyip sütunlarını eşleyin."],
+  report: ["Fark listesi ve Excel", "Sonuçları filtreleyin ve Excel çıktısı alın."]
 };
 
 let config, state, current, upload, shown, applied, selected = "", pendingCheck = false;
