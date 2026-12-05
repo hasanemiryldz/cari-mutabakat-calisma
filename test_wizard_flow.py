@@ -225,6 +225,26 @@ class WizardFlowTests(unittest.TestCase):
         self.assertIn("renderMailTrackingSection", v2_js)
         self.assertIn("renderMailSettingsSection", v2_js)
 
+        # Plain Turkish & novice-friendly UX checks
+        ui_js = (ROOT / "web" / "ui.js").read_text(encoding="utf-8")
+        mvp_js = (ROOT / "web" / "mvp.js").read_text(encoding="utf-8")
+        self.assertIn("Bizim kayıtlarımız", index_html)
+        self.assertIn("Karşı tarafın kayıtları", index_html)
+        self.assertIn("Dosyaları karşılaştır", index_html)
+        self.assertIn("Örnekle dene", index_html)
+        self.assertIn("Farkı incele", mvp_js)
+        self.assertIn("Yanıtı hazırla", mvp_js)
+        self.assertIn("Konu ve metni kopyala", mail_js)
+        self.assertIn("1. Ne bulundu?", v2_js)
+        self.assertIn("2. Hangi kayıtlar bunu gösteriyor?", v2_js)
+        self.assertIn("3. Ne henüz doğrulanmadı?", v2_js)
+        self.assertIn("4. Şimdi ne yapılabilir?", v2_js)
+        self.assertIn("Bu farkı açıkla", v2_js)
+        self.assertIn("Kaynağı gör", v2_js)
+        self.assertIn("İncelenmeli", ui_js)
+        self.assertIn("Bilgi bekleniyor", ui_js)
+        self.assertIn("Doğrulandı", ui_js)
+
 
 if __name__ == "__main__":
     unittest.main()
